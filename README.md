@@ -1,0 +1,64 @@
+# Yukti
+
+> **Question Everything with Yukti!**
+> *Think Smart. Explore More. Be Kind.*
+
+Yukti is a learning game for children aged 4–6 that explains **why** everyday habits, safety practices and kind behaviour matter, rather than only telling children what to do.
+
+## Objective
+
+Children often learn rules without learning the reasons behind them. Yukti, a curious and kind character, plays through small everyday situations with the child. She asks questions, notices details and learns alongside them. The goal is for children to:
+
+- **Understand the reason** behind a habit, not just repeat it.
+- **Stay curious**: every question is welcome, and none is silly.
+- **Connect play to real life** with safe, practical things to try away from the screen.
+- **Feel good about trying**: mistakes are explored, never punished.
+
+### Principles
+
+- Explain WHY, not just WHAT.
+- Gentle, non-shaming feedback; rewards recognise effort and curiosity, not speed or streaks.
+- Content is written for young children and **reviewed by a person** before it reaches them.
+- Private by design: works offline, needs no account and collects no personal data.
+
+## Status
+
+**Early development (Milestone 1: foundation).** The app currently has navigation, local progress saving, a content-review system and placeholder screens. The learning games and the "Ask Yukti Why?" question library are not built yet. Nothing in this repository is approved children's content yet.
+
+Features will be listed here as they are built. See the [changelog](CHANGELOG.md) and [decision log](docs/DECISIONS.md).
+
+## Getting started
+
+Requires **Godot 4.7.2** (Standard edition, not .NET).
+
+1. Open Godot, choose **Import**, and select `project.godot`.
+2. Press **F5** to run.
+
+Command-line checks (no editor needed):
+
+```
+godot --headless --path . --import                   # once after a fresh clone
+godot --headless --path . -s tools/smoke_test.gd     # automated tests; exit code 0 = pass
+godot --headless --path . -s tools/review_report.gd  # content still awaiting review
+```
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `scenes/`, `scripts/screens/`, `scripts/ui/` | Screens and shared UI |
+| `scripts/core/` | Navigation, local save, content loading and the review gate |
+| `data/content/` | All learning content as JSON (nothing is hard-coded in scripts) |
+| `tools/` | Tests, review report and screenshot helper |
+| `docs/` | Decision log, review workflow, planning documents |
+
+## Documentation
+
+- [Content review workflow](docs/REVIEW_WORKFLOW.md)
+- [Decision log](docs/DECISIONS.md)
+- [Privacy](PRIVACY.md)
+- [Contributing](CONTRIBUTING.md) · [Security and safety reports](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Licence
+
+Copyright (c) 2026 Rakesh Velayudhan @ AIRA. **All rights reserved.** This repository is private and no licence is granted to use, copy, modify or distribute any part of it. See [LICENSE](LICENSE).
