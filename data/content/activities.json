@@ -1,0 +1,82 @@
+{
+	"schema_version": 1,
+	"activities": [
+		{
+			"id": "brush_teeth",
+			"title": "Brush Your Teeth",
+			"mechanic": "sequence",
+			"sensitivity": "health",
+			"learning_objective": "Understand the basic brushing routine and why oral hygiene matters.",
+			"instructions": "Help Yukti get her teeth sparkly clean!",
+			"linked_questions": ["Q-TEETH-001", "Q-TEETH-002", "Q-TEETH-003"],
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder entry."}
+		},
+		{
+			"id": "wash_hands",
+			"title": "Wash Your Hands",
+			"mechanic": "sequence",
+			"animation": "hands",
+			"applies_to": ["GB"],
+			"sensitivity": "health",
+			"learning_objective": "Understand when and how to wash hands.",
+			"instructions": "Help Yukti wash her hands, one step at a time.",
+			"ask_first": "Let's wash our hands! What do we do first?",
+			"finish_line": "Clean hands! You did every step. Well done!",
+			"try_it_line": "Lovely! Next time you wash your hands, try every step. I'll be cheering for you!",
+			"grown_ups_text": "These handwashing steps follow the NHS guidance \"How to wash your hands\", put into simple words and pictures for young children. The NHS suggests washing for about as long as it takes to sing \"Happy Birthday\" twice. Yukti is not a substitute for advice from a health professional.",
+			"steps": [
+				{"id": "wet", "nhs_step": [1], "label": "Wet hands", "text": "Wet your hands with water.", "say": "First, wet your hands with water.", "anim": "wet"},
+				{"id": "soap", "nhs_step": [2], "label": "Soap", "text": "Put soap on your hands.", "say": "Now put on enough soap to cover your hands.", "anim": "soap"},
+				{"id": "palms", "nhs_step": [3], "label": "Rub palms", "text": "Rub your hands together.", "say": "Rub your hands together, palm to palm.", "anim": "palms"},
+				{"id": "backs", "nhs_step": [4], "label": "Backs of hands", "text": "Rub the back of each hand and between the fingers.", "say": "Rub the back of one hand, and between the fingers. Then swap hands!", "anim": "backs"},
+				{"id": "fingers", "nhs_step": [5], "label": "Between fingers", "text": "Rub your hands together and between your fingers.", "say": "Rub your hands together and between your fingers.", "anim": "fingers"},
+				{"id": "hook", "nhs_step": [6], "label": "Hook fingers", "text": "Hook your fingers together and rub the backs of your fingers on your palms.", "say": "Hook your fingers together. Rub the backs of your fingers on your palms.", "anim": "hook"},
+				{"id": "thumbs", "nhs_step": [7], "label": "Thumbs", "text": "Rub each thumb with your other hand.", "say": "Hold one thumb in your other hand and rub it. Then the other thumb!", "anim": "thumbs"},
+				{"id": "tips", "nhs_step": [8], "label": "Fingertips", "text": "Rub your fingertips on the palm of your other hand.", "say": "Rub your fingertips on your other palm. Then swap!", "anim": "tips"},
+				{"id": "rinse", "nhs_step": [9], "label": "Rinse", "text": "Rinse your hands with water.", "say": "Rinse all the soap off with water.", "anim": "rinse"},
+				{"id": "dry", "nhs_step": [10, 11], "label": "Dry", "text": "Dry your hands with a paper towel, then use it to turn off the tap.", "say": "Dry your hands really well with a paper towel. Use it to turn off the tap too!", "anim": "dry"}
+			],
+			"linked_questions": ["Q-HYGIENE-001", "Q-HYGIENE-002", "Q-HYGIENE-003", "Q-GERMS-001", "Q-GERMS-002"],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": ["SRC-001"],
+				"required_roles": ["paediatric_public_health", "jurisdiction_check", "infection_prevention"],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Steps paraphrased in child-friendly words from the NHS page 'How to wash your hands' (11 numbered steps, read 2026-11-08; the page's own next-review date, 27 Jan 2026, has passed). nhs_step lists the NHS step numbers each game step covers. The final step combines NHS steps 10 and 11. The NHS page has no children-specific version. Needs specialist review; consider whether 10 steps is too many for age 4."
+			}
+		},
+		{
+			"id": "clean_room",
+			"title": "Clean Your Room",
+			"mechanic": "drag_drop",
+			"sensitivity": "general",
+			"learning_objective": "Put belongings in appropriate places.",
+			"instructions": "Help Yukti put her things where they belong.",
+			"linked_questions": [],
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder entry. No knowledge-base questions yet."}
+		},
+		{
+			"id": "sort_waste",
+			"title": "Sort the Waste",
+			"mechanic": "classify",
+			"sensitivity": "general",
+			"learning_objective": "Recognise that different waste may need different bins; local rules vary.",
+			"instructions": "Help Yukti sort things into the right bins.",
+			"linked_questions": [],
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder entry. No knowledge-base questions yet."}
+		},
+		{
+			"id": "eat_vegetables",
+			"title": "Eat Your Vegetables",
+			"mechanic": "choice",
+			"sensitivity": "health",
+			"learning_objective": "Explore variety and the role of vegetables in a balanced diet without food shaming.",
+			"instructions": "Help Yukti build a colourful plate.",
+			"linked_questions": ["Q-FOOD-002", "Q-FOOD-001", "Q-FOOD-005"],
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder entry."}
+		}
+	]
+}

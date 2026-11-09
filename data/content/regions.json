@@ -1,0 +1,17 @@
+{
+	"schema_version": 1,
+	"regions": [
+		{
+			"id": "GB",
+			"name": "United Kingdom",
+			"status": "active",
+			"notes": "First launch region. England first; where guidance differs between England, Scotland, Wales and Northern Ireland the item's grown_ups_note says so."
+		},
+		{
+			"id": "IN",
+			"name": "India",
+			"status": "content_pending",
+			"notes": "Planned. No India-specific sources or content yet. Add India sources to sources.json, then write India versions of each question (see docs/content/KNOWLEDGE_BASE.md)."
+		}
+	]
+}

@@ -23,7 +23,7 @@ Children often learn rules without learning the reasons behind them. Yukti, a cu
 
 ## Status
 
-**Early development (Milestone 1: foundation).** The app currently has navigation, local progress saving, a content-review system and placeholder screens. The learning games and the "Ask Yukti Why?" question library are not built yet. Nothing in this repository is approved children's content yet.
+**Early development (Milestone 3: Wash Your Hands).** The app currently has the Yukti character, an illustrated home with tappable objects, local progress saving, a content-review system, and the first complete game: Wash Your Hands (a step-by-step "what comes next?" game with animated steps, "Ask Yukti Why?" questions and a grown-ups sources link). The other four games are placeholders. Nothing in this repository is approved children's content yet.
 
 Features will be listed here as they are built. See the [changelog](CHANGELOG.md) and [decision log](docs/DECISIONS.md).
 
@@ -39,14 +39,26 @@ Command-line checks (no editor needed):
 ```
 godot --headless --path . --import                   # once after a fresh clone
 godot --headless --path . -s tools/smoke_test.gd     # automated tests; exit code 0 = pass
-godot --headless --path . -s tools/review_report.gd  # content still awaiting review
+godot --headless --path . -s tools/review_report.gd  # review status, what each reviewer role still owes, broken links
+godot --headless --path . -s tools/import_kb.gd -- --dry  # check the knowledge-base importer (drop --dry to write the JSON)
 ```
+
+Visual checks (need a window, so no `--headless`):
+
+```
+godot --path . --resolution 1920x1200 -s tools/screenshot.gd -- ./shots          # every screen
+godot --path . --resolution 1800x1000 -s tools/character_sheet.gd -- sheet.png   # all expressions and poses
+godot --path . --resolution 1800x1100 -s tools/animation_sheet.gd -- frames.png   # the handwashing animations
+```
+In a debug build the Title screen also has a "Character gallery (dev)" button.
 
 ## Project layout
 
 | Path | Purpose |
 |---|---|
 | `scenes/`, `scripts/screens/`, `scripts/ui/` | Screens and shared UI |
+| `scripts/character/` | Yukti (vector character) and the slot that fits her into layouts |
+| `assets/fonts/` | Fonts and their licences |
 | `scripts/core/` | Navigation, local save, content loading and the review gate |
 | `data/content/` | All learning content as JSON (nothing is hard-coded in scripts) |
 | `tools/` | Tests, review report and screenshot helper |
@@ -54,6 +66,7 @@ godot --headless --path . -s tools/review_report.gd  # content still awaiting re
 
 ## Documentation
 
+- [Knowledge base structure and how to extend it](docs/content/KNOWLEDGE_BASE.md)
 - [Content review workflow](docs/REVIEW_WORKFLOW.md)
 - [Decision log](docs/DECISIONS.md)
 - [Privacy](PRIVACY.md)

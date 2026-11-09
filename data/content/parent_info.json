@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"sections": [
+		{
+			"id": "about",
+			"heading": "About Yukti",
+			"body": "Yukti helps children aged 4 to 6 understand WHY everyday habits matter, not just what to do. Games are short, gentle, and never score a child for speed."
+		},
+		{
+			"id": "privacy",
+			"heading": "Privacy",
+			"body": "Yukti works without internet, accounts, ads or chat. It does not ask for your child's name or any personal details. The only things saved on this device are which games have been finished, how many stars were collected, and the Reduce motion setting. Some games show where their information comes from; a grown-up can press and hold the \"i\" button to see it and open the source page in the web browser. Yukti itself never goes online."
+		},
+		{
+			"id": "content",
+			"heading": "How answers are checked",
+			"body": "Every answer in Ask Yukti Why? is written, then reviewed by a person before children see it. Health and safety answers need named sources. Yukti is not a substitute for advice from a doctor, dentist or teacher."
+		},
+		{
+			"id": "together",
+			"heading": "Playing together",
+			"body": "Try the ideas in real life together. If something feels unsafe, children should always be encouraged to ask a trusted grown-up."
+		}
+	]
+}

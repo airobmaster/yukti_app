@@ -1,0 +1,226 @@
+{
+	"schema_version": 1,
+	"sources": [
+		{
+			"id": "SRC-001",
+			"organisation": "NHS",
+			"title": "How to wash your hands",
+			"url": "https://www.nhs.uk/live-well/best-way-to-wash-your-hands/",
+			"main_use": "Hand hygiene",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-002",
+			"organisation": "NHS",
+			"title": "Children's teeth",
+			"url": "https://www.nhs.uk/Live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/",
+			"main_use": "Toothbrushing, fluoride, dental visits",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-003",
+			"organisation": "NICE",
+			"title": "NG247: Maternal and child nutrition",
+			"url": "https://www.nice.org.uk/guidance/ng247",
+			"main_use": "Nutrition and responsive feeding",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-004",
+			"organisation": "NHS",
+			"title": "5 A Day",
+			"url": "https://www.nhs.uk/healthier-families/food-facts/5-a-day/",
+			"main_use": "Fruit and vegetables",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-005",
+			"organisation": "NHS",
+			"title": "Water, drinks and hydration",
+			"url": "https://www.nhs.uk/Live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/",
+			"main_use": "Hydration",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-006",
+			"organisation": "NHS",
+			"title": "Eating a balanced diet",
+			"url": "https://www.nhs.uk/Live-well/eat-well/how-to-eat-a-balanced-diet/eating-a-balanced-diet/",
+			"main_use": "Food groups and balanced diet",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-007",
+			"organisation": "NHS",
+			"title": "Sleep and young children",
+			"url": "https://www.nhs.uk/baby/health/sleep-and-young-children/",
+			"main_use": "Sleep routines",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-008",
+			"organisation": "Healthier Together NHS",
+			"title": "Healthy sleep",
+			"url": "https://www.healthiertogether.nhs.uk/child-under-5-years/healthy-sleep",
+			"main_use": "Sleep guidance for under-5s",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-009",
+			"organisation": "Newcastle Hospitals NHS Foundation Trust",
+			"title": "Sleep, young children",
+			"url": "https://www.newcastle-hospitals.nhs.uk/services/sleep-service/paediatric-sleep/sleep-young-children/",
+			"main_use": "Sleep-duration cross-check",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-010",
+			"organisation": "UK Chief Medical Officers / DHSC",
+			"title": "Physical activity: early years",
+			"url": "https://www.gov.uk/government/publications/physical-activity-guidelines-early-years-under-5s/physical-activity-for-early-years-birth-to-5-years-text-of-the-infographic",
+			"main_use": "Activity guidance under 5",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-011",
+			"organisation": "UK Chief Medical Officers / DHSC",
+			"title": "Physical activity: ages 5–18",
+			"url": "https://www.gov.uk/government/publications/physical-activity-guidelines-children-and-young-people-5-to-18-years/physical-activity-for-children-and-young-people-5-to-18-years-text-of-the-infographic",
+			"main_use": "Activity guidance ages 5–18",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-012",
+			"organisation": "UKHSA",
+			"title": "Preventing and controlling infections in children and young people's settings",
+			"url": "https://www.gov.uk/government/publications/health-protection-in-schools-and-other-childcare-facilities/preventing-and-controlling-infections",
+			"main_use": "Infection prevention",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-013",
+			"organisation": "NHS",
+			"title": "Common cold",
+			"url": "https://www.nhs.uk/conditions/common-cold/",
+			"main_use": "Respiratory infection and hygiene",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-014",
+			"organisation": "UKHSA",
+			"title": "Complete routine immunisation schedule",
+			"url": "https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule",
+			"main_use": "Vaccination schedule",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-015",
+			"organisation": "NHS",
+			"title": "Vaccinations",
+			"url": "https://www.nhs.uk/vaccinations/",
+			"main_use": "Parent-facing vaccination information",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-016",
+			"organisation": "Bedsluton Children's Health (NHS service)",
+			"title": "Hygiene for toddlers and children",
+			"url": "https://www.bedslutonchildrenshealth.nhs.uk/child-development-and-growing-up/hygiene/hygiene-for-toddlers-and-children/",
+			"main_use": "Personal hygiene",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		},
+		{
+			"id": "SRC-017",
+			"organisation": "Alder Hey Children's Hospital",
+			"title": "Personal Hygiene booklet",
+			"url": "https://www.alderhey.nhs.uk/conditions/patient-information-leaflets/personal-hygiene-five-steps-to-function-booklet/",
+			"main_use": "Personal hygiene",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-08",
+			"status": "unverified",
+			"licence_note": ""
+		}
+	]
+}

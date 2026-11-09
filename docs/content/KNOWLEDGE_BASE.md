@@ -1,0 +1,95 @@
+# Knowledge base: how the content is structured
+
+Last updated 2026-11-08. The game reads only the JSON files in `data/content/`. The markdown draft in `docs/planning/` is the starting point they were imported from.
+
+## Decisions
+- **Ages 4-6 only.** One child-facing answer per question (`age_band: "4-6"`). The draft's separate age 4 / 5 / 6 wordings are kept untouched in `age_variants_draft` for later age bands; the game does not use them.
+- **UK first, India planned.** Every question has `applies_to: ["GB"]`. India content does not exist yet (see "Adding India").
+- **Draft until specialists approve.** Nothing here is approved. Release builds show only approved items; debug builds show drafts.
+
+## Files
+| File | What it holds |
+|---|---|
+| `questions.json` | Questions and answers (schema v2, below) |
+| `sources.json` | The source register: one record per source, with a stable id (`SRC-001`) |
+| `regions.json` | The regions the game can serve (`GB`, `IN`) and their status |
+| `activities.json` | Activities; `linked_questions` lists the questions each one shows |
+
+## A question (schema v2)
+```
+id                 Q-HYGIENE-001          stable; never reuse; do not rename
+kb_ref             H1                     the number in the original draft
+category, topic    personal_hygiene / handwashing
+question_kind      why | how | when | what | other
+question           canonical wording
+alt_phrasings      []                     other ways a child might ask (for later)
+applies_to         ["GB"]                 regions; omit to apply everywhere
+sensitivity        health                 health | safety | general (health/safety need sources)
+answers[]          one entry per age band:
+    age_band         "4-6"
+    short_answer     what Yukti says (child-facing; no numbers)
+    real_life        the "try it for real" idea
+    child_text_basis age5 (or age4_because_age5_has_numerals)
+age_variants_draft {"4","5","6"}          original wordings, unused for now
+grown_ups_note     safety, jurisdiction, source_dates   (for the grown-ups area; figures go here)
+related            [question ids]         suggestions for the "what next" list
+review             see docs/REVIEW_WORKFLOW.md
+```
+Optional: `variant_of` (the id of the question this is a regional variant of), `explanation`, `analogy`, `fun_fact`, `narration`, `media` on an answer.
+
+## Rules the importer applied (mechanical, not medical)
+- Child answer = the draft's **age 5** wording; if that contains numerals, the **age 4** wording instead (only Q-SLEEP-003 so far). Figures such as fluoride strength or hours of sleep stay out of Yukti's voice and belong in the grown-ups note.
+- Text such as `--` and ` --- ` became proper dashes. No wording was otherwise changed.
+- Each URL in an item was matched to the source register; unmatched URLs stop the import.
+- Required reviewers per item come from the draft's checklist (e.g. dental for teeth, dietitian for food). Edit `required_roles` in the data if your process differs.
+- `related` and `topic` are navigation only and were assigned by the importer; adjust freely.
+
+## Known editorial follow-ups (for the reviewer)
+- **Q-HYGIENE-003 (how to wash hands):** the age-5 wording leaves out rinsing and drying; those are in the age-4 and age-6 wordings. Decide the final child wording before approval. The Wash Your Hands steps will need an ordered list (wet, soap, palms, backs, between fingers, thumbs, fingertips, rinse, dry) approved by the reviewer.
+- **Q-SLEEP-003 (how much sleep):** the numbers come from local NHS trust pages, not a national source; the child wording now says no figure.
+- **Q-HYGIENE-004/005:** sources include "Bedsluton Children's Health"; check the organisation's name and URL.
+- **NHS handwashing page:** its displayed review date (27 January 2026) has passed; recheck it.
+- **Gaps:** Clean Your Room and Sort the Waste have no questions. Waste sorting needs a "rules vary by council" note.
+- **Vaccines (Q-GERMS-003):** have the immunisation reviewer check tone for children who find needles worrying.
+
+## Importing and re-importing
+```
+godot --headless --path . -s tools/import_kb.gd -- --dry     # check only
+godot --headless --path . -s tools/import_kb.gd              # write the JSON
+```
+Re-running is safe: a question whose wording is unchanged keeps its review record; if its wording changed, earlier approvals move to `review.history`, the version increases and it returns to draft. Once reviewers start editing the JSON directly, treat the JSON as the master and stop re-importing from the markdown (or keep editing the markdown and re-import only when no one else has touched the JSON).
+
+## Adding content
+1. **New question in the same style:** add a section to the markdown (or add the object straight to `questions.json`), give it the next id in its category, list its sources, and set `status: draft`.
+2. **New source:** append a record to `sources.json` with the next `SRC-nnn` id; set `status: unverified`, fill `licence_note` after checking reuse terms, and record the date you checked it.
+3. **New activity link:** add the question ids to the activity's `linked_questions`.
+4. Run `tools/review_report.gd`: it checks every source, related-question and activity id exists.
+
+## Adding another age group
+Add a second object to the question's `answers` list with the new `age_band` (for example `"7-8"`), reviewed like any other wording. `ContentStore.AGE_BAND` selects which band the game serves; `answer_for(question)` returns it. No other change is needed. Reuse `age_variants_draft` as a starting point.
+
+## Adding India
+1. **Sources first.** Add India-appropriate sources to `sources.json` with `regions: ["IN"]`. Candidate authorities to evaluate (not yet checked, and current documents must be confirmed): the Ministry of Health and Family Welfare, the Indian Academy of Pediatrics, ICMR-NIN's dietary guidance for Indians, FSSAI "Eat Right India", the Indian Dental Association, and the national immunisation schedule.
+2. **One record per region.** Where India guidance differs (food groups, the immunisation schedule, "5 A Day", free dental care, units), write a separate question record with `applies_to: ["IN"]` and `variant_of` pointing at the UK one. Where the guidance is genuinely identical, add `"IN"` to `applies_to` only after an India reviewer has checked it against Indian sources.
+3. **Reviewers.** The same specialist roles apply, but they must be qualified for India. Change `required_roles` or add a role such as `india_jurisdiction_check`.
+4. **Switch it on.** Set the region's `status` to `active` in `regions.json`, then add an in-app way to choose the region (a grown-ups setting, not location detection). Until India content exists, `ContentStore.set_region("IN")` shows no questions, which is why there is no in-app switch yet.
+5. **Language and culture.** English is fine for a start, but foods, names and examples in the stories should suit Indian families too, and Hindi or other languages need their own review.
+
+## Step-by-step activities (sequence games)
+An activity with `"mechanic": "sequence"` and a `steps` list plays as the "What comes next?" game (`scripts/activities/sequence_game.gd`). The steps are health content: they are covered by the activity's review record and approval fingerprint, so editing one voids its approval.
+
+```
+steps[]:   id, label (short, on the picture card), text (caption), say (Yukti's line),
+           anim (picture to play; see HandsAnimation.STEP_IDS), nhs_step ([source step numbers])
+ask_first, finish_line, try_it_line   Yukti's opening, closing and real-life lines
+grown_ups_text                        shown behind the grown-ups gate (the "i" button)
+review.sources                        the sources the "i" button lists and may open
+linked_questions                      the questions offered under "Ask Yukti Why?"
+```
+Handwashing is the first. Its 10 steps cover all 11 NHS steps (the NHS "dry" and "turn off the tap with the towel" steps share one card). To add another routine such as Brush Your Teeth: add an activity with its own steps and sources, and add animations for it (a new drawing class next to `HandsAnimation`, chosen by the activity's `animation` field once there is a second one).
+
+## External links (the "i" button)
+The "i" opens a grown-ups sheet only after a 1.6-second press-and-hold. The sheet lists the activity's sources and can open each in the web browser. `ExternalLinks` refuses anything that is not an https address listed in `sources.json`. Children never reach it unaided; test the gate with a child before release.
+
+## Stars (rewards for effort, not speed)
+1 star for finishing, a 2nd for asking at least one Why question, a 3rd for taking the real-life challenge. No timers, no penalties, no streaks; wrong picks cost nothing.

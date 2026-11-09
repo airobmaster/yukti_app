@@ -1,0 +1,1029 @@
+{
+	"schema_version": 2,
+	"questions": [
+		{
+			"id": "Q-HYGIENE-001",
+			"kb_ref": "H1",
+			"category": "personal_hygiene",
+			"topic": "handwashing",
+			"question_kind": "why",
+			"question": "Why should I wash my hands?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Soap and water wash away many germs that can make people ill.",
+					"real_life": "Wash before eating and after using the toilet.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Washing with soap helps take dirt and germs off our hands.",
+				"5": "Soap and water wash away many germs that can make people ill.",
+				"6": "Clean hands help stop germs moving from our hands to food, faces and other people."
+			},
+			"grown_ups_note": {
+				"safety": "Handwashing reduces the spread of many germs; it does not prevent every illness.",
+				"jurisdiction": "NHS-facing UK guidance; UKHSA guidance for educational and childcare settings. Check nation-specific setting policies.",
+				"source_dates": "NHS page displayed last review: 27 January 2023; displayed next review date: 27 January 2026 (now passed and should be rechecked). UKHSA page updated 7 September 2026."
+			},
+			"related": [
+				"Q-HYGIENE-002",
+				"Q-HYGIENE-003",
+				"Q-GERMS-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-001",
+					"SRC-012"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"infection_prevention"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-HYGIENE-002",
+			"kb_ref": "H2",
+			"category": "personal_hygiene",
+			"topic": "handwashing",
+			"question_kind": "when",
+			"question": "When should I wash my hands?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "After the toilet, before food, after playing outside and after touching animals.",
+					"real_life": "Make handwashing part of the routine when coming in from play.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Before we eat and after using the toilet.",
+				"5": "After the toilet, before food, after playing outside and after touching animals.",
+				"6": "Also after coughing, sneezing or blowing your nose, and before preparing or eating food."
+			},
+			"grown_ups_note": {
+				"safety": "Add relevant local childcare or school routines where needed.",
+				"jurisdiction": "UK-facing NHS guidance; UKHSA educational/childcare setting guidance.",
+				"source_dates": "NHS page displayed last review: 27 January 2023; UKHSA page updated 7 September 2026."
+			},
+			"related": [
+				"Q-HYGIENE-001",
+				"Q-HYGIENE-003",
+				"Q-GERMS-002"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-001",
+					"SRC-012"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"infection_prevention"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-HYGIENE-003",
+			"kb_ref": "H3",
+			"category": "personal_hygiene",
+			"topic": "handwashing",
+			"question_kind": "how",
+			"question": "How do I wash my hands properly?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Rub your palms, the backs of your hands and between your fingers with soap.",
+					"real_life": "Sing a short handwashing song. NHS guidance suggests approximately the time it takes to sing \"Happy Birthday\" twice.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Wet your hands, use soap, rub all over, rinse and dry.",
+				"5": "Rub your palms, the backs of your hands and between your fingers with soap.",
+				"6": "Clean your palms, backs, between your fingers, thumbs and fingertips with soap; rinse and dry well. Aim for about 20 seconds."
+			},
+			"grown_ups_note": {
+				"safety": "The child should clean all hand surfaces, not focus only on timing.",
+				"jurisdiction": "UK-facing NHS guidance.",
+				"source_dates": "Displayed last review: 27 January 2023; displayed next review date: 27 January 2026 (recheck)."
+			},
+			"related": [
+				"Q-HYGIENE-001",
+				"Q-HYGIENE-002"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-001"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"infection_prevention"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-HYGIENE-004",
+			"kb_ref": "H4",
+			"category": "personal_hygiene",
+			"topic": "washing_body_hair",
+			"question_kind": "why",
+			"question": "Why do I need to wash my body?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Washing helps keep our skin clean after we play and get sweaty.",
+					"real_life": "Wash with a grown-up's help when needed after messy play.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "A wash helps take sweat and dirt off our skin.",
+				"5": "Washing helps keep our skin clean after we play and get sweaty.",
+				"6": "Washing our body with water and a suitable cleanser helps remove sweat and dirt."
+			},
+			"grown_ups_note": {
+				"safety": "Do not prescribe daily bathing or a particular product. Skin conditions and sensory needs vary. Never leave a young child alone in a bath.",
+				"jurisdiction": "England NHS service / NHS Trust resources; practical educational information, not a UK-wide clinical rule.",
+				"source_dates": "Bedsluton page displayed last review: 1 November 2024. Alder Hey publication/review date not established in this research pass."
+			},
+			"related": [
+				"Q-HYGIENE-005",
+				"Q-HYGIENE-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-016",
+					"SRC-017"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-HYGIENE-005",
+			"kb_ref": "H5",
+			"category": "personal_hygiene",
+			"topic": "washing_body_hair",
+			"question_kind": "why",
+			"question": "Why do I need to keep my hair clean?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Washing helps remove dirt and brushing helps untangle our hair.",
+					"real_life": "Ask a trusted grown-up to help choose a gentle hair-care routine.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "We wash and brush our hair to help keep it clean and tidy.",
+				"5": "Washing helps remove dirt and brushing helps untangle our hair.",
+				"6": "Hair-care routines depend on hair type and what feels comfortable. We do not need to wash it every time we bathe."
+			},
+			"grown_ups_note": {
+				"safety": "Avoid prescribing a fixed hair-washing frequency; hair texture, scalp and skin conditions differ.",
+				"jurisdiction": "England NHS service / NHS Trust resources.",
+				"source_dates": "Bedsluton page displayed last review: 1 November 2024; Alder Hey date not established in this research pass."
+			},
+			"related": [
+				"Q-HYGIENE-004"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-016",
+					"SRC-017"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-FOOD-001",
+			"kb_ref": "F1",
+			"category": "food_nutrition",
+			"topic": "balanced_diet",
+			"question_kind": "why",
+			"question": "Why should I eat different kinds of food?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Eating different foods gives our bodies a mix of things they need to grow, play and learn.",
+					"real_life": "Make a colourful plate with foods the family enjoys.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Different foods help our bodies in different ways.",
+				"5": "Eating different foods gives our bodies a mix of things they need to grow, play and learn.",
+				"6": "A varied, balanced diet includes different food groups because they provide different nutrients and energy."
+			},
+			"grown_ups_note": {
+				"safety": "Do not suggest one food alone makes a child clever, strong or healthy.",
+				"jurisdiction": "NICE guidance is UK-relevant but implementation can vary; NG247 recommendations cover children up to age 5. NHS Eatwell advice is intended for the general population from around age 2. Confirm age-6 applicability.",
+				"source_dates": "NICE NG247 published 15 January 2025; NHS page publication/review date not established in this research pass."
+			},
+			"related": [
+				"Q-FOOD-002",
+				"Q-FOOD-004"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-003",
+					"SRC-006"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"dietitian"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-FOOD-002",
+			"kb_ref": "F2",
+			"category": "food_nutrition",
+			"topic": "fruit_vegetables",
+			"question_kind": "why",
+			"question": "Why are fruit and vegetables helpful?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "They help our bodies stay well and help our tummies work.",
+					"real_life": "Offer familiar favourites and let the child explore a new vegetable without pressure.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Fruit and vegetables give our bodies useful vitamins and fibre.",
+				"5": "They help our bodies stay well and help our tummies work.",
+				"6": "Fruit and vegetables provide fibre, vitamins and minerals. Eating a variety helps us get different nutrients."
+			},
+			"grown_ups_note": {
+				"safety": "Do not promise that a particular fruit or vegetable prevents illness. Portion sizes depend on age and appetite.",
+				"jurisdiction": "UK-facing NHS guidance; NICE child nutrition recommendations cover ages 1–5.",
+				"source_dates": "NICE NG247 published 15 January 2025; NHS page date not established in this research pass."
+			},
+			"related": [
+				"Q-FOOD-001",
+				"Q-FOOD-005"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-004",
+					"SRC-003"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"dietitian"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-FOOD-003",
+			"kb_ref": "F3",
+			"category": "food_nutrition",
+			"topic": "hydration",
+			"question_kind": "why",
+			"question": "Why is drinking water important?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Having drinks through the day helps our bodies stay hydrated.",
+					"real_life": "Have water available during play and with meals.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Water helps replace the water our bodies use.",
+				"5": "Having drinks through the day helps our bodies stay hydrated.",
+				"6": "Water helps our bodies work properly. We may need more when it is hot, we are active or we are unwell."
+			},
+			"grown_ups_note": {
+				"safety": "Do not give a fixed fluid target in this child-facing answer; needs vary. Follow clinical advice for children with specific conditions.",
+				"jurisdiction": "UK-facing NHS guidance.",
+				"source_dates": "Page date not established in this research pass."
+			},
+			"related": [
+				"Q-FOOD-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-005"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"dietitian"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-FOOD-004",
+			"kb_ref": "F4",
+			"category": "food_nutrition",
+			"topic": "balanced_diet",
+			"question_kind": "what",
+			"question": "What foods help give me energy?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Starchy foods such as bread, oats, rice and potatoes give us energy.",
+					"real_life": "Porridge, toast, rice or potatoes can all be part of meals.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Foods like bread, rice and potatoes give our bodies energy to play.",
+				"5": "Starchy foods such as bread, oats, rice and potatoes give us energy.",
+				"6": "Starchy foods are one part of a balanced diet. Higher-fibre choices can make meals more nourishing."
+			},
+			"grown_ups_note": {
+				"safety": "Do not describe carbohydrates as bad or suggest one food is enough for a balanced diet.",
+				"jurisdiction": "NHS Eatwell guidance is intended for the general population from around age 2; NICE NG247 covers children up to age 5.",
+				"source_dates": "NICE NG247 published 15 January 2025; NHS page date not established in this research pass."
+			},
+			"related": [
+				"Q-FOOD-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-006",
+					"SRC-003"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"dietitian"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-FOOD-005",
+			"kb_ref": "F5",
+			"category": "food_nutrition",
+			"topic": "fruit_vegetables",
+			"question_kind": "what",
+			"question": "What if I do not like a new food?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Sometimes it takes many chances to get used to a new food. You can try again another day.",
+					"real_life": "Help wash or prepare a vegetable, with adult supervision.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "You can look at it or smell it. You do not have to taste it right now.",
+				"5": "Sometimes it takes many chances to get used to a new food. You can try again another day.",
+				"6": "Seeing, touching or tasting a new food at different times can help it feel more familiar."
+			},
+			"grown_ups_note": {
+				"safety": "Never force, shame or use food as a reward. Consider allergies, sensory differences, feeding difficulties and cultural preferences.",
+				"jurisdiction": "NICE recommendations cover children aged 1–5; professional review is needed before extending detailed advice to age 6.",
+				"source_dates": "Published 15 January 2025."
+			},
+			"related": [
+				"Q-FOOD-002"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-003"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"dietitian"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-TEETH-001",
+			"kb_ref": "T1",
+			"category": "oral_health",
+			"topic": "teeth",
+			"question_kind": "why",
+			"question": "Why should I brush my teeth?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Toothpaste with fluoride helps protect teeth from tooth decay.",
+					"real_life": "Brush in the morning and last thing at night.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Brushing helps clean our teeth and keep them healthy.",
+				"5": "Toothpaste with fluoride helps protect teeth from tooth decay.",
+				"6": "Brushing removes plaque, and fluoride toothpaste helps prevent and control tooth decay."
+			},
+			"grown_ups_note": {
+				"safety": "Avoid suggesting brushing guarantees that a child will never get tooth decay.",
+				"jurisdiction": "UK-facing NHS dental advice.",
+				"source_dates": "Last reviewed 30 June 2025; next review due 30 June 2028."
+			},
+			"related": [
+				"Q-TEETH-002",
+				"Q-TEETH-003"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-002"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"dental"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-TEETH-002",
+			"kb_ref": "T2",
+			"category": "oral_health",
+			"topic": "teeth",
+			"question_kind": "how",
+			"question": "How should I brush my teeth?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Brush for about two minutes, twice a day. A grown-up should watch and help.",
+					"real_life": "Use a timer or a two-minute song. Spit out after brushing and do not rinse.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Use a little pea-sized blob of fluoride toothpaste and brush with a grown-up helping.",
+				"5": "Brush for about two minutes, twice a day. A grown-up should watch and help.",
+				"6": "Use a pea-sized amount of toothpaste with 1,000–1,500 ppm fluoride; brush for about two minutes at least twice daily, with an adult supervising."
+			},
+			"grown_ups_note": {
+				"safety": "Store toothpaste out of reach and do not swallow it. A dentist may advise a different fluoride strength for an individual child.",
+				"jurisdiction": "UK-facing NHS advice; the page gives specific advice for children aged 3–6.",
+				"source_dates": "Last reviewed 30 June 2025; next review due 30 June 2028."
+			},
+			"related": [
+				"Q-TEETH-001",
+				"Q-TEETH-003"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-002"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"dental"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-TEETH-003",
+			"kb_ref": "T3",
+			"category": "oral_health",
+			"topic": "teeth",
+			"question_kind": "why",
+			"question": "Why do I visit the dentist?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "The dentist can check our teeth and help us learn how to care for them.",
+					"real_life": "A check-up is a chance for the dentist to look at and count your teeth.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "The dentist helps look after our teeth.",
+				"5": "The dentist can check our teeth and help us learn how to care for them.",
+				"6": "Regular dental visits help the dentist spot problems early and give advice to protect teeth."
+			},
+			"grown_ups_note": {
+				"safety": "Do not promise that visits will never hurt or that every child needs the same appointment interval; follow the dentist's advice.",
+				"jurisdiction": "UK-facing NHS advice. NHS dental care for children is free in the UK.",
+				"source_dates": "Last reviewed 30 June 2025; next review due 30 June 2028."
+			},
+			"related": [
+				"Q-TEETH-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-002"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"dental"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-SLEEP-001",
+			"kb_ref": "S1",
+			"category": "sleep_activity",
+			"topic": "sleep",
+			"question_kind": "why",
+			"question": "Why do I need sleep?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Sleep helps you feel ready for a new day of playing and learning.",
+					"real_life": "A calm bedtime routine can help your body get ready for sleep.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Sleep gives your body and brain time to rest.",
+				"5": "Sleep helps you feel ready for a new day of playing and learning.",
+				"6": "Sleep supports rest, learning and emotional wellbeing. Children's sleep needs vary."
+			},
+			"grown_ups_note": {
+				"safety": "Do not imply a child is naughty if they find sleep difficult.",
+				"jurisdiction": "NHS-facing guidance; Healthier Together is a regional NHS-supported resource. Check age coverage.",
+				"source_dates": "Publication/review dates not established in this research pass."
+			},
+			"related": [
+				"Q-SLEEP-002",
+				"Q-SLEEP-003"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-007",
+					"SRC-008"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"sleep"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-SLEEP-002",
+			"kb_ref": "S2",
+			"category": "sleep_activity",
+			"topic": "sleep",
+			"question_kind": "what",
+			"question": "What can I do to get ready for bed?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Doing calm things in the same order can help you get ready for sleep.",
+					"real_life": "Story, cuddle, lights down and goodnight.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Put toys away, put on pyjamas, brush teeth and listen to a story.",
+				"5": "Doing calm things in the same order can help you get ready for sleep.",
+				"6": "A predictable, relaxing routine and less screen use before bed can help children settle."
+			},
+			"grown_ups_note": {
+				"safety": "Adapt routines for disability, sensory needs and family circumstances.",
+				"jurisdiction": "UK-facing NHS advice; confirm applicability to age 6.",
+				"source_dates": "Page date not established in this research pass."
+			},
+			"related": [
+				"Q-SLEEP-001",
+				"Q-TEETH-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-007"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"sleep"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-SLEEP-003",
+			"kb_ref": "S3",
+			"category": "sleep_activity",
+			"topic": "sleep",
+			"question_kind": "how",
+			"question": "How much sleep do I need?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Many children your age need lots of sleep, including naps if they still need them.",
+					"real_life": "A grown-up can help choose a bedtime that allows enough rest before getting up.",
+					"child_text_basis": "age4_because_age5_has_numerals"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Many children your age need lots of sleep, including naps if they still need them.",
+				"5": "Children aged 3–5 usually need around 10–13 hours of sleep in 24 hours, including naps.",
+				"6": "Many 6-year-olds need around 9–12 hours in 24 hours, but children differ."
+			},
+			"grown_ups_note": {
+				"safety": "The age-6 numerical range requires confirmation by a paediatric sleep specialist before publication. Sleep needs vary between children.",
+				"jurisdiction": "Local NHS service sources; not a single UK-wide sleep standard.",
+				"source_dates": "Publication/review dates not established in this research pass."
+			},
+			"related": [
+				"Q-SLEEP-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-008",
+					"SRC-009"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"sleep"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-SLEEP-004",
+			"kb_ref": "S4",
+			"category": "sleep_activity",
+			"topic": "physical_activity",
+			"question_kind": "why",
+			"question": "Why should I move and play every day?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Active play helps your muscles, bones, movement skills and sleep.",
+					"real_life": "Dancing, walking, climbing, riding a scooter or playing chase with safe supervision.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Moving, dancing and playing help your body grow strong and practise new skills.",
+				"5": "Active play helps your muscles, bones, movement skills and sleep.",
+				"6": "Moving regularly supports health, coordination, confidence and learning."
+			},
+			"grown_ups_note": {
+				"safety": "Official targets differ by age: - Ages 1–5: at least 180 minutes of varied activity spread throughout the day. For children aged 3–4, this includes at least 60 minutes of moderate-to-vigorous activity. - Ages 5–18: an average of at least 60 minutes of moderate-to-vigorous activity per day across the week.\nDo not give one undifferentiated activity target to all children aged 4–6.",
+				"jurisdiction": "UK Chief Medical Officers' guidance.",
+				"source_dates": "Both infographic pages updated 16 July 2026."
+			},
+			"related": [
+				"Q-SLEEP-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-010",
+					"SRC-011"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-GERMS-001",
+			"kb_ref": "G1",
+			"category": "germs_illness",
+			"topic": "germs",
+			"question_kind": "what",
+			"question": "What are germs?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Some germs, like viruses and bacteria, can cause infections. Many are too small to see without special tools.",
+					"real_life": "Use glitter on hands to demonstrate how things can spread, clearly explaining that glitter is only a model, not a germ.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Germs are tiny things we cannot usually see that can sometimes make people ill.",
+				"5": "Some germs, like viruses and bacteria, can cause infections. Many are too small to see without special tools.",
+				"6": "Germs include viruses and bacteria. Some can spread between people and cause infections, while not all microbes are harmful."
+			},
+			"grown_ups_note": {
+				"safety": "Do not teach that all bacteria or all microbes are dangerous.",
+				"jurisdiction": "UKHSA educational/childcare setting guidance; NHS-facing page.",
+				"source_dates": "UKHSA page updated 7 September 2026; NHS common-cold page last reviewed 22 March 2024."
+			},
+			"related": [
+				"Q-HYGIENE-001",
+				"Q-GERMS-002"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-012",
+					"SRC-013"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"infection_prevention"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-GERMS-002",
+			"kb_ref": "G2",
+			"category": "germs_illness",
+			"topic": "germs",
+			"question_kind": "how",
+			"question": "How can I help stop germs spreading when I cough or sneeze?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Put used tissues in the bin, then wash your hands.",
+					"real_life": "Practise a tissue-to-bin routine with a pretend sneeze.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "Catch your cough or sneeze in a tissue or your elbow.",
+				"5": "Put used tissues in the bin, then wash your hands.",
+				"6": "Cover your nose and mouth with a tissue. If none is available, use your inner elbow, then bin the tissue and clean your hands."
+			},
+			"grown_ups_note": {
+				"safety": "Do not teach children to cough into their hands. Adult help may be needed with tissues and handwashing.",
+				"jurisdiction": "UKHSA educational/childcare setting guidance; NHS-facing page.",
+				"source_dates": "UKHSA page updated 7 September 2026; NHS page last reviewed 22 March 2024."
+			},
+			"related": [
+				"Q-GERMS-001",
+				"Q-HYGIENE-002"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-012",
+					"SRC-013"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"infection_prevention"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		},
+		{
+			"id": "Q-GERMS-003",
+			"kb_ref": "G3",
+			"category": "germs_illness",
+			"topic": "vaccines",
+			"question_kind": "how",
+			"question": "How do vaccines help protect people?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "health",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Vaccines teach your immune system how to recognise certain germs, so it can protect you better.",
+					"real_life": "Explain it as a practice lesson for the body's defence team.",
+					"child_text_basis": "age5"
+				}
+			],
+			"age_variants_draft": {
+				"4": "A vaccine helps your body's protection practise recognising a germ.",
+				"5": "Vaccines teach your immune system how to recognise certain germs, so it can protect you better.",
+				"6": "Vaccines train the immune system to recognise specific infections and reduce the risk of serious illness. Protection varies by vaccine."
+			},
+			"grown_ups_note": {
+				"safety": "Never promise complete protection. Do not show an individual child's vaccination schedule in the game. Direct parents to the relevant national NHS service for current advice.",
+				"jurisdiction": "UK schedule implementation can differ across England, Scotland, Wales and Northern Ireland.",
+				"source_dates": "UKHSA schedule includes a schedule from 1 September 2026; confirm the current schedule at publication time."
+			},
+			"related": [
+				"Q-GERMS-001"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-014",
+					"SRC-015"
+				],
+				"required_roles": [
+					"paediatric_public_health",
+					"jurisdiction_check",
+					"immunisation"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
+			}
+		}
+	]
+}

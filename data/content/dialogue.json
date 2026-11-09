@@ -1,0 +1,41 @@
+{
+	"schema_version": 1,
+	"lines": [
+		{
+			"id": "home_greeting",
+			"text": "Hi, I'm Yukti! What shall we explore today?",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder line."}
+		},
+		{
+			"id": "sequence_ask",
+			"text": "What comes next?",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder line."}
+		},
+		{
+			"id": "sequence_oops",
+			"text": "Hmm, not that one yet. Have another look!",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Gentle, non-punitive."}
+		},
+		{
+			"id": "sequence_hint",
+			"text": "Here's a clue: try the card with the yellow glow.",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Shown after two tries."}
+		},
+		{
+			"id": "sequence_why_intro",
+			"text": "Do you want to ask me WHY?",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder line."}
+		},
+		{
+			"id": "activity_done",
+			"text": "You did it! Now I wonder... WHY does it matter? Let's find out!",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder line."}
+		}
+	]
+}
