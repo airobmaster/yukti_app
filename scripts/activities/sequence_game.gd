@@ -3,9 +3,9 @@ extends Control
 ## "What comes next?": the child chooses the next step of a routine from three
 ## picture cards. A wrong pick is never punished: Yukti gently says to look
 ## again and, after two tries, points at the right card. Each correct step
-## plays its animation. At the end the child can ask Yukti WHY and take the
-## real-life challenge. Stars reward finishing (1), curiosity (2) and trying
-## it for real (3), never speed or perfection.
+## plays its animation. At the end the child can play again, finish, or open
+## "Ask Yukti Why?" (its own screen). Stars reward finishing (1), curiosity (2)
+## and trying it for real (3), never speed or perfection.
 ##
 ## Driven entirely by the activity's data (steps, lines, linked questions), so
 ## Brush Your Teeth can reuse it. Used by ActivityScreen.
@@ -27,22 +27,16 @@ var info_button: InfoButton
 var _activity: Dictionary
 var _steps: Array
 var _sources: Array
-var _stage: HandsAnimation
+var _stage: StepAnimation
 var _caption: Label
 var _slot: CharacterSlot
 var _bubble: SpeechBubble
-var _answer_scroll: ScrollContainer
-var _answer_box: VBoxContainer
-var _answer_question: Label
-var _answer_text: Label
-var _answer_try: Label
 var _cards: HBoxContainer
-var _why: WhyPanel
+var _end_panel: Control
 var _index: int = 0
 var _tries: int = 0
 var _locked: bool = false
 var _correct_card: Button
-var _asked_any: bool = false
 
 
 func _init(activity: Dictionary, sources: Array) -> void:
@@ -92,7 +86,7 @@ func _build_stage() -> Control:
 	panel.add_theme_stylebox_override("panel", style)
 	var column := VBoxContainer.new()
 	panel.add_child(column)
-	_stage = HandsAnimation.new()
+	_stage = _new_picture()
 	_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_stage.custom_minimum_size = Vector2(300, 150)
 	column.add_child(_stage)
@@ -103,45 +97,7 @@ func _build_stage() -> Control:
 	_caption.add_theme_color_override("font_color", UiKit.COLOR_TEXT)
 	column.add_child(_caption)
 
-	# While the child asks Why, the answer fills this big card instead of the animation.
-	# It scrolls on its own, so a long explanation can never push the
-	# "Ask Yukti Why?" row off the screen.
-	_answer_scroll = ScrollContainer.new()
-	_answer_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_answer_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_answer_scroll.visible = false
-	_answer_box = VBoxContainer.new()
-	_answer_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_answer_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_answer_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	_answer_box.add_theme_constant_override("separation", 14)
-	_answer_scroll.add_child(_answer_box)
-	_answer_question = _answer_label(30, UiKit.COLOR_PRIMARY)
-	_answer_text = _answer_label(42, UiKit.COLOR_TEXT)
-	_answer_try = _answer_label(30, UiKit.COLOR_TEXT)
-	_answer_box.add_child(_answer_question)
-	_answer_box.add_child(_answer_text)
-	_answer_box.add_child(_answer_try)
-	column.add_child(_answer_scroll)
 	return panel
-
-
-func _answer_label(font_size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
-	return label
-
-
-func _set_answer_mode(on: bool) -> void:
-	_answer_scroll.visible = on
-	if on:
-		_answer_scroll.scroll_vertical = 0
-	_stage.visible = not on
-	_caption.visible = not on
 
 
 func _build_yukti_column() -> Control:
@@ -150,6 +106,7 @@ func _build_yukti_column() -> Control:
 	column.add_theme_constant_override("separation", 8)
 	_bubble = SpeechBubble.new("", 360.0, SpeechBubble.Tail.DOWN_LEFT)
 	_bubble.font_size = 30
+	_bubble.set_tappable(true)  # tap to hear it again
 	_bubble.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_child(_bubble)
 	_slot = CharacterSlot.new()
@@ -164,6 +121,10 @@ func _ready() -> void:
 	if store != null and store.get("reduced_motion") == true:
 		_stage.animated = false
 	_slot.character.gaze_target = null
+	_slot.tapped.connect(func() -> void:  # tapping Yukti repeats what she said
+		var narrator := get_node_or_null("/root/Narrator")
+		if narrator != null:
+			narrator.replay())
 	if _steps.is_empty():
 		_say("Yukti can't find the steps for this game.")
 		return
@@ -176,12 +137,14 @@ func _ask() -> void:
 	_locked = false
 	_tries = 0
 	_correct_card = null
-	_set_answer_mode(false)
 	_clear_cards()
 	var step: Dictionary = _steps[_index]
 	_stage.show_step("ready")
 	_caption.text = ""
-	_say(str(_activity.get("ask_first", "")) if _index == 0 and str(_activity.get("ask_first", "")) != "" else _line("sequence_ask", "What comes next?"))
+	if _index == 0 and str(_activity.get("ask_first", "")) != "":
+		_say(str(_activity.ask_first), NarrationScript.activity_id(_activity.id, "ask_first"))
+	else:
+		_say(_line("sequence_ask", "What comes next?"), NarrationScript.line_id("sequence_ask"))
 	_slot.character.show_mood("curious")
 	_look_at_stage()
 	for choice in _choices_for(_index):
@@ -223,7 +186,7 @@ func _make_card(step: Dictionary) -> Button:
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner.add_theme_constant_override("separation", 0)
 	card.add_child(inner)
-	var picture := HandsAnimation.new()
+	var picture := _new_picture()
 	picture.preview = true
 	picture.show_step(str(step.get("anim", "ready")))
 	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -236,7 +199,8 @@ func _make_card(step: Dictionary) -> Button:
 	label.add_theme_color_override("font_color", UiKit.COLOR_TEXT)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner.add_child(label)
-	card.pressed.connect(_on_card.bind(step, card))
+	# Hover (mouse) or first tap (touch) lets Yukti ask "Is it ...?"; a second tap chooses.
+	ListenGate.attach(card, NarrationScript.option_text(step), NarrationScript.option_id(str(_activity.id), str(step.id)), _on_card.bind(step, card), true)
 	return card
 
 
@@ -267,11 +231,12 @@ func _correct(step: Dictionary, card: Button) -> void:
 	progress_dots.set_filled(_index + 1)
 	_stage.show_step(str(step.get("anim", "ready")))
 	_caption.text = str(step.get("text", ""))
-	_say(str(step.get("say", step.get("text", ""))))
+	_say(str(step.get("say", step.get("text", ""))), NarrationScript.step_id(_activity.id, step.id))
 	_slot.character.show_mood("explaining" if _index % 2 == 0 else "cheering")
 	_slot.character.hop()
 	_look_at_stage()
 	await _pause(show_seconds)
+	await _wait_for_narration(6.0)  # never cut her off mid-sentence
 	if not is_inside_tree():
 		return
 	_index += 1
@@ -284,12 +249,12 @@ func _correct(step: Dictionary, card: Button) -> void:
 func _wrong(card: Button) -> void:
 	_tries += 1
 	card.disabled = true
-	_say(_line("sequence_oops", "Hmm, not that one yet. Have another look!"))
+	_say(_line("sequence_oops", "Hmm, try another one!"), NarrationScript.line_id("sequence_oops"))
 	_slot.character.show_mood("oops")
 	if _tries >= 2 and _correct_card != null:
 		# After two tries, point at the right card. No penalty, no counting.
 		_correct_card.add_theme_stylebox_override("normal", _card_style(Color("#FFF6CC"), Color("#FDC90A"), 10))
-		_say(_line("sequence_hint", "Here's a clue: try the card with the yellow glow."))
+		_say(_line("sequence_hint", "Try the glowing card!"), NarrationScript.line_id("sequence_hint"))
 	await _pause(1.4)
 	if is_inside_tree() and not _locked:
 		_slot.character.show_mood("curious")
@@ -303,60 +268,67 @@ func _finish() -> void:
 	SaveStore.complete_activity(str(_activity.id), 1)
 	_stage.show_step("clean")
 	_caption.text = ""
-	_say(str(_activity.get("finish_line", "")))
+	_say(str(_activity.get("finish_line", "")), NarrationScript.activity_id(_activity.id, "finish_line"))
 	_slot.character.show_mood("done")
 	_slot.character.hop()
 	await _pause(finish_delay)
+	await _wait_for_narration(6.0)
 	if not is_inside_tree():
 		return
-	_show_why()
+	_show_end_panel()
 
 
-func _show_why() -> void:
-	var questions := ContentStore.questions_for_activity(str(_activity.id))
-	var try_text := str(_activity.get("try_it_line", ""))
-	_why = WhyPanel.new(questions, try_text != "")
-	_why.stars.set_filled(maxi(SaveStore.stars_for(str(_activity.id)), 1))
-	_why.question_chosen.connect(_on_question)
-	_why.try_it_pressed.connect(_on_try_it)
-	_why.replay_pressed.connect(func() -> void: replay_requested.emit())
-	_why.done_pressed.connect(func() -> void: SceneNav.go("home"))
-	_cards.add_child(_why)
-	_why.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+func _show_end_panel() -> void:
+	var panel := HBoxContainer.new()
+	panel.add_theme_constant_override("separation", 16)
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_end_panel = panel
+	var stars := ProgressDots.new(3, "star")
+	stars.set_filled(maxi(SaveStore.stars_for(str(_activity.id)), 1))
+	panel.add_child(stars)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_child(spacer)
+	if not ContentStore.questions_for_activity(str(_activity.id)).is_empty():
+		panel.add_child(_end_button("Ask Yukti Why?", "speech", "ask_why", 330.0, func() -> void: SceneNav.go("why", {"activity_id": str(_activity.id)})))
+	panel.add_child(_end_button("Play again", "replay", "play_again", 230.0, func() -> void: replay_requested.emit()))
+	panel.add_child(_end_button("All done", "tick", "all_done", 200.0, func() -> void: SceneNav.go("home")))
+	_cards.add_child(panel)
 	_slot.character.gaze_target = null
-	_say(_line("sequence_why_intro", "Do you want to ask me WHY?") if not questions.is_empty() else "")
 
 
-func _on_question(question: Dictionary) -> void:
-	var answer := ContentStore.answer_for(question)
-	var real_life := str(answer.get("real_life", ""))
-	_answer_question.text = str(question.get("question", ""))
-	_answer_text.text = str(answer.get("short_answer", "I don't know yet. Let's find out together!"))
-	_answer_try.text = "Try it: %s" % real_life if real_life != "" else ""
-	_answer_try.visible = real_life != ""
-	_set_answer_mode(true)
-	_say("")  # the answer is on the big card; Yukti keeps her room
-	_slot.character.show_mood("explaining")
-	_slot.character.hop()
-	if not _asked_any:
-		_asked_any = true
-		SaveStore.complete_activity(str(_activity.id), 2)
-		_why.stars.set_filled(maxi(SaveStore.stars_for(str(_activity.id)), 2))
-
-
-func _on_try_it() -> void:
-	SaveStore.complete_activity(str(_activity.id), 3)
-	_why.stars.set_filled(3)
-	_say(str(_activity.get("try_it_line", "")))
-	_slot.character.show_mood("cheering")
-	_slot.character.hop()
+func _end_button(text: String, glyph: String, key: String, width: float, action: Callable) -> Button:
+	var button := GlyphButton.new(glyph, 40.0)
+	button.text = text
+	button.custom_minimum_size = Vector2(width, 84)
+	button.add_theme_font_size_override("font_size", 26)
+	button.pressed.connect(action)
+	ListenGate.attach(button, NarrationScript.BUTTONS[key], NarrationScript.button_id(key), Callable(), false)
+	return button
 
 
 # -------------------------------------------------------------------- helpers
 
-func _say(text: String) -> void:
+## Show Yukti's line in her bubble and read it aloud. `narration_id` comes from
+## NarrationScript so a later recording lines up with the right text.
+func _say(text: String, narration_id: String = "") -> void:
 	_bubble.visible = text != ""
 	_bubble.set_text(text)
+	var narrator := get_node_or_null("/root/Narrator")
+	if narrator != null and text != "":
+		narrator.speak(text, narration_id)
+
+
+## Give her time to finish a sentence before the next round starts (but never
+## wait forever if something goes wrong).
+func _wait_for_narration(max_seconds: float) -> void:
+	var narrator := get_node_or_null("/root/Narrator")
+	var waited := 0.0
+	while narrator != null and narrator.is_speaking() and waited < max_seconds:
+		await _pause(0.2)
+		waited += 0.2
+		if not is_inside_tree():
+			return
 
 
 func _line(line_id: String, fallback: String) -> String:
@@ -388,3 +360,12 @@ func _pause(seconds: float) -> void:
 	timer.start(seconds)
 	await timer.timeout
 	timer.queue_free()
+
+
+## The picture that shows each step. The activity's "animation" field picks it.
+func _new_picture() -> StepAnimation:
+	match str(_activity.get("animation", "hands")):
+		"teeth":
+			return TeethAnimation.new()
+		_:
+			return HandsAnimation.new()

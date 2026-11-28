@@ -94,7 +94,34 @@ func _init() -> void:
 		print("Dry run: nothing written.")
 		quit(0)
 		return
-	_write(SOURCES_OUT, {"schema_version": 1, "sources": sources})
+	# Sources added by hand (for example for a new game) must survive a re-import.
+	var all_sources := sources.duplicate()
+	var known_urls := {}
+	var known_ids := {}
+	for source in sources:
+		known_urls[str(source.url).to_lower().rstrip("/")] = true
+		known_ids[source.id] = true
+	var kept_by_hand := 0
+	var previous := _read_existing(SOURCES_OUT, "sources")
+	var previous_ids := previous.keys()
+	previous_ids.sort()
+	for id in previous_ids:
+		var record: Dictionary = previous[id]
+		if known_urls.has(str(record.get("url", "")).to_lower().rstrip("/")):
+			continue
+		if known_ids.has(id):
+			errors.append("A source added by hand uses id %s, which the markdown register now uses. Renumber it." % id)
+			continue
+		all_sources.append(record)
+		kept_by_hand += 1
+	if not errors.is_empty():
+		for message in errors:
+			printerr("PROBLEM: ", message)
+		quit(1)
+		return
+	_write(SOURCES_OUT, {"schema_version": 1, "sources": all_sources})
+	if kept_by_hand > 0:
+		print("Kept %d source(s) added by hand." % kept_by_hand)
 	_write(QUESTIONS_OUT, {"schema_version": 2, "questions": questions})
 	print("Wrote ", SOURCES_OUT, " and ", QUESTIONS_OUT)
 	quit(0)

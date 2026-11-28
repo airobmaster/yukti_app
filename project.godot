@@ -20,6 +20,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 SceneNav="*res://scripts/core/scene_nav.gd"
 SaveStore="*res://scripts/core/save_store.gd"
+Narrator="*res://scripts/core/narrator.gd"
 ContentStore="*res://scripts/core/content_store.gd"
 
 [display]

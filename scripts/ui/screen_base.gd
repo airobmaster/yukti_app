@@ -52,12 +52,17 @@ func add_text(text: String, size: int = UiKit.FONT_BODY, center: bool = false) -
 	return label
 
 
-func make_button(text: String, on_press: Callable, min_size: Vector2 = UiKit.MIN_BUTTON) -> Button:
-	var button := Button.new()
+## `glyph` adds a picture to the button (see Glyphs.ACTIONS) for children who
+## cannot read yet. The words always stay.
+func make_button(text: String, on_press: Callable, min_size: Vector2 = UiKit.MIN_BUTTON, glyph: String = "", speak_key: String = "") -> Button:
+	var button: Button = GlyphButton.new(glyph) if glyph != "" else Button.new()
 	button.text = text
 	button.custom_minimum_size = min_size
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.pressed.connect(on_press)
+	if speak_key != "":
+		# Hovering (mouse) or focusing reads the label aloud; a tap still acts at once.
+		ListenGate.attach(button, NarrationScript.BUTTONS.get(speak_key, text), NarrationScript.button_id(speak_key), Callable(), false)
 	return button
 
 
@@ -78,7 +83,7 @@ func add_expander() -> void:
 func add_header(title: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 32)
-	row.add_child(make_button("Back", SceneNav.go_back, Vector2(200, 96)))
+	row.add_child(make_button("Back", SceneNav.go_back, Vector2(200, 96), "back", "back"))
 	var label := Label.new()
 	label.text = title
 	label.add_theme_font_size_override("font_size", UiKit.FONT_HEADING)

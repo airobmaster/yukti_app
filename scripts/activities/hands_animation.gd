@@ -1,17 +1,9 @@
 class_name HandsAnimation
-extends Control
-## Looping, hand-drawn (vector) animations for the handwashing steps.
-## Pictures carry the meaning for children who cannot read yet, so every
-## step has its own clear animation. With `animated = false` (reduced motion)
-## or `preview = true` (small thumbnails) a single still frame is drawn.
-##
-## show_step(id) takes one of STEP_IDS. The ids are the "anim" values in
-## data/content/activities.json.
+extends StepAnimation
+## The handwashing pictures: one looping vector animation per step (hands,
+## soap, water, towel). See StepAnimation for how pictures work.
 
 const STEP_IDS := ["ready", "wet", "soap", "palms", "backs", "fingers", "hook", "thumbs", "tips", "rinse", "dry", "clean"]
-
-const STAGE := Vector2(800, 480)  # drawing space; scaled to fit the control
-const STILL_TIME := 1.1           # the frame shown when nothing moves
 
 ## How much each picture is enlarged (about its bottom-centre).
 const ZOOM := {
@@ -22,64 +14,28 @@ const ZOOM := {
 const SKIN := Color("#F7A26B")
 const SHADE := Color("#E58A52")
 const NAIL := Color("#FBCDB0")
-const WATER := Color("#5AB6F0")
-const FOAM_EDGE := Color("#BFE3F7")
 const TAP := Color("#9AA9B6")
 const SOAP := Color("#F9527F")
-const TEAL := Color("#14B8B0")
-const STAR := Color("#FDC90A")
-
-var animated: bool = true
-var preview: bool = false
-var step: String = "ready"
-
-var _t: float = 0.0
-var _base: Transform2D = Transform2D.IDENTITY
 
 
-func _init() -> void:
-	clip_contents = true
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+func step_ids() -> Array:
+	return STEP_IDS
 
 
-func show_step(anim_id: String) -> void:
-	if not STEP_IDS.has(anim_id):
-		push_warning("HandsAnimation: unknown animation '%s'" % anim_id)
-		anim_id = "ready"
-	step = anim_id
-	_t = 0.0
-	queue_redraw()
+func _zoom() -> float:
+	return ZOOM.get(step, 1.0)
 
 
-func _process(delta: float) -> void:
-	if animated and not preview:
-		_t += delta
-		queue_redraw()
+# Hands sit in the lower part of the picture, so frame that part.
+func _main_frame() -> Vector2:
+	return Vector2(0.9, 0.78)
 
 
-func _time() -> float:
-	return _t if (animated and not preview) else STILL_TIME
+func _thumb_frame() -> Vector2:
+	return Vector2(0.8, 0.62)
 
 
-# -------------------------------------------------------------------- drawing
-
-func _draw() -> void:
-	var s := minf(size.x / STAGE.x, size.y / STAGE.y)
-	if s <= 0.0:
-		return
-	# Frame the lower part of the picture, where the hands are, and fill the width.
-	s = minf(size.x / (STAGE.x * 0.9), size.y / (STAGE.y * 0.78))
-	var origin := Vector2(size.x / 2.0 - 400.0 * s, size.y - 480.0 * s)
-	if preview:
-		# Thumbnails: crop to the lower part of the picture where the hands are.
-		s = minf(size.x / (STAGE.x * 0.8), size.y / (STAGE.y * 0.62))
-		origin = Vector2(size.x / 2.0 - 400.0 * s, size.y - 480.0 * s)
-	# Zoom about the bottom-centre so the hands fill the picture.
-	var zoom: float = ZOOM.get(step, 1.0)
-	var pivot := Vector2(400, 480)
-	_base = Transform2D(Vector2(s, 0), Vector2(0, s), origin) \
-			* Transform2D(Vector2(zoom, 0), Vector2(0, zoom), pivot * (1.0 - zoom))
-	draw_set_transform_matrix(_base)
+func _draw_step() -> void:
 	match step:
 		"wet":
 			_anim_water(false)
@@ -105,7 +61,6 @@ func _draw() -> void:
 			_anim_clean()
 		_:
 			_anim_ready()
-	draw_set_transform(Vector2.ZERO)
 
 
 func _anim_ready() -> void:
@@ -282,30 +237,6 @@ func _hand(pos: Vector2, rot: float, flip: bool, view: String, opts: Dictionary 
 				draw_circle(Vector2(x, -84), 3.0, SHADE, true, -1.0, true)
 	draw_set_transform_matrix(_base)
 
-
-func _closed(points: PackedVector2Array) -> PackedVector2Array:
-	var out := points.duplicate()
-	out.append(points[0])
-	return out
-
-
-func _cap(a: Vector2, b: Vector2, width: float, color: Color) -> void:
-	draw_line(a, b, color, width, true)
-	draw_circle(a, width / 2.0, color, true, -1.0, true)
-	draw_circle(b, width / 2.0, color, true, -1.0, true)
-
-
-func _poly(points: PackedVector2Array, color: Color) -> void:
-	draw_colored_polygon(points, color)
-	var outline := points.duplicate()
-	outline.append(points[0])
-	draw_polyline(outline, color, 1.6, true)
-
-
-func _box(rect: Rect2, color: Color, radius: float) -> void:
-	_poly(Shapes.rounded_rect(rect, radius), color)
-
-
 func _tap(x: float) -> void:
 	_box(Rect2(x - 46, 130, 92, 40), TAP, 10.0)
 	_box(Rect2(x - 16, 166, 32, 40), TAP, 8.0)
@@ -320,16 +251,3 @@ func _water(x: float, y_from: float, y_to: float, width: float) -> void:
 		var p := Vector2(x + sin(float(i) * 2.1) * width, lerpf(y_from, y_to, phase))
 		_poly(Shapes.ellipse(p, 5.0, 9.0), WATER)
 
-
-func _bubbles(centre: Vector2, spread_radius: float, count: int, alpha: float) -> void:
-	if alpha <= 0.02:
-		return
-	var t := _time()
-	for i in count:
-		var a := float(i) * 2.399
-		var r := spread_radius * (0.35 + 0.65 * fposmod(float(i) * 0.37, 1.0))
-		var p := centre + Vector2(cos(a) * r, sin(a) * r * 0.7)
-		p.y -= fposmod(t * 18.0 + float(i) * 11.0, 26.0)
-		var radius := 7.0 + fposmod(float(i) * 5.3, 9.0)
-		draw_circle(p, radius, Color(1, 1, 1, 0.88 * alpha), true, -1.0, true)
-		draw_arc(p, radius, 0.0, TAU, 14, Color(FOAM_EDGE, alpha), 2.0, true)

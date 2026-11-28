@@ -28,8 +28,16 @@ func _initialize() -> void:
 	await _test_character()
 	_test_handwashing_data()
 	_test_gate_and_links()
+	await _test_brushing()
 	await _test_sequence_game()
+	await _test_brush_game()
 	_test_gentle_transitions()
+	await _test_listen_gate()
+	_test_narration()
+	await _test_hover_priority()
+	await _test_why_screen()
+	_test_narration_script()
+	await _test_pictures()
 	await _test_title_greeting()
 	await _test_screens()
 	print("\n%s (%d failure%s)" % ["ALL PASSED" if failures == 0 else "FAILED", failures, "" if failures == 1 else "s"])
@@ -58,7 +66,7 @@ func _test_loader() -> void:
 	check(real_a.errors.is_empty() and real_a.items.size() == 5, "real data: 5 activities load cleanly")
 	check(real_q.errors.is_empty() and real_q.items.size() == 20, "real data: 20 knowledge-base questions load cleanly")
 	var real_s := ContentLoader.load_items("res://data/content/sources.json", "sources", ["id", "organisation", "title", "url"])
-	check(real_s.errors.is_empty() and real_s.items.size() == 17, "real data: 17 sources load cleanly")
+	check(real_s.errors.is_empty() and real_s.items.size() == 18, "real data: 18 sources load cleanly")
 	var real_r := ContentLoader.load_items("res://data/content/regions.json", "regions", ["id", "name"])
 	check(real_r.errors.is_empty() and real_r.items.size() == 2, "real data: regions (GB, IN) load cleanly")
 	var cross := ContentLoader.cross_problems(real_q.items, real_s.items, real_a.items)
@@ -256,12 +264,13 @@ func _test_home_data() -> void:
 	check(store.sources_for(first).size() == 2, "store: question cites its 2 registered sources")
 	store.set_region("IN")
 	check(store.questions.is_empty(), "store: nothing is served for IN until India content exists")
-	check(store.get_activity("brush_teeth").is_empty() == false, "store: activities without a region tag still load for IN")
+	check(store.get_activity("clean_room").is_empty() == false, "store: activities without a region tag still load for IN")
+	check(store.get_activity("brush_teeth").is_empty(), "store: Brush Your Teeth is UK-only until it has India sources")
 	check(store.get_activity("wash_hands").is_empty(), "store: Wash Your Hands is UK-only until it has India sources")
 	store.set_region("GB")
 	check(store.questions.size() == 20, "store: switching back to GB restores the questions")
 	var lines := ContentLoader.load_items("res://data/content/dialogue.json", "lines", ["id", "text"])
-	check(lines.errors.is_empty() and lines.items.size() == 6, "real data: dialogue loads cleanly")
+	check(lines.errors.is_empty() and lines.items.size() == 10, "real data: dialogue loads cleanly")
 
 
 func _test_character() -> void:
@@ -424,6 +433,129 @@ func _test_handwashing_data() -> void:
 	anim.free()
 
 
+func _test_brushing() -> void:
+	var loaded := ContentLoader.load_items("res://data/content/activities.json", "activities", ["id", "title", "mechanic"])
+	var activity := {}
+	for a in loaded.items:
+		if a.id == "brush_teeth":
+			activity = a
+	check(not activity.is_empty() and activity.get("animation") == "teeth", "brushing: the activity exists and uses the teeth pictures")
+	var steps: Array = activity.get("steps", [])
+	check(steps.size() == 7, "brushing: 7 steps")
+	var ids := {}
+	var all_known := true
+	var complete := true
+	var has_basis := true
+	for step in steps:
+		ids[step.id] = true
+		if not TeethAnimation.STEP_IDS.has(step.anim):
+			all_known = false
+		for key in ["id", "label", "text", "say", "anim"]:
+			if String(step.get(key, "")).strip_edges() == "":
+				complete = false
+		if String(step.get("nhs_basis", "")).strip_edges() == "":
+			has_basis = false
+	check(ids.size() == steps.size(), "brushing: step ids are unique")
+	check(all_known and complete, "brushing: every step is complete and has a picture that exists")
+	check(has_basis, "brushing: every step records the NHS advice it rests on")
+	check(steps[0].id == "paste" and steps[steps.size() - 1].id == "spit", "brushing: starts with toothpaste, ends with spitting")
+	var text_all := ""
+	for step in steps:
+		text_all += " " + String(step.text) + " " + String(step.say)
+	var digits := RegEx.create_from_string("\\d")
+	check(digits.search(text_all) == null, "brushing: no figures (ppm, minutes as numerals) in what Yukti says")
+	check(not "rinse with water" in text_all.replace("Don't rinse with water", ""), "brushing: the only rinse advice is 'don't rinse'")
+	var sources := ContentLoader.load_items("res://data/content/sources.json", "sources", ["id", "organisation", "title", "url"])
+	var source_urls := {}
+	for s in sources.items:
+		source_urls[s.id] = s.url
+	var cited: Array = activity.review.sources
+	check(cited.has("SRC-002") and cited.has("SRC-018") and source_urls.has("SRC-018"), "brushing: cites both NHS pages, and both are in the source register")
+	check(String(source_urls.get("SRC-018", "")).begins_with("https://www.nhs.uk/"), "brushing: the added source is an https NHS page")
+	check("dental" in activity.review.required_roles, "brushing: needs a dental reviewer before it can be approved")
+	check(ContentLoader.status_of(activity) != "approved", "brushing: not approved (draft until a dentist reviews it)")
+	check(String(activity.grown_ups_text).contains("ppm"), "brushing: the toothpaste strength is in the grown-ups text, not Yukti's lines")
+
+	# Every picture draws, and an unknown id falls back to the ready scene.
+	var holder := Control.new()
+	holder.size = Vector2(600, 400)
+	root.add_child(holder)
+	for id in TeethAnimation.STEP_IDS:
+		var picture := TeethAnimation.new()
+		picture.size = Vector2(400, 250)
+		picture.show_step(id)
+		holder.add_child(picture)
+		var thumb := TeethAnimation.new()
+		thumb.size = Vector2(300, 100)
+		thumb.preview = true
+		thumb.show_step(id)
+		holder.add_child(thumb)
+	await process_frame
+	await process_frame
+	check(holder.get_child_count() == TeethAnimation.STEP_IDS.size() * 2, "brushing: every picture draws, big and small (%d)" % TeethAnimation.STEP_IDS.size())
+	holder.queue_free()
+	var odd := TeethAnimation.new()
+	odd.show_step("no_such_picture")
+	check(odd.step == "ready", "brushing: an unknown picture falls back to the ready scene")
+	odd.animated = false
+	check(is_equal_approx(odd._time(), TeethAnimation.STILL_TIME), "brushing: reduced motion shows one still frame")
+	odd.free()
+
+
+func _test_brush_game() -> void:
+	var store := root.get_node("SaveStore")
+	var old_path: String = store.save_path
+	store.save_path = "user://test_brush_progress.json"
+	DirAccess.remove_absolute(store.save_path)
+	store.load_progress()
+	var content := root.get_node("ContentStore")
+	content.set_region("GB")
+	var activity: Dictionary = content.get_activity("brush_teeth")
+	var sources: Array = content.sources_for(activity)
+	check(sources.size() == 2, "brush game: cites its two NHS sources")
+	check(content.questions_for_activity("brush_teeth").size() == 3, "brush game: 3 linked Ask Yukti Why questions")
+
+	var script: GDScript = load("res://scripts/activities/sequence_game.gd")
+	var game: Control = script.new(activity, sources)
+	game.show_seconds = 0.03
+	game.finish_delay = 0.05
+	game.size = Vector2(1180, 560)
+	root.add_child(game)
+	await process_frame
+	await process_frame
+	check(game._stage is TeethAnimation, "brush game: shows the teeth pictures, not the hands")
+	check(game._cards.get_child_count() == 3, "brush game: the first round offers three picture cards")
+	var steps: Array = activity.steps
+	var done := 0
+	for i in steps.size():
+		if game._correct_card == null:
+			break
+		game._on_card(steps[i], game._correct_card)
+		done += 1
+		await create_timer(0.2).timeout
+	check(done == steps.size() and game.progress_dots.filled == steps.size(), "brush game: all %d steps can be completed in order" % steps.size())
+	await create_timer(0.3).timeout
+	check(store.stars_for("brush_teeth") == 1 and game._end_panel != null, "brush game: finishing earns a star and shows the end panel")
+	check(WhyUnlocks.is_unlocked("brush_teeth"), "brush game: finishing it unlocks its Ask Yukti Why questions")
+	game.queue_free()
+	await process_frame
+
+	# The wash game must still use the hands.
+	var wash: Dictionary = content.get_activity("wash_hands")
+	var wash_game: Control = script.new(wash, content.sources_for(wash))
+	wash_game.size = Vector2(1180, 560)
+	root.add_child(wash_game)
+	await process_frame
+	check(wash_game._stage is HandsAnimation, "brush game: the handwashing game still shows hands")
+	wash_game.queue_free()
+	await process_frame
+
+	store.save_path = old_path
+	DirAccess.remove_absolute("user://test_brush_progress.json")
+	DirAccess.remove_absolute("user://test_brush_progress.json.tmp")
+	store.load_progress()
+
+
 func _test_gate_and_links() -> void:
 	var sources := [{"id": "SRC-001", "url": "https://www.nhs.uk/live-well/best-way-to-wash-your-hands/"}]
 	check(ExternalLinks.is_allowed("https://www.nhs.uk/live-well/best-way-to-wash-your-hands/", sources), "links: a registered https source may be opened")
@@ -497,20 +629,20 @@ func _test_sequence_game() -> void:
 	check(chosen == steps.size() and game.progress_dots.filled == steps.size(), "game: all %d steps can be completed in order" % steps.size())
 	await create_timer(0.3).timeout
 	check(store.stars_for("wash_hands") == 1, "game: finishing earns the first star")
-	check(game._why != null, "game: the 'Ask Yukti Why?' panel appears at the end")
-	var questions: Array = content.questions_for_activity("wash_hands")
-	game._on_question(questions[0])
-	check(store.stars_for("wash_hands") == 2, "game: asking a Why question earns the second star")
-	game._on_try_it()
-	check(store.stars_for("wash_hands") == 3, "game: taking the real-life challenge earns the third star")
-	game._on_question(questions[1])
-	check(store.stars_for("wash_hands") == 3, "game: stars never go down")
+	check(game._end_panel != null, "game: the end panel (Ask Yukti Why? / Play again / All done) appears at the end")
+	check(WhyUnlocks.is_unlocked("wash_hands"), "game: finishing it unlocks its Ask Yukti Why questions")
+	var texts: Array = []
+	for b in game._end_panel.get_children():
+		if b is Button:
+			texts.append((b as Button).text)
+	check(texts == ["Ask Yukti Why?", "Play again", "All done"], "game: the end panel offers exactly Ask Yukti Why?, Play again, All done (%s)" % [texts])
 
 	# Play again: the button asks for a restart; a fresh game starts from step one and keeps the best stars.
-	check(game._why.replay_button != null and game._why.replay_button.visible, "replay: the end panel has a Play again button")
 	var replay_asked := [false]
 	game.replay_requested.connect(func() -> void: replay_asked[0] = true)
-	game._why.replay_button.pressed.emit()
+	for b in game._end_panel.get_children():
+		if b is Button and (b as Button).text == "Play again":
+			(b as Button).pressed.emit()
 	check(replay_asked[0], "replay: pressing it asks the activity screen to restart")
 	var fresh: Control = script.new(activity, sources)
 	fresh.size = Vector2(1180, 560)
@@ -518,18 +650,10 @@ func _test_sequence_game() -> void:
 	await process_frame
 	await process_frame
 	check(fresh.progress_dots.filled == 0 and fresh._cards.get_child_count() == 3, "replay: a fresh game starts again from the first question")
-	check(store.stars_for("wash_hands") == 3, "replay: stars already earned are kept")
 	fresh.queue_free()
-
-	# A very long explanation must not push the bottom of the page off the screen.
-	var long_text := "Soap and water wash away germs and dirt from our hands. ".repeat(14)
-	game._on_question({"id": "long", "question": "Why is this explanation so very long?", "answers": [{"age_band": "4-6", "short_answer": long_text, "real_life": long_text}]})
-	await process_frame
-	await process_frame
 	var bounds: Rect2 = game.get_global_rect()
-	var why_rect: Rect2 = game._why.get_global_rect()
-	check(why_rect.end.y <= bounds.end.y + 2.0 and why_rect.position.y >= bounds.position.y, "layout: with a very long explanation the Ask Yukti Why row still fits on screen")
-	check(game._answer_scroll.visible and game._answer_scroll.get_global_rect().end.y <= why_rect.position.y + 2.0, "layout: the long explanation scrolls inside its card instead of growing it")
+	var end_rect: Rect2 = game._end_panel.get_global_rect()
+	check(end_rect.end.y <= bounds.end.y + 2.0 and end_rect.position.y >= bounds.position.y, "layout: the end panel fits on screen (%s in %s)" % [end_rect, bounds])
 	game.queue_free()
 	await process_frame
 
@@ -537,6 +661,562 @@ func _test_sequence_game() -> void:
 	DirAccess.remove_absolute("user://test_game_progress.json")
 	DirAccess.remove_absolute("user://test_game_progress.json.tmp")
 	store.load_progress()  # back to the real progress; the test never touched it
+
+
+func _test_narration() -> void:
+	var narrator := root.get_node("Narrator")
+	var store := root.get_node("SaveStore")
+	var heard: Array = []
+	narrator.speak_hook = func(text: String, id: String) -> void:
+		heard.append([text, id])
+	store.read_aloud = true
+
+	narrator.speak("Hello", "line.x")
+	check(heard.size() == 1 and heard[0][0] == "Hello" and heard[0][1] == "line.x", "narrator: speaks a line with its id")
+	check(narrator.is_speaking(), "narrator: is speaking until the line ends")
+	narrator._on_utterance_done(narrator._current_utterance)
+	check(not narrator.is_speaking(), "narrator: stops being 'speaking' when the line ends")
+
+	heard.clear()
+	narrator.speak_all([{"text": "One", "id": "a"}, {"text": "Two", "id": "b"}, {"text": "  ", "id": "c"}])
+	check(heard.size() == 1 and heard[0][0] == "One", "narrator: a list starts with the first line")
+	narrator._on_utterance_done(narrator._current_utterance)
+	check(heard.size() == 2 and heard[1][0] == "Two", "narrator: then the next line, one after another")
+	narrator._on_utterance_done(narrator._current_utterance)
+	check(not narrator.is_speaking(), "narrator: blank lines are skipped and the list ends")
+
+	heard.clear()
+	narrator.speak("First", "a")
+	narrator.speak("Second", "b")
+	check(heard.size() == 2 and heard[1][0] == "Second", "narrator: a new line interrupts the old one")
+	narrator.replay()
+	check(heard.size() == 3 and heard[2][0] == "Second", "narrator: replay says the last thing again")
+	narrator.stop()
+	check(not narrator.is_speaking(), "narrator: stop silences everything")
+
+	heard.clear()
+	store.read_aloud = false
+	narrator.speak("Quiet", "q")
+	check(heard.is_empty() and not narrator.is_enabled(), "narrator: Read aloud off means silence (text stays on screen)")
+	store.read_aloud = true
+
+	# Choosing the voice: a female English voice is preferred (it can sound younger than a male one).
+	var windows_voices: Array = [
+		{"name": "Microsoft David", "language": "en_US", "id": "david"},
+		{"name": "Microsoft Heera", "language": "en_IN", "id": "heera"},
+		{"name": "Microsoft Zira", "language": "en_US", "id": "zira"},
+		{"name": "Microsoft Mark", "language": "en_US", "id": "mark"},
+		{"name": "Microsoft Ravi", "language": "en_IN", "id": "ravi"},
+		{"name": "Microsoft Hedda", "language": "de_DE", "id": "hedda"},
+	]
+	var ranked: Array = narrator.rank_voices(windows_voices)
+	check(ranked.size() == 5, "voice: only English voices are considered")
+	check(ranked[0].name == "Microsoft Heera", "voice: Heera, the chosen voice, comes first when installed (%s)" % ranked[0].name)
+	check(ranked[1].name == "Microsoft Zira" and ranked[ranked.size() - 1].name in ["Microsoft David", "Microsoft Mark", "Microsoft Ravi"], "voice: female voices come first, male voices last")
+	var with_british: Array = windows_voices.duplicate()
+	with_british.append({"name": "Microsoft Hazel", "language": "en_GB", "id": "hazel"})
+	check(narrator.rank_voices(with_british)[0].name == "Microsoft Heera", "voice: Heera still wins over a British voice")
+	var no_heera: Array = []
+	for v in with_british:
+		if v.name != "Microsoft Heera":
+			no_heera.append(v)
+	check(narrator.rank_voices(no_heera)[0].name == "Microsoft Hazel", "voice: without Heera a British female voice is preferred")
+	check(narrator.choose_voice(ranked, "Microsoft Zira").name == "Microsoft Zira", "voice: the grown-up's saved choice wins")
+	check(narrator.choose_voice(ranked, "Not On This Phone").name == "Microsoft Heera", "voice: an unknown saved choice falls back to the best voice")
+	check(narrator.choose_voice([], "").is_empty(), "voice: no voices at all is handled")
+	check(narrator.pitch() > 1.2, "voice: the default pitch is raised so it sounds younger")
+
+	# If the engine cancels a line we did not stop, say it again once instead of losing it.
+	heard.clear()
+	narrator.speak_hook = func(text: String, id: String) -> void:
+		heard.append([text, id])
+	narrator.speak_all([{"text": "Why should I wash my hands?", "id": "q"}, {"text": "Because.", "id": "a"}])
+	narrator._on_utterance_canceled(narrator._current_utterance)
+	check(heard.size() == 2 and heard[1][0] == "Why should I wash my hands?", "narrator: a cancelled question is spoken again, not skipped")
+	narrator._on_utterance_canceled(narrator._current_utterance)
+	check(heard.size() == 3 and heard[2][0] == "Because.", "narrator: if it fails twice it moves on to the next line")
+	narrator.stop()
+	narrator.speak_hook = Callable()
+
+	# A recording is only used while its text is unchanged; otherwise fall back to the voice.
+	narrator._manifest = {"x": {"file": "missing.ogg", "text_hash": NarrationScript.text_hash("Hi")}}
+	check(narrator._clip_for("x", "Hi") == null, "narrator: a clip whose file is missing falls back to the voice")
+	check(narrator._clip_for("x", "Hi there") == null, "narrator: a clip is not used once its text has changed")
+	narrator._manifest = {}
+	narrator.speak_hook = Callable()
+
+	# Settings.
+	var script: GDScript = load("res://scripts/core/save_store.gd")
+	var path := "user://test_aloud.json"
+	var fresh: Node = script.new()
+	fresh.save_path = path
+	DirAccess.remove_absolute(path)
+	fresh.load_progress()
+	check(fresh.read_aloud, "settings: Read aloud is on by default")
+	check(fresh.set_read_aloud(false), "settings: Read aloud off saves")
+	var reload: Node = script.new()
+	reload.save_path = path
+	reload.load_progress()
+	check(not reload.read_aloud, "settings: Read aloud off survives a restart")
+	var bad_file := FileAccess.open(path, FileAccess.WRITE)
+	bad_file.store_string('{"completed": {}, "settings": {"read_aloud": "no", "voice_pitch": "high", "voice_name": 5}}')
+	bad_file.close()
+	var bad: Node = script.new()
+	bad.save_path = path
+	bad.load_progress()
+	check(bad.read_aloud, "settings: a malformed Read aloud value is ignored (stays on)")
+	check(is_equal_approx(bad.voice_pitch, 1.5) and bad.voice_name == "", "settings: malformed voice settings are ignored")
+	check(fresh.voice_name == "" and is_equal_approx(fresh.voice_pitch, 1.5), "settings: voice defaults are automatic choice and child-like pitch")
+	fresh.set_voice_name("Microsoft Zira")
+	fresh.set_voice_pitch(1.8)
+	var voice_reload: Node = script.new()
+	voice_reload.save_path = path
+	voice_reload.load_progress()
+	check(voice_reload.voice_name == "Microsoft Zira" and is_equal_approx(voice_reload.voice_pitch, 1.8), "settings: the chosen voice and pitch survive a restart")
+	fresh.set_voice_pitch(9.0)
+	check(fresh.voice_pitch <= 2.0, "settings: pitch is kept within a sensible range")
+	voice_reload.free()
+	DirAccess.remove_absolute(path)
+	for n in [fresh, reload, bad]:
+		n.free()
+
+
+func _test_hover_priority() -> void:
+	var narrator := root.get_node("Narrator")
+	var store := root.get_node("SaveStore")
+	store.read_aloud = true
+	var heard: Array = []
+	narrator.speak_hook = func(text: String, id: String) -> void:
+		heard.append(text)
+	var on := [true]  # is the pointer still on the choice?
+	var still := func() -> bool: return on[0]
+
+	# 1. Hovering must not cut Yukti off; the choice is read when she has finished.
+	narrator.speak("What comes next?", "p")
+	narrator.speak_hover("Is it soap?", "o2", still)
+	check(heard == ["What comes next?"] and narrator.is_speaking(), "hover: hovering a choice does not interrupt Yukti's question")
+	narrator._on_utterance_done(narrator._current_utterance)
+	check(heard == ["What comes next?", "Is it soap?"], "hover: when she has finished, the choice under the pointer is read")
+	narrator._on_utterance_done(narrator._current_utterance)
+
+	# 2. Only the LATEST choice is read, not one the pointer passed over earlier.
+	heard.clear()
+	narrator.speak("What comes next?", "p")
+	narrator.speak_hover("Is it wet hands?", "o1", still)
+	narrator.speak_hover("Is it soap?", "o2", still)
+	narrator._on_utterance_done(narrator._current_utterance)
+	check(heard == ["What comes next?", "Is it soap?"], "hover: she reads the choice the pointer is on now, not the earlier one")
+	narrator._on_utterance_done(narrator._current_utterance)
+
+	# 3. If the pointer has left the choices by then, she stays quiet.
+	heard.clear()
+	narrator.speak("What comes next?", "p")
+	narrator.speak_hover("Is it soap?", "o2", still)
+	on[0] = false
+	narrator._on_utterance_done(narrator._current_utterance)
+	check(heard == ["What comes next?"], "hover: if the pointer has moved away, nothing extra is read")
+	on[0] = true
+
+	# 4. Moving from one choice to another cuts the first one short, as it should.
+	heard.clear()
+	narrator.stop()
+	narrator.speak_hover("Is it wet hands?", "o1", still)
+	narrator.speak_hover("Is it soap?", "o2", still)
+	check(heard == ["Is it wet hands?", "Is it soap?"], "hover: moving to another choice interrupts the first choice at once")
+	narrator.stop()
+
+	# 5. A hover read is not what Yukti repeats when the child taps her.
+	heard.clear()
+	narrator.speak("What comes next?", "p")
+	narrator._on_utterance_done(narrator._current_utterance)
+	narrator.speak_hover("Is it soap?", "o2", still)
+	narrator.replay()
+	check(heard.size() == 3 and heard[2] == "What comes next?", "hover: tapping Yukti repeats HER last line, not the choice that was hovered")
+	narrator.stop()
+
+	# 6. A new line from Yukti makes a waiting hover out of date.
+	heard.clear()
+	narrator.speak("First question", "p1")
+	narrator.speak_hover("Is it soap?", "o2", still)
+	narrator.speak("Second question", "p2")
+	narrator._on_utterance_done(narrator._current_utterance)
+	check(heard == ["First question", "Second question"], "hover: a waiting hover is dropped when Yukti says something new")
+
+	# 7. A deliberate tap is not held back: it interrupts even Yukti.
+	heard.clear()
+	narrator.stop()
+	narrator.speak("What comes next?", "p")
+	narrator.speak("Is it soap?", "o2")
+	check(heard == ["What comes next?", "Is it soap?"], "hover: a deliberate tap on a choice reads it at once")
+	narrator.stop()
+
+	# Hearing a hovered question counts as 'just heard' (so it is not repeated before its answer).
+	narrator.speak_hover("Why should I wash my hands?", "q.Q-HYGIENE-001", still)
+	check(narrator.last_id() == "q.Q-HYGIENE-001", "hover: a hovered question counts as just heard")
+	narrator.stop()
+
+	# Through a real ListenGate on a button.
+	var holder := Control.new()
+	root.add_child(holder)
+	var button := Button.new()
+	holder.add_child(button)
+	var gate := ListenGate.attach(button, "Is it wet hands?", "opt.x.wet", func() -> void: pass, true)
+	await process_frame
+	heard.clear()
+	narrator.speak("What comes next?", "p")
+	gate._speak_hover()
+	check(heard == ["What comes next?"] and not narrator._pending_hover.is_empty(), "hover: a choice's gate waits for Yukti too")
+	holder.queue_free()
+	narrator.stop()
+	narrator.speak_hook = Callable()
+	await process_frame
+
+
+func _gate_of(button: Button) -> ListenGate:
+	for child in button.get_children():
+		if child is ListenGate:
+			return child
+	return null
+
+
+func _test_why_screen() -> void:
+	var narrator := root.get_node("Narrator")
+	var store := root.get_node("SaveStore")
+	var content := root.get_node("ContentStore")
+	var nav := root.get_node("SceneNav")
+	content.set_region("GB")
+	store.read_aloud = true
+	var old_path: String = store.save_path
+	store.save_path = "user://test_why_screen.json"
+	store.reset_all()
+	var heard: Array = []
+	narrator.speak_hook = func(text: String, id: String) -> void:
+		heard.append(id)
+
+	# Nothing finished: nothing unlocked.
+	check(not WhyUnlocks.any_unlocked() and WhyUnlocks.unlocked_questions().is_empty(), "why: with no game finished there is nothing to ask")
+	var scene: PackedScene = load("res://scenes/home.tscn")
+	nav.params = {}
+	var home: Node = scene.instantiate()
+	root.add_child(home)
+	await process_frame
+	var why_button: Button = home.find_child("WhyButton", true, false)
+	check(why_button != null and why_button.get_child_count() > 0, "why: Home has an Ask Yukti Why? button")
+	home.queue_free()
+	await process_frame
+
+	# Wash Hands finished: only handwashing questions.
+	store.complete_activity("wash_hands", 1)
+	var wash_ids := []
+	for q in content.questions_for_activity("wash_hands"):
+		wash_ids.append(q.id)
+	var open_ids := []
+	for q in WhyUnlocks.unlocked_questions():
+		open_ids.append(q.id)
+	check(WhyUnlocks.any_unlocked() and open_ids == wash_ids and not wash_ids.is_empty(), "why: finishing Wash Hands unlocks only its questions (%s)" % [open_ids])
+	check(not WhyUnlocks.is_unlocked("brush_teeth"), "why: Brush Teeth questions stay locked until it is finished")
+
+	# Opened from Home: only the names of finished games are offered first.
+	nav.params = {}
+	var tasks_screen: Node = (load("res://scenes/why.tscn") as PackedScene).instantiate()
+	root.add_child(tasks_screen)
+	await process_frame
+	await process_frame
+	var task_names: Array = []
+	for b in tasks_screen._tasks_grid.get_children():
+		task_names.append((b as Button).text)
+	check(tasks_screen._tasks_view.visible and not tasks_screen._list_view.visible and task_names == ["Wash Your Hands"], "why: first step shows only the finished games (%s)" % [task_names])
+	tasks_screen._show_questions("wash_hands")
+	check(tasks_screen._list_view.visible and not tasks_screen._tasks_view.visible, "why: choosing a game shows its questions")
+	tasks_screen.queue_free()
+	await process_frame
+
+	nav.params = {"activity_id": "wash_hands"}
+	var screen: Node = (load("res://scenes/why.tscn") as PackedScene).instantiate()
+	root.add_child(screen)
+	await process_frame
+	await process_frame
+	var grid: GridContainer = screen._grid
+	check(grid.get_child_count() == wash_ids.size(), "why: the list shows exactly the finished game's questions (%d)" % grid.get_child_count())
+
+	# Hovering a question in the list reads it.
+	narrator.stop()  # Yukti's greeting is over
+	heard.clear()
+	var first: Button = grid.get_child(0)
+	_gate_of(first)._speak_hover()
+	check(heard.size() == 1 and heard[0].begins_with("q."), "why: hovering a question in the list reads it aloud")
+
+	# Choosing one opens its answer on its own page: the list is hidden.
+	var questions: Array = content.questions_for_activity("wash_hands")
+	heard.clear()
+	narrator.stop()
+	screen._ask(questions[0])
+	check(screen.is_answer_open() and not screen._list_view.visible and screen._answer_view.visible, "why: choosing a question shows its answer and hides the list")
+	check(store.stars_for("wash_hands") == 2, "why: asking a question earns the second star")
+	# A pointer resting on a (now hidden) question reads nothing.
+	var before := heard.size()
+	_gate_of(first)._speak_hover()
+	check(heard.size() == before and narrator._pending_hover.is_empty(), "why: while an answer is open no other question can be read")
+	# Nothing but this question, its answer and the try-it idea is read.
+	var guard := 0
+	while narrator.is_speaking() and guard < 10:
+		narrator._on_utterance_done(narrator._current_utterance)
+		guard += 1
+	var qid := str(questions[0].id)
+	check(heard == ["q." + qid, "a." + qid, "r." + qid], "why: the whole question, then its answer and the try-it idea, in order; nothing else, its answer and the try-it idea are read, in order (%s)" % [heard])
+
+	screen._on_try_it()
+	check(store.stars_for("wash_hands") == 3, "why: taking the real-life challenge earns the third star")
+	# Arrows: next / previous question of the same game.
+	screen._ask(questions[0])
+	check(screen._prev_button.disabled and not screen._next_button.disabled, "why: on the first question Previous is off and Next is on")
+	screen._step(1)
+	check(screen._answer_question.text == str(questions[1].question) and not screen._prev_button.disabled, "why: the Next arrow opens the next question")
+	screen._step(-1)
+	check(screen._answer_question.text == str(questions[0].question), "why: the Previous arrow goes back")
+	# A placeholder game finished with the test button must not unlock anything.
+	store.complete_activity("eat_vegetables", 1)
+	check(not WhyUnlocks.is_unlocked("eat_vegetables"), "why: an unplayable placeholder game never unlocks its questions")
+	# All questions: back to the list, and the old answer stops.
+	narrator.speak("pretend answer", "a.x")
+	screen._on_all()
+	check(not screen.is_answer_open() and screen._list_view.visible and not screen._answer_view.visible, "why: All questions returns to the list")
+	check(narrator.last_id() != "a.x", "why: returning to the list stops the old answer")
+	narrator.stop()
+	screen.queue_free()
+	await process_frame
+
+	# Even when the child has just heard the question on hover, it is read again in full before the answer.
+	var again: Array = []
+	narrator.speak_hook = func(text: String, id: String) -> void:
+		again.append(id)
+	var screen2: Node = (load("res://scenes/why.tscn") as PackedScene).instantiate()
+	root.add_child(screen2)
+	await process_frame
+	narrator.stop()
+	narrator.speak_hover("Why?", "q." + str(questions[1].id), Callable())
+	again.clear()
+	screen2._ask(questions[1])
+	var guard2 := 0
+	while narrator.is_speaking() and guard2 < 10:
+		narrator._on_utterance_done(narrator._current_utterance)
+		guard2 += 1
+	check(again.size() >= 2 and again[0] == "q." + str(questions[1].id) and again[1] == "a." + str(questions[1].id), "why: a question heard only in part on hover is read in full before its answer (%s)" % [again])
+	screen2.queue_free()
+	await process_frame
+
+	# Brush Teeth finished as well: its questions join.
+	store.complete_activity("brush_teeth", 1)
+	check(WhyUnlocks.unlocked_activities().size() == 2 and WhyUnlocks.is_unlocked("brush_teeth"), "why: finishing Brush Teeth adds its questions")
+
+	DirAccess.remove_absolute("user://test_why_screen.json")
+	DirAccess.remove_absolute("user://test_why_screen.json.tmp")
+	store.save_path = old_path
+	store.load_progress()
+	narrator.stop()
+	narrator.speak_hook = Callable()
+	await process_frame
+
+
+func _test_narration_script() -> void:
+	var items := NarrationScript.collect()
+	var ids := {}
+	var unique := true
+	var all_text := true
+	for item in items:
+		if ids.has(item.id):
+			unique = false
+		ids[item.id] = true
+		if String(item.text).strip_edges() == "":
+			all_text = false
+	check(items.size() >= 60, "script: collects every spoken line (%d)" % items.size())
+	check(unique and all_text, "script: ids are unique and no line is empty")
+	var needed := ["line.home_greeting", "line.title_welcome", "line.sequence_ask", "line.sequence_oops", "line.sequence_hint",
+		"line.tap_again", "act.wash_hands.ask_first", "act.wash_hands.finish_line", "act.wash_hands.try_it_line",
+		"step.wash_hands.wet", "step.wash_hands.dry", "step.brush_teeth.paste", "step.brush_teeth.spit", "act.brush_teeth.ask_first", "act.brush_teeth.finish_line", "act.brush_teeth.try_it_line", "q.Q-HYGIENE-001", "a.Q-HYGIENE-001", "r.Q-HYGIENE-001"]
+	var found_all := true
+	for id in needed:
+		if not ids.has(id):
+			found_all = false
+			print("   missing narration id: ", id)
+	check(found_all, "script: every line the game speaks is in the recording script")
+
+	# Reading load: Yukti's prompts stay short for children who are just learning to read.
+	var short_ok := true
+	for item in items:
+		var limit := 99
+		if item.kind == "Yukti line":
+			limit = 10
+		elif String(item.kind).begins_with("Activity: ") and item.kind != "Activity: instructions":
+			limit = 8
+		if int(item.words) > limit:
+			short_ok = false
+			print("   too long for a young child (%d words > %d): %s" % [item.words, limit, item.text])
+	check(short_ok, "script: Yukti's prompts stay short (10 words or fewer; activity lines 8 or fewer)")
+
+
+func _test_pictures() -> void:
+	var holder := Control.new()
+	holder.size = Vector2(600, 400)
+	root.add_child(holder)
+	var kinds: Array = []
+	for action in Glyphs.ACTIONS:
+		kinds.append(action)
+	for topic in Glyphs.TOPICS:
+		kinds.append("topic:" + topic)
+	kinds.append("topic:something_unknown")  # falls back to a question mark
+	for kind in kinds:
+		var button := GlyphButton.new(kind)
+		button.text = "Test"
+		button.custom_minimum_size = Vector2(280, 96)
+		holder.add_child(button)
+	await process_frame
+	await process_frame
+	check(holder.get_child_count() == kinds.size(), "pictures: every button picture draws (%d kinds)" % kinds.size())
+	holder.queue_free()
+
+	var questions := ContentLoader.load_items("res://data/content/questions.json", "questions", ["id", "question", "answers"])
+	var every_topic_has_picture := true
+	for q in questions.items:
+		if not Glyphs.TOPICS.has(str(q.get("topic", ""))):
+			every_topic_has_picture = false
+			print("   no picture for topic: ", q.get("topic"))
+	check(every_topic_has_picture, "pictures: every Ask Yukti Why topic has its own picture")
+
+	var bubble := SpeechBubble.new("Hi", 300.0, SpeechBubble.Tail.DOWN_LEFT)
+	root.add_child(bubble)
+	await process_frame
+	check(bubble.mouse_filter == Control.MOUSE_FILTER_IGNORE, "bubble: not tappable by default")
+	bubble.set_tappable(true)
+	check(bubble.mouse_filter == Control.MOUSE_FILTER_STOP and bubble._speaker_node.visible, "bubble: tappable shows a speaker picture")
+	var narrator := root.get_node("Narrator")
+	var heard: Array = []
+	narrator.speak_hook = func(text: String, id: String) -> void:
+		heard.append(text)
+	narrator.speak("Hear me", "x")
+	narrator._on_utterance_done(narrator._current_utterance)
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	bubble._gui_input(press)
+	check(heard.size() == 2 and heard[1] == "Hear me", "bubble: tapping it replays what Yukti said")
+	narrator.stop()
+	narrator.speak_hook = Callable()
+	bubble.queue_free()
+	await process_frame
+
+
+func _press(button: Button, from_touch: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = true
+	event.device = InputEvent.DEVICE_ID_EMULATION if from_touch else 0
+	button.gui_input.emit(event)
+	button.pressed.emit()
+
+
+func _test_listen_gate() -> void:
+	var narrator := root.get_node("Narrator")
+	var store := root.get_node("SaveStore")
+	var heard: Array = []
+	narrator.speak_hook = func(text: String, id: String) -> void:
+		heard.append([text, id])
+	store.read_aloud = true
+
+	var holder := Control.new()
+	root.add_child(holder)
+	var chosen: Array = []
+	var a := Button.new()
+	var b := Button.new()
+	holder.add_child(a)
+	holder.add_child(b)
+	var gate_a := ListenGate.attach(a, "Is it wet hands?", "opt.x.wet", func() -> void: chosen.append("a"), true)
+	var gate_b := ListenGate.attach(b, "Is it soap?", "opt.x.soap", func() -> void: chosen.append("b"), true)
+	await process_frame
+
+	# Touch: the first tap says it and highlights; the second tap chooses.
+	ListenGate._hints_spoken = 0
+	_press(a, true)
+	check(chosen.is_empty() and heard.size() == 1 and heard[0][0] == "Is it wet hands?", "listen: a first touch only reads the choice aloud, in Yukti's voice")
+	check(gate_a.is_armed() and a.self_modulate != Color.WHITE, "listen: the touched choice is highlighted")
+	check(gate_a.has_badge(), "listen: a green 'Tap again' tick appears on the highlighted choice")
+	narrator._on_utterance_done(narrator._current_utterance)
+	check(heard.size() == 2 and heard[1][0] == "Tap again if it's this one!", "listen: Yukti then says how to choose it (tap again), for a child who cannot read")
+	ListenGate._hints_spoken = ListenGate.HINT_TIMES
+	check(true, "listen: (the spoken hint stops after %d times; the badge stays)" % ListenGate.HINT_TIMES)
+	var before := heard.size()
+	narrator.stop()
+	_press(b, true)  # b is armed now; a is relaxed
+	check(heard.size() == before + 1, "listen: after the first few times only the question is spoken, not the hint again")
+	check(not gate_a.has_badge() and gate_b.has_badge(), "listen: the badge moves with the highlight")
+	gate_b._disarm()
+	check(not gate_b.has_badge(), "listen: the badge disappears when the highlight relaxes")
+	ListenGate._hints_spoken = 0
+	_press(a, true)
+	_press(a, true)
+	check(chosen == ["a"] and not gate_a.is_armed() and a.self_modulate == Color.WHITE, "listen: a second touch on the same choice chooses it")
+	# Moving the highlight.
+	_press(a, true)
+	_press(b, true)
+	check(gate_b.is_armed() and not gate_a.is_armed() and chosen == ["a"], "listen: touching another choice moves the highlight and chooses nothing")
+	_press(b, true)
+	check(chosen == ["a", "b"], "listen: and the second touch on that one chooses it")
+	# Mouse: hovering reads, clicking chooses at once.
+	heard.clear()
+	chosen.clear()
+	narrator.stop()  # Yukti is not mid-sentence, so a hover is read straight away
+	gate_a._speak_hover()
+	check(heard.size() == 1 and heard[0][1] == "opt.x.wet", "listen: hovering with a mouse reads the choice")
+	_press(a, false)
+	check(chosen == ["a"], "listen: a mouse click chooses at once (hover already read it)")
+	# A touch that is not followed by a second tap relaxes after a while.
+	_press(b, true)
+	gate_b._disarm()
+	_press(b, true)
+	check(gate_b.is_armed() and chosen == ["a"], "listen: after the highlight relaxes, a tap reads it again")
+	gate_b._disarm()
+	# Readers are not slowed down: Read aloud off means one tap chooses.
+	chosen.clear()
+	store.read_aloud = false
+	_press(a, true)
+	check(chosen == ["a"], "listen: with Read aloud off one touch chooses at once")
+	store.read_aloud = true
+	# So is a device that has no voice at all.
+	narrator.speak_hook = Callable()
+	chosen.clear()
+	_press(a, true)
+	check(not narrator.is_available(), "listen: (this test machine has no voice in headless mode)")
+	check(chosen == ["a"], "listen: with no voice on the device one touch chooses at once")
+
+	# A button that is only read (no action) keeps its own pressed connection.
+	var plain := Button.new()
+	holder.add_child(plain)
+	var presses := [0]
+	plain.pressed.connect(func() -> void: presses[0] += 1)
+	ListenGate.attach(plain, "Back", "btn.back", Callable(), false)
+	await process_frame
+	narrator.speak_hook = func(text: String, id: String) -> void:
+		heard.append([text, id])
+	_press(plain, true)
+	check(presses[0] == 1, "listen: a hover-only button still acts on one tap")
+	holder.queue_free()
+	narrator.stop()
+	narrator.speak_hook = Callable()
+	await process_frame
+
+	# The recording script now includes what Yukti says about each choice, and each button.
+	var ids := {}
+	for item in NarrationScript.collect():
+		ids[item.id] = item.text
+	check(ids.get("opt.wash_hands.wet", "") == "Is it wet hands?", "listen: choice cards are in the recording script ('%s')" % ids.get("opt.wash_hands.wet", ""))
+	check(ids.has("opt.brush_teeth.spit") and ids.has("act.wash_hands.title") and ids.has("btn.play") and ids.has("btn.all_done"), "listen: titles of the objects and the buttons are in the recording script too")
+	var every_option := true
+	var loaded := ContentLoader.load_items("res://data/content/activities.json", "activities", ["id", "title", "mechanic"])
+	for activity in loaded.items:
+		for step in activity.get("steps", []):
+			if not ids.has(NarrationScript.option_id(activity.id, step.id)):
+				every_option = false
+	check(every_option, "listen: every step of every game has a spoken choice line")
 
 
 func _test_gentle_transitions() -> void:

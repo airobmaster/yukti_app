@@ -5,11 +5,35 @@
 			"id": "brush_teeth",
 			"title": "Brush Your Teeth",
 			"mechanic": "sequence",
+			"animation": "teeth",
+			"applies_to": ["GB"],
 			"sensitivity": "health",
 			"learning_objective": "Understand the basic brushing routine and why oral hygiene matters.",
 			"instructions": "Help Yukti get her teeth sparkly clean!",
+			"ask_first": "Let's brush our teeth! What's first?",
+			"finish_line": "Sparkly teeth! Well done!",
+			"try_it_line": "Lovely! Brush last thing at night!",
+			"grown_ups_text": "These brushing steps put NHS advice on children's teeth into simple words and pictures. The NHS gives no fixed step-by-step order, so the order here is a teaching sequence. The advice itself is the NHS's: clean the inside, outside and chewing surfaces of the teeth, gently brush the gums, brush for about 2 minutes, and spit out without rinsing. For ages 3 to 6 the NHS advises brushing at least twice a day (last thing at night and at least one other time), a pea-sized blob of fluoride toothpaste, and a grown-up supervising. The two NHS pages used here give different toothpaste strengths for this age (1,000 to 1,500ppm on one, 1,350 to 1,500ppm on the other), so ask your dentist what is right for your child. Yukti is not a substitute for advice from a dentist.",
+			"steps": [
+				{"id": "paste", "label": "Toothpaste", "text": "With a grown-up, put a pea-sized blob of toothpaste on your brush.", "say": "With a grown-up, put a pea-sized blob of toothpaste on your brush.", "anim": "paste", "nhs_basis": "Children's teeth (age 3 to 6): \"Use only a pea-sized amount of toothpaste.\" and \"Encourage your child to brush their own teeth while supervising them.\""},
+				{"id": "inside", "label": "Inside teeth", "text": "Brush the insides of your teeth.", "say": "Brush the insides of your teeth, in small circles.", "anim": "inside", "nhs_basis": "How to keep your teeth clean: \"Remember to brush the inside surfaces, outside surfaces and the chewing surfaces of your teeth.\" Children's teeth: \"Brush your child's teeth using small, circular movements.\""},
+				{"id": "outside", "label": "Outside teeth", "text": "Brush the outsides of your teeth.", "say": "Now brush the outsides of your teeth, in small circles.", "anim": "outside", "nhs_basis": "As above (outside surfaces; small, circular movements)."},
+				{"id": "chewing", "label": "Chewing tops", "text": "Brush the tops of your teeth, where you chew.", "say": "Brush the tops of your teeth, where you chew.", "anim": "chewing", "nhs_basis": "As above (the chewing surfaces)."},
+				{"id": "gums", "label": "Gums", "text": "Gently brush your gums too.", "say": "Gently brush your gums too.", "anim": "gums", "nhs_basis": "Children's teeth: \"Remember to gently brush their gums and behind their teeth.\""},
+				{"id": "timer", "label": "Two minutes", "text": "Keep brushing for about two minutes.", "say": "Keep brushing for about two minutes. A timer can help!", "anim": "timer", "nhs_basis": "Children's teeth: \"Brush at least twice daily for about 2 minutes with fluoride toothpaste.\" and \"using an egg timer to time it for about 2 minutes.\""},
+				{"id": "spit", "label": "Spit, don't rinse", "text": "Spit out the toothpaste. Don't rinse with water.", "say": "Spit out the toothpaste. Don't rinse with water!", "anim": "spit", "nhs_basis": "Children's teeth: \"Spit out after brushing and don't rinse\"; How to keep your teeth clean: \"After brushing, spit out any excess toothpaste.\""}
+			],
 			"linked_questions": ["Q-TEETH-001", "Q-TEETH-002", "Q-TEETH-003"],
-			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder entry."}
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": ["SRC-002", "SRC-018"],
+				"required_roles": ["dental", "paediatric_public_health", "jurisdiction_check"],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Steps paraphrased in child-friendly words from two NHS pages read on 2026-11-28 (both: last reviewed 30 June 2025, next review due 30 June 2028). The NHS gives NO numbered brushing steps, so the order is a teaching sequence: the surfaces follow the order the NHS lists them (inside, outside, chewing), then gums, a reminder to brush for about 2 minutes, then spit without rinsing. A dental reviewer should confirm the order and whether any order of surfaces should be accepted. nhs_basis quotes what each step rests on. The two NHS pages disagree on fluoride strength for ages 3-6 (1,000-1,500ppm vs 1,350-1,500ppm); that stays out of Yukti's voice and is in grown_ups_text only. Check 7 steps suits age 4."
+			}
 		},
 		{
 			"id": "wash_hands",
@@ -20,9 +44,9 @@
 			"sensitivity": "health",
 			"learning_objective": "Understand when and how to wash hands.",
 			"instructions": "Help Yukti wash her hands, one step at a time.",
-			"ask_first": "Let's wash our hands! What do we do first?",
-			"finish_line": "Clean hands! You did every step. Well done!",
-			"try_it_line": "Lovely! Next time you wash your hands, try every step. I'll be cheering for you!",
+			"ask_first": "Let's wash our hands! What's first?",
+			"finish_line": "Clean hands! Well done!",
+			"try_it_line": "Lovely! Try every step next time!",
 			"grown_ups_text": "These handwashing steps follow the NHS guidance \"How to wash your hands\", put into simple words and pictures for young children. The NHS suggests washing for about as long as it takes to sing \"Happy Birthday\" twice. Yukti is not a substitute for advice from a health professional.",
 			"steps": [
 				{"id": "wet", "nhs_step": [1], "label": "Wet hands", "text": "Wet your hands with water.", "say": "First, wet your hands with water.", "anim": "wet"},

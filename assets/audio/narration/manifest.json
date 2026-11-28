@@ -1,0 +1,4 @@
+{
+	"_note": "Recorded narration. Each clip: id from docs/audio/recording_script.csv -> file in this folder + text_hash (so a clip is only used while its text is unchanged).",
+	"clips": {}
+}

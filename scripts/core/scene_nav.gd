@@ -9,6 +9,7 @@ const SCREENS := {
 	"journal": "res://scenes/journal.tscn",
 	"parent": "res://scenes/parent.tscn",
 	"gallery": "res://scenes/gallery.tscn",
+	"why": "res://scenes/why.tscn",
 }
 
 ## Where Back goes from each screen. "title" has no entry: Back there quits.
@@ -16,6 +17,7 @@ const BACK_TARGET := {
 	"home": "title",
 	"activity": "home",
 	"journal": "home",
+	"why": "home",
 	"parent": "title",
 	"gallery": "title",
 }
@@ -31,6 +33,9 @@ func go(screen: String, new_params: Dictionary = {}) -> void:
 		return
 	params = new_params
 	current = screen
+	var narrator := get_node_or_null("/root/Narrator")
+	if narrator != null:
+		narrator.stop()  # nothing from the old screen keeps talking
 	var err := get_tree().change_scene_to_file(SCREENS[screen])
 	if err != OK:
 		push_error("SceneNav: could not load '%s' (error %d)" % [screen, err])

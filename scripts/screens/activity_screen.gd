@@ -48,8 +48,12 @@ func _build_placeholder() -> void:
 	row.add_child(left)
 
 	_bubble = SpeechBubble.new(str(_activity.get("instructions", "")), 640.0, SpeechBubble.Tail.RIGHT)
+	_bubble.set_tappable(true)
 	_bubble.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	left.add_child(_bubble)
+	var narrator := get_node_or_null("/root/Narrator")
+	if narrator != null and str(_activity.get("instructions", "")) != "":
+		narrator.speak(str(_activity.instructions), NarrationScript.activity_id(_activity.id, "instructions"))
 
 	var note := Label.new()
 	note.text = "Placeholder: the real '%s' game is coming in a later milestone." % _activity.mechanic
@@ -75,7 +79,7 @@ func _build_placeholder() -> void:
 	left.add_child(buttons)
 	var finish := make_button("I did it! (test)", _on_finish)
 	buttons.add_child(finish)
-	_replay_button = make_button("Play again", replay)
+	_replay_button = make_button("Play again", replay, UiKit.MIN_BUTTON, "replay", "play_again")
 	_replay_button.visible = SaveStore.is_completed(_activity.id)
 	buttons.add_child(_replay_button)
 

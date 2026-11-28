@@ -93,3 +93,13 @@ The "i" opens a grown-ups sheet only after a 1.6-second press-and-hold. The shee
 
 ## Stars (rewards for effort, not speed)
 1 star for finishing, a 2nd for asking at least one Why question, a 3rd for taking the real-life challenge. No timers, no penalties, no streaks; wrong picks cost nothing.
+
+## Brush Your Teeth (second sequence game)
+Seven steps in `activities.json`, using the teeth pictures (`animation: "teeth"`): toothpaste, inside, outside, chewing tops, gums, about two minutes, spit without rinsing. Each step has an `nhs_basis` quoting the NHS advice it rests on.
+
+- **Source:** the NHS "Children's teeth" page (SRC-002) and "How to keep your teeth clean" (SRC-018, added with this game; both last reviewed 30 June 2025, next review due 30 June 2028).
+- **No NHS step order:** the NHS gives advice, not numbered steps, so the game's order is a teaching sequence (surfaces in the order the NHS lists them, then gums, then time, then spit). A **dental reviewer must confirm the order** and say whether any order of surfaces should be accepted.
+- **Pages disagree:** for ages 3-6 one page gives 1,000-1,500ppm fluoride toothpaste, the other 1,350-1,500ppm. This stays in the grown-ups text only; the dentist decides.
+- **Not in Yukti's voice:** fluoride strength and minute counts as numerals (a test enforces no numerals in step wording).
+- **To check:** whether 7 steps suits age 4; the "don't rinse" wording for children; the NHS "egg timer" suggestion (the game says "a timer can help").
+- Sources added by hand (like SRC-018) survive a re-import of the markdown draft.

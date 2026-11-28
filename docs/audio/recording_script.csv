@@ -1,0 +1,132 @@
+id,kind,status,words,text,clip_file,text_hash,recorded
+"line.home_greeting","Yukti line","draft",8,"Hi, I'm Yukti! What shall we explore today?","line.home_greeting.ogg","77145d0aadeb",no
+"line.sequence_ask","Yukti line","draft",3,"What comes next?","line.sequence_ask.ogg","aa9864267eae",no
+"line.sequence_oops","Yukti line","draft",4,"Hmm, try another one!","line.sequence_oops.ogg","d112d6e07f1b",no
+"line.sequence_hint","Yukti line","draft",4,"Try the glowing card!","line.sequence_hint.ogg","610f21e80f07",no
+"line.tap_again","Yukti line","draft",6,"Tap again if it's this one!","line.tap_again.ogg","7b4f990e9e24",no
+"line.why_locked","Yukti line","draft",10,"Play a game first. Then you can ask me WHY!","line.why_locked.ogg","c32d9692c5d0",no
+"line.why_pick","Yukti line","draft",7,"Which one do you want to ask?","line.why_pick.ogg","a4ae9ff13bba",no
+"line.why_pick_task","Yukti line","draft",8,"Which game do you want to ask about?","line.why_pick_task.ogg","37eeab4c6ad8",no
+"line.title_welcome","Yukti line","draft",5,"Hello! I'm Yukti. Let's play!","line.title_welcome.ogg","7fb26d59a1ef",no
+"line.activity_done","Yukti line","draft",8,"You did it! Now, WHY does it matter?","line.activity_done.ogg","0108148efcba",no
+"act.brush_teeth.title","Activity: title","draft",3,"Brush Your Teeth","act.brush_teeth.title.ogg","101c6fa0d24b",no
+"act.brush_teeth.instructions","Activity: instructions","draft",7,"Help Yukti get her teeth sparkly clean!","act.brush_teeth.instructions.ogg","bc0a3168aee8",no
+"act.brush_teeth.ask_first","Activity: ask_first","draft",6,"Let's brush our teeth! What's first?","act.brush_teeth.ask_first.ogg","8c1bf6c4045f",no
+"act.brush_teeth.finish_line","Activity: finish_line","draft",4,"Sparkly teeth! Well done!","act.brush_teeth.finish_line.ogg","f7d2089c1efd",no
+"act.brush_teeth.try_it_line","Activity: try_it_line","draft",6,"Lovely! Brush last thing at night!","act.brush_teeth.try_it_line.ogg","37d01f42a046",no
+"opt.brush_teeth.paste","Choice card","draft",3,"Is it toothpaste?","opt.brush_teeth.paste.ogg","e466ce613dca",no
+"step.brush_teeth.paste","Step instruction","draft",12,"With a grown-up, put a pea-sized blob of toothpaste on your brush.","step.brush_teeth.paste.ogg","a35c8bf30b73",no
+"opt.brush_teeth.inside","Choice card","draft",4,"Is it inside teeth?","opt.brush_teeth.inside.ogg","61ef15431f6b",no
+"step.brush_teeth.inside","Step instruction","draft",9,"Brush the insides of your teeth, in small circles.","step.brush_teeth.inside.ogg","9f6adb3f1014",no
+"opt.brush_teeth.outside","Choice card","draft",4,"Is it outside teeth?","opt.brush_teeth.outside.ogg","c4213f3948b6",no
+"step.brush_teeth.outside","Step instruction","draft",10,"Now brush the outsides of your teeth, in small circles.","step.brush_teeth.outside.ogg","0089543b91d7",no
+"opt.brush_teeth.chewing","Choice card","draft",4,"Is it chewing tops?","opt.brush_teeth.chewing.ogg","a778d8d014b4",no
+"step.brush_teeth.chewing","Step instruction","draft",9,"Brush the tops of your teeth, where you chew.","step.brush_teeth.chewing.ogg","fcc9fbe60b1e",no
+"opt.brush_teeth.gums","Choice card","draft",3,"Is it gums?","opt.brush_teeth.gums.ogg","a38704f0399a",no
+"step.brush_teeth.gums","Step instruction","draft",5,"Gently brush your gums too.","step.brush_teeth.gums.ogg","27d39e1f01e7",no
+"opt.brush_teeth.timer","Choice card","draft",4,"Is it two minutes?","opt.brush_teeth.timer.ogg","b08826a6539d",no
+"step.brush_teeth.timer","Step instruction","draft",10,"Keep brushing for about two minutes. A timer can help!","step.brush_teeth.timer.ogg","efe9290ea3c0",no
+"opt.brush_teeth.spit","Choice card","draft",5,"Is it spit, don't rinse?","opt.brush_teeth.spit.ogg","a0b3bfba5394",no
+"step.brush_teeth.spit","Step instruction","draft",8,"Spit out the toothpaste. Don't rinse with water!","step.brush_teeth.spit.ogg","09b42d516ba1",no
+"act.wash_hands.title","Activity: title","draft",3,"Wash Your Hands","act.wash_hands.title.ogg","91d96e0d0a84",no
+"act.wash_hands.instructions","Activity: instructions","draft",10,"Help Yukti wash her hands, one step at a time.","act.wash_hands.instructions.ogg","86867fadd6d7",no
+"act.wash_hands.ask_first","Activity: ask_first","draft",6,"Let's wash our hands! What's first?","act.wash_hands.ask_first.ogg","36b8c2406c2e",no
+"act.wash_hands.finish_line","Activity: finish_line","draft",4,"Clean hands! Well done!","act.wash_hands.finish_line.ogg","f66482d4c4c4",no
+"act.wash_hands.try_it_line","Activity: try_it_line","draft",6,"Lovely! Try every step next time!","act.wash_hands.try_it_line.ogg","e8f762f1a4b4",no
+"opt.wash_hands.wet","Choice card","draft",4,"Is it wet hands?","opt.wash_hands.wet.ogg","bc3de7307085",no
+"step.wash_hands.wet","Step instruction","draft",6,"First, wet your hands with water.","step.wash_hands.wet.ogg","c31ab8d84747",no
+"opt.wash_hands.soap","Choice card","draft",3,"Is it soap?","opt.wash_hands.soap.ogg","61b8da3bb117",no
+"step.wash_hands.soap","Step instruction","draft",9,"Now put on enough soap to cover your hands.","step.wash_hands.soap.ogg","010d4bdc2077",no
+"opt.wash_hands.palms","Choice card","draft",4,"Is it rub palms?","opt.wash_hands.palms.ogg","35bfe952ddb6",no
+"step.wash_hands.palms","Step instruction","draft",7,"Rub your hands together, palm to palm.","step.wash_hands.palms.ogg","ca1765988c2d",no
+"opt.wash_hands.backs","Choice card","draft",5,"Is it backs of hands?","opt.wash_hands.backs.ogg","c452cfd772de",no
+"step.wash_hands.backs","Step instruction","draft",13,"Rub the back of one hand, and between the fingers. Then swap hands!","step.wash_hands.backs.ogg","adb26a614117",no
+"opt.wash_hands.fingers","Choice card","draft",4,"Is it between fingers?","opt.wash_hands.fingers.ogg","f71c6e3aca9a",no
+"step.wash_hands.fingers","Step instruction","draft",8,"Rub your hands together and between your fingers.","step.wash_hands.fingers.ogg","70f7702fa937",no
+"opt.wash_hands.hook","Choice card","draft",4,"Is it hook fingers?","opt.wash_hands.hook.ogg","5cbb0ce53067",no
+"step.wash_hands.hook","Step instruction","draft",13,"Hook your fingers together. Rub the backs of your fingers on your palms.","step.wash_hands.hook.ogg","9a4bee05e79b",no
+"opt.wash_hands.thumbs","Choice card","draft",3,"Is it thumbs?","opt.wash_hands.thumbs.ogg","367fe67fcc05",no
+"step.wash_hands.thumbs","Step instruction","draft",14,"Hold one thumb in your other hand and rub it. Then the other thumb!","step.wash_hands.thumbs.ogg","27a26e1e32e8",no
+"opt.wash_hands.tips","Choice card","draft",3,"Is it fingertips?","opt.wash_hands.tips.ogg","4c136db9f7b2",no
+"step.wash_hands.tips","Step instruction","draft",9,"Rub your fingertips on your other palm. Then swap!","step.wash_hands.tips.ogg","b8847798acab",no
+"opt.wash_hands.rinse","Choice card","draft",3,"Is it rinse?","opt.wash_hands.rinse.ogg","ece23138dcf3",no
+"step.wash_hands.rinse","Step instruction","draft",7,"Rinse all the soap off with water.","step.wash_hands.rinse.ogg","4b6ef103ecbe",no
+"opt.wash_hands.dry","Choice card","draft",3,"Is it dry?","opt.wash_hands.dry.ogg","0ca5dba48e68",no
+"step.wash_hands.dry","Step instruction","draft",17,"Dry your hands really well with a paper towel. Use it to turn off the tap too!","step.wash_hands.dry.ogg","0ee27fdc03ed",no
+"act.clean_room.title","Activity: title","draft",3,"Clean Your Room","act.clean_room.title.ogg","80374c0b1e2b",no
+"act.clean_room.instructions","Activity: instructions","draft",8,"Help Yukti put her things where they belong.","act.clean_room.instructions.ogg","53084b75d2a6",no
+"act.sort_waste.title","Activity: title","draft",3,"Sort the Waste","act.sort_waste.title.ogg","a8c063c13c18",no
+"act.sort_waste.instructions","Activity: instructions","draft",8,"Help Yukti sort things into the right bins.","act.sort_waste.instructions.ogg","0d1a9edc6a13",no
+"act.eat_vegetables.title","Activity: title","draft",3,"Eat Your Vegetables","act.eat_vegetables.title.ogg","77816bba1de9",no
+"act.eat_vegetables.instructions","Activity: instructions","draft",6,"Help Yukti build a colourful plate.","act.eat_vegetables.instructions.ogg","162e0d697231",no
+"q.Q-HYGIENE-001","Question","draft",6,"Why should I wash my hands?","q.Q-HYGIENE-001.ogg","27094f57c728",no
+"a.Q-HYGIENE-001","Answer","draft",12,"Soap and water wash away many germs that can make people ill.","a.Q-HYGIENE-001.ogg","1a8b353b5f86",no
+"r.Q-HYGIENE-001","Try it for real","draft",8,"Wash before eating and after using the toilet.","r.Q-HYGIENE-001.ogg","165ef7249815",no
+"q.Q-HYGIENE-002","Question","draft",6,"When should I wash my hands?","q.Q-HYGIENE-002.ogg","54c790eb0e75",no
+"a.Q-HYGIENE-002","Answer","draft",12,"After the toilet, before food, after playing outside and after touching animals.","a.Q-HYGIENE-002.ogg","8cb342664aa7",no
+"r.Q-HYGIENE-002","Try it for real","draft",11,"Make handwashing part of the routine when coming in from play.","r.Q-HYGIENE-002.ogg","8fa5a85b8b69",no
+"q.Q-HYGIENE-003","Question","draft",7,"How do I wash my hands properly?","q.Q-HYGIENE-003.ogg","b0a4ccb50602",no
+"a.Q-HYGIENE-003","Answer","draft",14,"Rub your palms, the backs of your hands and between your fingers with soap.","a.Q-HYGIENE-003.ogg","163613322bbb",no
+"r.Q-HYGIENE-003","Try it for real","draft",18,"Sing a short handwashing song. NHS guidance suggests approximately the time it takes to sing ""Happy Birthday"" twice.","r.Q-HYGIENE-003.ogg","1730931ef262",no
+"q.Q-HYGIENE-004","Question","draft",8,"Why do I need to wash my body?","q.Q-HYGIENE-004.ogg","4dfe669a1d58",no
+"a.Q-HYGIENE-004","Answer","draft",12,"Washing helps keep our skin clean after we play and get sweaty.","a.Q-HYGIENE-004.ogg","097970e50c1f",no
+"r.Q-HYGIENE-004","Try it for real","draft",10,"Wash with a grown-up's help when needed after messy play.","r.Q-HYGIENE-004.ogg","bc509e701cee",no
+"q.Q-HYGIENE-005","Question","draft",9,"Why do I need to keep my hair clean?","q.Q-HYGIENE-005.ogg","49b6ea2cf98a",no
+"a.Q-HYGIENE-005","Answer","draft",10,"Washing helps remove dirt and brushing helps untangle our hair.","a.Q-HYGIENE-005.ogg","9f5b110b9e63",no
+"r.Q-HYGIENE-005","Try it for real","draft",11,"Ask a trusted grown-up to help choose a gentle hair-care routine.","r.Q-HYGIENE-005.ogg","ab8d163e5d0b",no
+"q.Q-FOOD-001","Question","draft",8,"Why should I eat different kinds of food?","q.Q-FOOD-001.ogg","18a866c084b2",no
+"a.Q-FOOD-001","Answer","draft",17,"Eating different foods gives our bodies a mix of things they need to grow, play and learn.","a.Q-FOOD-001.ogg","9a9112ae1a5b",no
+"r.Q-FOOD-001","Try it for real","draft",9,"Make a colourful plate with foods the family enjoys.","r.Q-FOOD-001.ogg","1822b4f1757e",no
+"q.Q-FOOD-002","Question","draft",6,"Why are fruit and vegetables helpful?","q.Q-FOOD-002.ogg","9344368a4d93",no
+"a.Q-FOOD-002","Answer","draft",11,"They help our bodies stay well and help our tummies work.","a.Q-FOOD-002.ogg","b396680e1c39",no
+"r.Q-FOOD-002","Try it for real","draft",13,"Offer familiar favourites and let the child explore a new vegetable without pressure.","r.Q-FOOD-002.ogg","f26fce59dd76",no
+"q.Q-FOOD-003","Question","draft",5,"Why is drinking water important?","q.Q-FOOD-003.ogg","a72c3b184c4a",no
+"a.Q-FOOD-003","Answer","draft",10,"Having drinks through the day helps our bodies stay hydrated.","a.Q-FOOD-003.ogg","4f252e9ab3a9",no
+"r.Q-FOOD-003","Try it for real","draft",8,"Have water available during play and with meals.","r.Q-FOOD-003.ogg","4df95d4db9e3",no
+"q.Q-FOOD-004","Question","draft",6,"What foods help give me energy?","q.Q-FOOD-004.ogg","d425fc09393e",no
+"a.Q-FOOD-004","Answer","draft",12,"Starchy foods such as bread, oats, rice and potatoes give us energy.","a.Q-FOOD-004.ogg","e469ea87d50f",no
+"r.Q-FOOD-004","Try it for real","draft",11,"Porridge, toast, rice or potatoes can all be part of meals.","r.Q-FOOD-004.ogg","6ab3a3560c4c",no
+"q.Q-FOOD-005","Question","draft",9,"What if I do not like a new food?","q.Q-FOOD-005.ogg","86883ca90e2c",no
+"a.Q-FOOD-005","Answer","draft",18,"Sometimes it takes many chances to get used to a new food. You can try again another day.","a.Q-FOOD-005.ogg","bd2ac478aacb",no
+"r.Q-FOOD-005","Try it for real","draft",9,"Help wash or prepare a vegetable, with adult supervision.","r.Q-FOOD-005.ogg","ae70f03c13ea",no
+"q.Q-TEETH-001","Question","draft",6,"Why should I brush my teeth?","q.Q-TEETH-001.ogg","daa155c76ced",no
+"a.Q-TEETH-001","Answer","draft",9,"Toothpaste with fluoride helps protect teeth from tooth decay.","a.Q-TEETH-001.ogg","5ccc2111ad54",no
+"r.Q-TEETH-001","Try it for real","draft",9,"Brush in the morning and last thing at night.","r.Q-TEETH-001.ogg","3dfb9dc958d0",no
+"q.Q-TEETH-002","Question","draft",6,"How should I brush my teeth?","q.Q-TEETH-002.ogg","008dc2b99099",no
+"a.Q-TEETH-002","Answer","draft",14,"Brush for about two minutes, twice a day. A grown-up should watch and help.","a.Q-TEETH-002.ogg","11d0191bab88",no
+"r.Q-TEETH-002","Try it for real","draft",15,"Use a timer or a two-minute song. Spit out after brushing and do not rinse.","r.Q-TEETH-002.ogg","f6095bf815c5",no
+"q.Q-TEETH-003","Question","draft",6,"Why do I visit the dentist?","q.Q-TEETH-003.ogg","41eba5d71e3d",no
+"a.Q-TEETH-003","Answer","draft",15,"The dentist can check our teeth and help us learn how to care for them.","a.Q-TEETH-003.ogg","8ce8ce140a84",no
+"r.Q-TEETH-003","Try it for real","draft",15,"A check-up is a chance for the dentist to look at and count your teeth.","r.Q-TEETH-003.ogg","20a0e0100a7e",no
+"q.Q-SLEEP-001","Question","draft",5,"Why do I need sleep?","q.Q-SLEEP-001.ogg","9554b1c1bb99",no
+"a.Q-SLEEP-001","Answer","draft",13,"Sleep helps you feel ready for a new day of playing and learning.","a.Q-SLEEP-001.ogg","af9073497e48",no
+"r.Q-SLEEP-001","Try it for real","draft",12,"A calm bedtime routine can help your body get ready for sleep.","r.Q-SLEEP-001.ogg","c84458d54449",no
+"q.Q-SLEEP-002","Question","draft",9,"What can I do to get ready for bed?","q.Q-SLEEP-002.ogg","62fc78ac0d9a",no
+"a.Q-SLEEP-002","Answer","draft",14,"Doing calm things in the same order can help you get ready for sleep.","a.Q-SLEEP-002.ogg","c23faae94eab",no
+"r.Q-SLEEP-002","Try it for real","draft",6,"Story, cuddle, lights down and goodnight.","r.Q-SLEEP-002.ogg","c3c19eb347f4",no
+"q.Q-SLEEP-003","Question","draft",6,"How much sleep do I need?","q.Q-SLEEP-003.ogg","c6e2a5e7c2a5",no
+"a.Q-SLEEP-003","Answer","draft",15,"Many children your age need lots of sleep, including naps if they still need them.","a.Q-SLEEP-003.ogg","c252678680b7",no
+"r.Q-SLEEP-003","Try it for real","draft",14,"A grown-up can help choose a bedtime that allows enough rest before getting up.","r.Q-SLEEP-003.ogg","33920435456f",no
+"q.Q-SLEEP-004","Question","draft",8,"Why should I move and play every day?","q.Q-SLEEP-004.ogg","facdeb829bef",no
+"a.Q-SLEEP-004","Answer","draft",10,"Active play helps your muscles, bones, movement skills and sleep.","a.Q-SLEEP-004.ogg","dd04b5aa382c",no
+"r.Q-SLEEP-004","Try it for real","draft",12,"Dancing, walking, climbing, riding a scooter or playing chase with safe supervision.","r.Q-SLEEP-004.ogg","6c884e0d83ab",no
+"q.Q-GERMS-001","Question","draft",3,"What are germs?","q.Q-GERMS-001.ogg","6457ffd65d96",no
+"a.Q-GERMS-001","Answer","draft",18,"Some germs, like viruses and bacteria, can cause infections. Many are too small to see without special tools.","a.Q-GERMS-001.ogg","aff97f337619",no
+"r.Q-GERMS-001","Try it for real","draft",21,"Use glitter on hands to demonstrate how things can spread, clearly explaining that glitter is only a model, not a germ.","r.Q-GERMS-001.ogg","424600ddddd4",no
+"q.Q-GERMS-002","Question","draft",12,"How can I help stop germs spreading when I cough or sneeze?","q.Q-GERMS-002.ogg","f338e86b9689",no
+"a.Q-GERMS-002","Answer","draft",10,"Put used tissues in the bin, then wash your hands.","a.Q-GERMS-002.ogg","a14a5ecc95a0",no
+"r.Q-GERMS-002","Try it for real","draft",8,"Practise a tissue-to-bin routine with a pretend sneeze.","r.Q-GERMS-002.ogg","c8c88a1742fc",no
+"q.Q-GERMS-003","Question","draft",6,"How do vaccines help protect people?","q.Q-GERMS-003.ogg","2e104c76ee46",no
+"a.Q-GERMS-003","Answer","draft",16,"Vaccines teach your immune system how to recognise certain germs, so it can protect you better.","a.Q-GERMS-003.ogg","e92f9c28b269",no
+"r.Q-GERMS-003","Try it for real","draft",11,"Explain it as a practice lesson for the body's defence team.","r.Q-GERMS-003.ogg","498c9e75efa3",no
+"btn.play","Button","approved",1,"Play","btn.play.ogg","436e61016e26",no
+"btn.back","Button","approved",1,"Back","btn.back.ogg","76900f1bfd16",no
+"btn.journal","Button","approved",2,"My Journal","btn.journal.ogg","d8ab0ed28dfa",no
+"btn.try_it","Button","approved",4,"Try it for real!","btn.try_it.ogg","148785c56821",no
+"btn.play_again","Button","approved",2,"Play again","btn.play_again.ogg","5ef30d27f8bc",no
+"btn.all_done","Button","approved",2,"All done","btn.all_done.ogg","e9eeba4ce2ec",no
+"btn.ask_why","Button","approved",3,"Ask Yukti Why?","btn.ask_why.ogg","755e8d8bdc75",no
+"btn.all_questions","Button","approved",2,"All questions","btn.all_questions.ogg","5314becbd61c",no
+"btn.previous_question","Button","approved",2,"Previous question","btn.previous_question.ogg","d237e091b80c",no
+"btn.next_question","Button","approved",2,"Next question","btn.next_question.ogg","f7a9d7437e96",no
+"btn.all_games","Button","approved",2,"All games","btn.all_games.ogg","cf2bf152b629",no

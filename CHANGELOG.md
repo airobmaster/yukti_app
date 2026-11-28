@@ -12,6 +12,57 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). The project is 
 - Yukti's own lines live in `data/content/dialogue.json` and go through the review gate.
 - Style guide (`docs/design/STYLE_GUIDE.md`), character concept board kept as reference, developer tools: character gallery, contact-sheet renderer.
 
+### Changed (Why page: arrows, icons, placeholder fix)
+- The answer page has Previous / All questions / Next buttons across the top (arrows go to the neighbouring question of the same game and read it in full; Previous is off on the first question, Next on the last). "More questions" became "All questions".
+- The "?" picture on the Ask Yukti Why? buttons is now a speech bubble (the words already end in "?"). New glyphs: speech, list, next.
+- Only real, playable games unlock questions. A placeholder (Eat Your Vegetables) that was "finished" with the temporary test button no longer appears. Recording script 131 lines.
+
+### Changed (Ask Yukti Why? in three steps)
+- Step 1 shows only the names of games the child has FINISHED (unfinished games, such as Eat Your Vegetables, are no longer shown, not even locked). Step 2 shows that game's questions, with an "All games" button back. Step 3 is the answer page. Arriving from the end of a game goes straight to step 2.
+- Choosing a question always reads the WHOLE question again, then its answer, then the try-it idea (whatever was half-heard on hover is cut off). New line why_pick_task; why_chip_locked removed. Recording script 129 lines.
+
+### Changed (Ask Yukti Why? is its own page)
+- "Ask Yukti Why?" is now a separate place, opened from a button on Home (and from the end of a game). It shows a padlock until the child has finished a game that has questions; tapping it then makes Yukti say "Play a game first. Then you can ask me WHY!".
+- It offers only the questions of finished games: finishing Wash Your Hands opens the handwashing questions, finishing Brush Your Teeth adds the teeth ones. Games still to finish appear as locked chips. New `WhyUnlocks` helper decides this.
+- A chosen question opens its answer on its own page with the list of questions hidden, so no other question can be hovered or read while an answer plays (this replaces the earlier hover-lock). "More questions" stops Yukti and returns to the list. "Try it for real!" is on the answer page. Stars are unchanged (1 finish, 2 ask, 3 try it for real).
+- The end of a game now shows stars with three buttons: Ask Yukti Why?, Play again, All done. The old embedded `WhyPanel` is removed. Dialogue: added why_locked, why_pick, why_chip_locked; removed sequence_why_intro. Dev note on Home shortened. Recording script now 128 lines. Smoke test passes (no failures).
+
+### Superseded (Ask Yukti Why? stays quiet while an answer is read)
+- Hovering the questions reads them, as before. Once a question is chosen, hovering the other questions is switched OFF (and nothing waiting is queued) until its answer has been read in full (question if not just heard, then answer, then the try-it idea); then hovering reads questions again. A safety timer (30 s) always switches it back on, and with Read aloud off it is never held up. The Try it for real, Play again and All done buttons follow the same switch. A deliberate tap is never blocked. 265 checks.
+
+### Changed (hovering no longer cuts Yukti off)
+- Hovering a choice is passive, so it no longer interrupts Yukti mid-sentence. If she is asking a question or explaining, the hover waits; when she has finished she reads the choice the pointer is on at that moment (the latest one, not one it passed over earlier), and nothing if the pointer has left the choices. Moving from one choice to another still cuts the first choice short. A deliberate tap or click is never held back. A hovered choice is not what Yukti repeats when tapped (she repeats her own last line). New `Narrator.speak_hover`; 254 checks.
+
+### Added (teaching "tap again")
+- A first touch on a choice now also shows a green "tick, Tap again" badge on that card (it pulses gently, not in Reduce motion) and, for the first 3 touches of a session, Yukti says "Tap again if it's this one!" after the question, so a child who cannot read learns that a second tap chooses. The card background is tinted yellow while its picture and badge keep their own colours. Tests now 244 checks.
+
+### Added (hear the choices)
+- Children who cannot read can now HEAR every choice, not only Yukti's own lines. Mouse: hovering a choice reads it aloud and clicking chooses. Touch: the first tap makes Yukti ask "Is it wet hands?" and highlights the card; a second tap on the same card chooses it (tapping another card moves the highlight; it relaxes after 6 s). With Read aloud off, or on a device with no voice, one tap chooses at once, so readers are not slowed down.
+- Applies to the picture cards in both games, the Ask Yukti Why questions (a question just heard is not repeated before its answer), and the objects in the room (their names are read). Back, Play, My Journal, Try it for real, Play again and All done are read on hover; one tap still acts.
+- The recording script now includes the choice lines ("Is it ...?"), the object names and the button labels. `ListenGate` is the one component that does this.
+- Tests now 238 checks (touch, mouse, highlight, read aloud off, no voice, recording script).
+
+### Added (Milestone 4: Brush Your Teeth)
+- Brush Your Teeth is a complete game on the shared "what comes next?" mechanic: seven steps (toothpaste, inside, outside, chewing tops, gums, about two minutes, spit without rinsing) with nine hand-drawn pictures built around a smiling cartoon tooth shown from the side, so each picture shows which surface is being brushed.
+- Content rests on two NHS pages (the existing "Children's teeth" and the new "How to keep your teeth clean", SRC-018). The NHS gives no numbered brushing steps, so the order is a teaching sequence that a dental reviewer must confirm; the two pages also disagree on fluoride strength for ages 3-6, which stays in the grown-ups text. See docs/content/KNOWLEDGE_BASE.md.
+- Shared picture base `StepAnimation` (HandsAnimation and the new TeethAnimation build on it); the activity's `animation` field picks the pictures. The importer now keeps sources added by hand.
+- Tests now 223 checks (brushing data, every picture, a full play-through, hands unchanged).
+
+### Changed (voice: Heera)
+- Yukti's voice is now Heera (a female Indian-English voice) whenever the device has it; otherwise the best female English voice. The grown-ups Voice button still lets a grown-up pick another voice on that device.
+
+### Changed (child-friendly voice)
+- The default voice is now a female English voice at a raised ("child-like") pitch instead of whichever voice came first (a male one on Windows). Preference: British, then American, then Indian English; female before male. No device has a real child voice.
+- For grown-ups: "Voice" and "Pitch" buttons (each plays a sample) to choose the voice and pitch on each device; saved by voice name.
+- Speech now uses the engine's own interrupt, and a line the engine cancels is spoken again once instead of being skipped (so a question is not lost and only its answer heard). Speech rate 0.9.
+
+### Added (playable without reading)
+- **Read aloud (on by default):** most children aged 4-6 cannot read yet, so Yukti speaks her lines (title welcome, home greeting, every prompt, step instruction, hint, question, answer and real-life idea). Uses the device text-to-speech voice (British English preferred) for now; recorded voices can be dropped in later with no code change (`docs/audio/RECORDING.md`). Grown-ups can switch Read aloud off in the For grown-ups area (saved on the device); text always stays on screen and the game works muted.
+- Tap Yukti or her speech bubble (it shows a speaker picture) to hear a line again; she finishes a sentence before the next round.
+- Picture buttons (play, back, book, replay, tick, star) and a picture for each Ask Yukti Why topic (hands, shower, plate, apple, glass, tooth, moon, ball, a friendly germ, a shield), so the buttons can be understood without reading.
+- Shorter prompts for early readers (a test fails if a Yukti line passes 10 words or an activity prompt 8). New `tools/recording_script.gd` exports all 85 spoken lines (825 words) to `docs/audio/recording_script.csv`, and tracks recordings against the text they were made from.
+- Privacy text updated: voice comes from the device or bundled recordings; the app never records or listens.
+
 ### Changed (title greeting, gentler)
 - The Namaste-to-wave changes on the Title screen are now slow and smooth: arms take about a second to settle (`pose_speed`, calmer on this screen only), the wave eases in and out instead of cutting off, the folded-hands shape only appears once the hands actually meet, the bow is slower, and the face changes about 0.7 s after the arms. Namaste now holds for 4.2 s and the wave for 4 s.
 

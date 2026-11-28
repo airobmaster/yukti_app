@@ -23,7 +23,7 @@ Children often learn rules without learning the reasons behind them. Yukti, a cu
 
 ## Status
 
-**Early development (Milestone 3: Wash Your Hands).** The app currently has the Yukti character, an illustrated home with tappable objects, local progress saving, a content-review system, and the first complete game: Wash Your Hands (a step-by-step "what comes next?" game with animated steps, "Ask Yukti Why?" questions and a grown-ups sources link). The other four games are placeholders. Nothing in this repository is approved children's content yet.
+**Early development (Milestone 4: Brush Your Teeth).** The app currently has the Yukti character, an illustrated home with tappable objects, read-aloud narration, local progress saving, a content-review system, and two complete games: Wash Your Hands and Brush Your Teeth (step-by-step "what comes next?" games with animated pictures, "Ask Yukti Why?" questions and a grown-ups sources link). The other three games are placeholders. Nothing in this repository is approved children's content yet.
 
 Features will be listed here as they are built. See the [changelog](CHANGELOG.md) and [decision log](docs/DECISIONS.md).
 
@@ -41,6 +41,7 @@ godot --headless --path . --import                   # once after a fresh clone
 godot --headless --path . -s tools/smoke_test.gd     # automated tests; exit code 0 = pass
 godot --headless --path . -s tools/review_report.gd  # review status, what each reviewer role still owes, broken links
 godot --headless --path . -s tools/import_kb.gd -- --dry  # check the knowledge-base importer (drop --dry to write the JSON)
+godot --headless --path . -s tools/recording_script.gd  # export every spoken line for recording; add -- --check to see what is not recorded
 ```
 
 Visual checks (need a window, so no `--headless`):
@@ -68,6 +69,7 @@ In a debug build the Title screen also has a "Character gallery (dev)" button.
 
 - [Knowledge base structure and how to extend it](docs/content/KNOWLEDGE_BASE.md)
 - [Content review workflow](docs/REVIEW_WORKFLOW.md)
+- [Narration and recording](docs/audio/RECORDING.md)
 - [Decision log](docs/DECISIONS.md)
 - [Privacy](PRIVACY.md)
 - [Contributing](CONTRIBUTING.md) · [Security and safety reports](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)

@@ -23,7 +23,9 @@ func _initialize() -> void:
 	grid.theme = UiKit.make_theme()
 
 	var anims: Array = []
-	for id in HandsAnimation.STEP_IDS:
+	var kind := args[2] if args.size() > 2 else "hands"
+	var ids: Array = TeethAnimation.STEP_IDS if kind == "teeth" else HandsAnimation.STEP_IDS
+	for id in ids:
 		var cell := VBoxContainer.new()
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -33,7 +35,7 @@ func _initialize() -> void:
 		style.set_corner_radius_all(20)
 		panel.add_theme_stylebox_override("panel", style)
 		panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		var anim := HandsAnimation.new()
+		var anim: StepAnimation = TeethAnimation.new() if kind == "teeth" else HandsAnimation.new()
 		anim.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		anim.custom_minimum_size = Vector2(200, 150)
 		anim.show_step(id)

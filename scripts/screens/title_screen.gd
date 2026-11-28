@@ -44,6 +44,14 @@ func _build() -> void:
 	if _slot.character.animated:
 		_greet_timer.start(NAMASTE_SECONDS)
 
+	# She says hello aloud, so a child who cannot read yet is welcomed too.
+	var welcome_timer := Timer.new()
+	welcome_timer.one_shot = true
+	welcome_timer.timeout.connect(_welcome)
+	add_child(welcome_timer)
+	welcome_timer.start(0.8)
+	_slot.tapped.connect(_replay_welcome)
+
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -56,7 +64,7 @@ func _build() -> void:
 	column.add_child(_label("Question Everything with Yukti!", 40))
 	column.add_child(_label("Think Smart. Explore More. Be Kind.", 32))
 
-	column.add_child(make_button("Play", func() -> void: SceneNav.go("home")))
+	column.add_child(make_button("Play", func() -> void: SceneNav.go("home"), UiKit.MIN_BUTTON, "play", "play"))
 	column.add_child(make_button("For grown-ups", func() -> void: SceneNav.go("parent")))
 	if OS.is_debug_build():
 		var dev := make_button("Character gallery (dev)", func() -> void: SceneNav.go("gallery"), Vector2(380, 64))
@@ -82,6 +90,17 @@ func _next_greeting() -> void:
 		_queue_face("proud")
 		_slot.character.nod(NOD_SLOWNESS)
 		_greet_timer.start(NAMASTE_SECONDS)
+
+
+func _welcome() -> void:
+	var text := ContentStore.line("title_welcome")
+	var narrator := get_node_or_null("/root/Narrator")
+	if text != "" and narrator != null:
+		narrator.speak(text, NarrationScript.line_id("title_welcome"))
+
+
+func _replay_welcome() -> void:  # tapping her says it again
+	_welcome()
 
 
 ## The expression changes a moment after the arms start moving.

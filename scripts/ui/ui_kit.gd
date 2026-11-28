@@ -56,10 +56,16 @@ static func make_theme() -> Theme:
 
 
 static func _box(fill: Color, border: Color = Color(0, 0, 0, 0), border_width: int = 0) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = fill
-	box.set_corner_radius_all(28)
-	box.set_content_margin_all(20)
-	box.border_color = border
-	box.set_border_width_all(border_width)
-	return box
+	return box(fill, border, border_width, 20.0)
+
+
+## A rounded button background. `left_margin` leaves room for a picture.
+static func box(fill: Color, border: Color = Color(0, 0, 0, 0), border_width: int = 0, left_margin: float = 20.0) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.set_corner_radius_all(28)
+	style.set_content_margin_all(20)
+	style.content_margin_left = left_margin
+	style.border_color = border
+	style.set_border_width_all(border_width)
+	return style

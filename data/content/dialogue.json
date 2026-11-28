@@ -15,25 +15,49 @@
 		},
 		{
 			"id": "sequence_oops",
-			"text": "Hmm, not that one yet. Have another look!",
+			"text": "Hmm, try another one!",
 			"sensitivity": "general",
 			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Gentle, non-punitive."}
 		},
 		{
 			"id": "sequence_hint",
-			"text": "Here's a clue: try the card with the yellow glow.",
+			"text": "Try the glowing card!",
 			"sensitivity": "general",
 			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Shown after two tries."}
 		},
 		{
-			"id": "sequence_why_intro",
-			"text": "Do you want to ask me WHY?",
+			"id": "tap_again",
+			"text": "Tap again if it's this one!",
 			"sensitivity": "general",
-			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder line."}
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said after a first touch on a choice, for the first few touches of a session, so a child who cannot read learns that a second tap chooses."}
+		},
+		{
+			"id": "why_locked",
+			"text": "Play a game first. Then you can ask me WHY!",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said on Home or the Why page when no game has been finished yet."}
+		},
+		{
+			"id": "why_pick",
+			"text": "Which one do you want to ask?",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said when the list of questions is shown."}
+		},
+		{
+			"id": "why_pick_task",
+			"text": "Which game do you want to ask about?",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said on the first step of the Why page, when the finished games are shown."}
+		},
+		{
+			"id": "title_welcome",
+			"text": "Hello! I'm Yukti. Let's play!",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Spoken on the title screen. Short on purpose: most children aged 4-6 cannot read yet."}
 		},
 		{
 			"id": "activity_done",
-			"text": "You did it! Now I wonder... WHY does it matter? Let's find out!",
+			"text": "You did it! Now, WHY does it matter?",
 			"sensitivity": "general",
 			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder line."}
 		}

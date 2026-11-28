@@ -221,6 +221,19 @@
 			"checked_on": "2026-11-08",
 			"status": "unverified",
 			"licence_note": ""
+		},
+		{
+			"id": "SRC-018",
+			"organisation": "NHS",
+			"title": "How to keep your teeth clean",
+			"url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/",
+			"main_use": "Toothbrushing technique and toothpaste (added with the Brush Your Teeth game)",
+			"regions": [
+				"GB"
+			],
+			"checked_on": "2026-11-28",
+			"status": "unverified",
+			"licence_note": ""
 		}
 	]
 }

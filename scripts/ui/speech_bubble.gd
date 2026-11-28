@@ -5,6 +5,8 @@ extends Control
 
 enum Tail { NONE, DOWN_LEFT, DOWN_RIGHT, LEFT, RIGHT }
 
+signal tapped
+
 const BORDER := Color("#5C3BA6")
 
 var tail: Tail = Tail.DOWN_LEFT
@@ -18,6 +20,8 @@ var _max_width: float = 560.0
 var _panel: PanelContainer
 var _label: Label
 var _tail_node: Control
+var _speaker_node: Control
+var _tappable: bool = false
 
 
 func _init(text: String = "", max_width: float = 560.0, tail_side: Tail = Tail.DOWN_LEFT) -> void:
@@ -53,8 +57,41 @@ func _init(text: String = "", max_width: float = 560.0, tail_side: Tail = Tail.D
 	_tail_node.draw.connect(_draw_tail)
 	add_child(_tail_node)
 
+	# A small speaker picture: "tap me to hear it again".
+	_speaker_node = Control.new()
+	_speaker_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_speaker_node.anchor_left = 1.0
+	_speaker_node.anchor_right = 1.0
+	_speaker_node.offset_left = -64.0
+	_speaker_node.offset_right = -20.0
+	_speaker_node.offset_top = 16.0
+	_speaker_node.offset_bottom = 60.0
+	_speaker_node.visible = false
+	_speaker_node.draw.connect(func() -> void:
+		Glyphs.draw(_speaker_node, "speaker", _speaker_node.size / 2.0, 34.0, BORDER))
+	add_child(_speaker_node)
+
 	_panel.minimum_size_changed.connect(_sync_min_size)
 	set_text(text)
+
+
+## Make the bubble tappable (it re-reads its line aloud) and show a speaker
+## picture, so a child who cannot read knows she can hear it again.
+func set_tappable(on: bool) -> void:
+	_tappable = on
+	mouse_filter = Control.MOUSE_FILTER_STOP if on else Control.MOUSE_FILTER_IGNORE
+	_speaker_node.visible = on
+	_panel.get_theme_stylebox("panel").content_margin_right = 76.0 if on else 30.0
+	_sync_min_size()
+	queue_redraw()
+
+
+func _gui_input(event: InputEvent) -> void:
+	if _tappable and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var narrator := get_node_or_null("/root/Narrator")
+		if narrator != null:
+			narrator.replay()
+		tapped.emit()
 
 
 func set_text(text: String) -> void:

@@ -13,6 +13,14 @@ var last_load_problem: String = ""
 
 ## Grown-ups' setting: stops blinking, waving, bouncing and other movement.
 var reduced_motion: bool = false
+## Grown-ups' setting: Yukti reads her words aloud. On by default, because most
+## children aged 4-6 cannot read yet; a grown-up can turn it off for readers.
+var read_aloud: bool = true
+## Grown-ups' choice of voice (a name such as "Microsoft Zira"; "" = pick the best
+## one automatically) and its pitch (1 = normal). No device has a child voice,
+## so a higher pitch is used to sound young. Stored by name, not id: ids differ per device.
+var voice_name: String = ""
+var voice_pitch: float = 1.5
 
 var _completed: Dictionary = {}  # activity_id (String) -> stars (int)
 
@@ -24,6 +32,9 @@ func _ready() -> void:
 func load_progress() -> void:
 	_completed = {}
 	reduced_motion = false
+	read_aloud = true
+	voice_name = ""
+	voice_pitch = 1.5
 	last_load_problem = ""
 	# If a previous save was interrupted after writing the temp file, recover it.
 	if not FileAccess.file_exists(save_path) and FileAccess.file_exists(save_path + ".tmp"):
@@ -47,6 +58,12 @@ func load_progress() -> void:
 	var settings: Variant = (json.data as Dictionary).get("settings", {})
 	if typeof(settings) == TYPE_DICTIONARY and typeof(settings.get("reduced_motion")) == TYPE_BOOL:
 		reduced_motion = settings["reduced_motion"]
+	if typeof(settings) == TYPE_DICTIONARY and typeof(settings.get("read_aloud")) == TYPE_BOOL:
+		read_aloud = settings["read_aloud"]
+	if typeof(settings) == TYPE_DICTIONARY and typeof(settings.get("voice_name")) == TYPE_STRING:
+		voice_name = settings["voice_name"]
+	if typeof(settings) == TYPE_DICTIONARY and (typeof(settings.get("voice_pitch")) == TYPE_FLOAT or typeof(settings.get("voice_pitch")) == TYPE_INT):
+		voice_pitch = clampf(float(settings["voice_pitch"]), 0.5, 2.0)
 
 
 func is_completed(activity_id: String) -> bool:
@@ -82,6 +99,11 @@ func set_reduced_motion(on: bool) -> bool:
 	return save()
 
 
+func set_read_aloud(on: bool) -> bool:
+	read_aloud = on
+	return save()
+
+
 func reset_all() -> void:
 	_completed = {}
 	save()
@@ -96,7 +118,7 @@ func save() -> bool:
 	file.store_string(JSON.stringify({
 		"version": SAVE_VERSION,
 		"completed": _completed,
-		"settings": {"reduced_motion": reduced_motion},
+		"settings": {"reduced_motion": reduced_motion, "read_aloud": read_aloud, "voice_name": voice_name, "voice_pitch": voice_pitch},
 	}))
 	file.close()
 	# rename overwrites on Android/Linux; Windows may refuse, so retry after remove.
@@ -115,3 +137,13 @@ func _quarantine(reason: String) -> void:
 	DirAccess.remove_absolute(backup)
 	DirAccess.rename_absolute(save_path, backup)
 	_completed = {}
+
+
+func set_voice_name(voice: String) -> bool:
+	voice_name = voice
+	return save()
+
+
+func set_voice_pitch(pitch: float) -> bool:
+	voice_pitch = clampf(pitch, 0.5, 2.0)
+	return save()
