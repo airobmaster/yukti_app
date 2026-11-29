@@ -1024,6 +1024,144 @@
 				"next_review_date": "",
 				"notes": "Imported from the Yukti UK Health Knowledge Base v1.0 DRAFT (research check 2026-11-08). Specialist review pending."
 			}
+		},
+		{
+			"id": "Q-WASTE-001",
+			"kb_ref": "",
+			"origin": "hand_written",
+			"category": "environment",
+			"topic": "recycling",
+			"question_kind": "why",
+			"question": "Why do we sort our rubbish?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "general",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Some things can be made into new things. So we put them in different bins.",
+					"real_life": "Ask a grown-up which bin each thing goes in at home.",
+					"child_text_basis": "hand_written"
+				}
+			],
+			"grown_ups_note": {
+				"safety": "Keep it simple; do not promise that everything put in a recycling bin is recycled.",
+				"jurisdiction": "Rules differ between councils and UK nations; check your own council's guide.",
+				"source_dates": "No source read yet."
+			},
+			"related": [
+				"Q-WASTE-002",
+				"Q-WASTE-003"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-019"
+				],
+				"required_roles": [
+					"recycling_check",
+					"jurisdiction_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Hand-written 2026-11-29 for the Sort the Waste game (not from the knowledge base), from general knowledge, NOT a checked source: Recycle Now refused automated access. A recycling reviewer must check the wording against UK council / WRAP guidance. Not re-created by tools/import_kb.gd, which keeps hand-written questions."
+			}
+		},
+		{
+			"id": "Q-WASTE-002",
+			"kb_ref": "",
+			"origin": "hand_written",
+			"category": "environment",
+			"topic": "recycling",
+			"question_kind": "why",
+			"question": "What happens to food waste?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "general",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Food scraps can be collected on their own and used again.",
+					"real_life": "Put your apple core in the food waste bin, if you have one.",
+					"child_text_basis": "hand_written"
+				}
+			],
+			"grown_ups_note": {
+				"safety": "Not every council collects food waste separately; reviewer to confirm the wording.",
+				"jurisdiction": "Rules differ between councils and UK nations; check your own council's guide.",
+				"source_dates": "No source read yet."
+			},
+			"related": [
+				"Q-WASTE-001",
+				"Q-WASTE-003"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-019"
+				],
+				"required_roles": [
+					"recycling_check",
+					"jurisdiction_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Hand-written 2026-11-29 for the Sort the Waste game (not from the knowledge base), from general knowledge, NOT a checked source: Recycle Now refused automated access. A recycling reviewer must check the wording against UK council / WRAP guidance. Not re-created by tools/import_kb.gd, which keeps hand-written questions."
+			}
+		},
+		{
+			"id": "Q-WASTE-003",
+			"kb_ref": "",
+			"origin": "hand_written",
+			"category": "environment",
+			"topic": "recycling",
+			"question_kind": "why",
+			"question": "Why should I put litter in a bin?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "general",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Litter can hurt animals and makes places messy. A bin keeps things tidy.",
+					"real_life": "Next time you see a bin, use it for your wrapper.",
+					"child_text_basis": "hand_written"
+				}
+			],
+			"grown_ups_note": {
+				"safety": "Avoid scaring children; the point is tidiness and care for animals and places.",
+				"jurisdiction": "Rules differ between councils and UK nations; check your own council's guide.",
+				"source_dates": "No source read yet."
+			},
+			"related": [
+				"Q-WASTE-001",
+				"Q-WASTE-002"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [
+					"SRC-019"
+				],
+				"required_roles": [
+					"recycling_check",
+					"jurisdiction_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Hand-written 2026-11-29 for the Sort the Waste game (not from the knowledge base), from general knowledge, NOT a checked source: Recycle Now refused automated access. A recycling reviewer must check the wording against UK council / WRAP guidance. Not re-created by tools/import_kb.gd, which keeps hand-written questions."
+			}
 		}
 	]
 }

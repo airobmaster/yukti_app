@@ -12,6 +12,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). The project is 
 - Yukti's own lines live in `data/content/dialogue.json` and go through the review gate.
 - Style guide (`docs/design/STYLE_GUIDE.md`), character concept board kept as reference, developer tools: character gallery, contact-sheet renderer.
 
+### Changed (Back is silent)
+- The Back button is no longer read aloud on hover: its arrow is enough. It still goes back with one tap. Recording script 159 lines.
+
+### Added (Ask Yukti Why? for Sort the Waste)
+- Three questions (Why do we sort our rubbish? / What happens to food waste? / Why should I put litter in a bin?) linked to Sort the Waste, so finishing it now unlocks Ask Yukti Why? for it and the end panel offers the button. New topic picture "recycling". Questions are drafts (no source read; `recycling_check` + `jurisdiction_check` reviewers) and flagged `origin: hand_written`: `tools/import_kb.gd` now keeps such questions on a re-import. 23 questions in total.
+
+### Added (Milestone 5: Sort the Waste)
+- Third complete game. Yukti shows one thing at a time (newspaper, banana peel, crisp packet, plastic bottle, apple core, used tissue, tin can: seven, in a different order each play) and the child picks Recycling, Food waste or Rubbish. Same gentle rules as the other games: a wrong bin is set aside with a kind word, after two tries the right bin glows, a right bin gets a one-line explanation and the thing shrinks into it. Hover or first tap on a bin makes Yukti ask "Does it go in the recycling bin?"; the next tap chooses. Reduce motion gives a plain fade.
+- New `ClassifyGame` (data-driven from the activity's `bins` and `items`), `WastePictures` (vector pictures of the things and bins) and a shared `EndPanel` (stars, Ask Yukti Why? when the game has questions, Play again, All done) now used by every game.
+- Content is a DRAFT: written from general knowledge of UK kerbside rules, not from a checked source (the Recycle Now site refused automated access). Added SRC-019 (unverified, "not yet read") and a new reviewer role `recycling_check`; UK only for now. `bins` and `items` are part of the reviewed text. No Ask Yukti Why? questions exist for waste yet, so the game earns one star. Recording script 151 lines.
+
 ### Changed (Why page: arrows, icons, placeholder fix)
 - The answer page has Previous / All questions / Next buttons across the top (arrows go to the neighbouring question of the same game and read it in full; Previous is off on the first question, Next on the last). "More questions" became "All questions".
 - The "?" picture on the Ask Yukti Why? buttons is now a speech bubble (the words already end in "?"). New glyphs: speech, list, next.

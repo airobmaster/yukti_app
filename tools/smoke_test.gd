@@ -31,6 +31,7 @@ func _initialize() -> void:
 	await _test_brushing()
 	await _test_sequence_game()
 	await _test_brush_game()
+	await _test_sort_game()
 	_test_gentle_transitions()
 	await _test_listen_gate()
 	_test_narration()
@@ -64,9 +65,9 @@ func _test_loader() -> void:
 	var real_q := ContentLoader.load_items("res://data/content/questions.json", "questions", ["id", "question", "answers"])
 	var real_p := ContentLoader.load_items("res://data/content/parent_info.json", "sections", ["id", "heading", "body"])
 	check(real_a.errors.is_empty() and real_a.items.size() == 5, "real data: 5 activities load cleanly")
-	check(real_q.errors.is_empty() and real_q.items.size() == 20, "real data: 20 knowledge-base questions load cleanly")
+	check(real_q.errors.is_empty() and real_q.items.size() == 23, "real data: 20 knowledge-base and 3 hand-written questions load cleanly")
 	var real_s := ContentLoader.load_items("res://data/content/sources.json", "sources", ["id", "organisation", "title", "url"])
-	check(real_s.errors.is_empty() and real_s.items.size() == 18, "real data: 18 sources load cleanly")
+	check(real_s.errors.is_empty() and real_s.items.size() == 19, "real data: 19 sources load cleanly")
 	var real_r := ContentLoader.load_items("res://data/content/regions.json", "regions", ["id", "name"])
 	check(real_r.errors.is_empty() and real_r.items.size() == 2, "real data: regions (GB, IN) load cleanly")
 	var cross := ContentLoader.cross_problems(real_q.items, real_s.items, real_a.items)
@@ -253,7 +254,7 @@ func _test_home_data() -> void:
 		check(rect.size.x >= 120.0 and rect.size.y >= 100.0, "home: '%s' touch target is large enough" % spot.id)
 	var store := root.get_node("ContentStore")
 	store.set_region("GB")
-	check(store.questions.size() == 20, "store: 20 questions are served for GB")
+	check(store.questions.size() == 23, "store: 23 questions are served for GB")
 	check(store.questions_for_activity("wash_hands").size() == 5, "store: Wash Your Hands has 5 linked questions")
 	check(store.questions_for_activity("brush_teeth").size() == 3, "store: Brush Your Teeth has 3 linked questions")
 	check(store.questions_for_activity("eat_vegetables").size() == 3, "store: Eat Your Vegetables has 3 linked questions")
@@ -268,9 +269,9 @@ func _test_home_data() -> void:
 	check(store.get_activity("brush_teeth").is_empty(), "store: Brush Your Teeth is UK-only until it has India sources")
 	check(store.get_activity("wash_hands").is_empty(), "store: Wash Your Hands is UK-only until it has India sources")
 	store.set_region("GB")
-	check(store.questions.size() == 20, "store: switching back to GB restores the questions")
+	check(store.questions.size() == 23, "store: switching back to GB restores the questions")
 	var lines := ContentLoader.load_items("res://data/content/dialogue.json", "lines", ["id", "text"])
-	check(lines.errors.is_empty() and lines.items.size() == 10, "real data: dialogue loads cleanly")
+	check(lines.errors.is_empty() and lines.items.size() == 11, "real data: dialogue loads cleanly")
 
 
 func _test_character() -> void:
@@ -1217,6 +1218,119 @@ func _test_listen_gate() -> void:
 			if not ids.has(NarrationScript.option_id(activity.id, step.id)):
 				every_option = false
 	check(every_option, "listen: every step of every game has a spoken choice line")
+
+
+func _test_sort_game() -> void:
+	var store := root.get_node("SaveStore")
+	var old_path: String = store.save_path
+	store.save_path = "user://test_sort_progress.json"
+	DirAccess.remove_absolute(store.save_path)
+	store.load_progress()
+	var content := root.get_node("ContentStore")
+	content.set_region("GB")
+	var activity: Dictionary = content.get_activity("sort_waste")
+	var bins: Array = activity.get("bins", [])
+	var things: Array = activity.get("items", [])
+	check(bins.size() == 3 and things.size() == 7, "sort game: 3 bins and 7 things to sort in the data")
+	var bin_ids := []
+	for b in bins:
+		bin_ids.append(b.id)
+	var data_ok := true
+	var used := {}
+	for t in things:
+		if not bin_ids.has(t.bin) or str(t.say).strip_edges() == "" or not WastePictures.ITEM_IDS.has(t.id):
+			data_ok = false
+		used[t.bin] = true
+	check(data_ok and used.size() == 3, "sort game: every thing has a picture, an explanation and a real bin; every bin is used")
+	check(content.sources_for(activity).size() == 1 and ContentLoader.status_of(activity) == "draft", "sort game: cites its source and is still a draft (nothing approved)")
+	check(not content.get_activity("sort_waste").is_empty() and content.get_activity("sort_waste").get("applies_to", []) == ["GB"], "sort game: UK only until India rules are added")
+
+	# Every picture draws, big and small.
+	var holder := Control.new()
+	holder.size = Vector2(400, 400)
+	root.add_child(holder)
+	for id in WastePictures.ITEM_IDS:
+		var pic := WastePictures.ItemPicture.new(id)
+		pic.size = Vector2(160, 160)
+		holder.add_child(pic)
+	for b in bins:
+		var bp := WastePictures.BinPicture.new(str(b.id), Color(str(b.color)))
+		bp.size = Vector2(120, 120)
+		holder.add_child(bp)
+	await process_frame
+	check(holder.get_child_count() == WastePictures.ITEM_IDS.size() + bins.size(), "sort game: every item and bin picture draws")
+	holder.queue_free()
+
+	var script: GDScript = load("res://scripts/activities/classify_game.gd")
+	var game: Control = script.new(activity, content.sources_for(activity))
+	game.show_seconds = 0.03
+	game.finish_delay = 0.05
+	game.size = Vector2(1180, 560)
+	root.add_child(game)
+	await process_frame
+	await process_frame
+	check(game._bin_buttons.size() == 3 and game.progress_dots.count == 7, "sort game: three bins to choose from and seven dots")
+
+	# A wrong bin is never a dead end.
+	var wrong_id := ""
+	for id in game._bin_buttons:
+		if id != game._correct_bin and wrong_id == "":
+			wrong_id = id
+	game._on_bin(wrong_id, game._bin_buttons[wrong_id])
+	check((game._bin_buttons[wrong_id] as Button).disabled and not game._locked and game.progress_dots.filled == 0, "sort game: a wrong bin is gently set aside and play continues")
+	var wrong_2 := ""
+	for id in game._bin_buttons:
+		if id != game._correct_bin and id != wrong_id:
+			wrong_2 = id
+	game._on_bin(wrong_2, game._bin_buttons[wrong_2])
+	check(game._tries == 2 and not game._locked, "sort game: after two wrong tries the right bin glows, still no penalty")
+
+	# Play everything through, always right.
+	var done := 0
+	var right_things := true
+	for i in things.size():
+		var item: Dictionary = game._items[game._index]
+		if item.bin != game._correct_bin:
+			right_things = false
+		game._on_bin(game._correct_bin, game._bin_buttons[game._correct_bin])
+		done += 1
+		await create_timer(0.25).timeout
+	check(done == 7 and game.progress_dots.filled == 7 and right_things, "sort game: all seven things can be sorted")
+	await create_timer(0.3).timeout
+	check(store.stars_for("sort_waste") == 1 and WhyUnlocks.is_unlocked("sort_waste") and content.questions_for_activity("sort_waste").size() == 3, "sort game: finishing earns a star and unlocks its 3 Ask Yukti Why questions")
+	var texts: Array = []
+	if game._end_panel != null:
+		for b in game._end_panel.get_children():
+			if b is Button:
+				texts.append((b as Button).text)
+	check(texts == ["Ask Yukti Why?", "Play again", "All done"], "sort game: the end panel offers Ask Yukti Why?, Play again and All done (%s)" % [texts])
+	game.queue_free()
+	await process_frame
+
+	# The screen picks the right game for the activity.
+	var nav := root.get_node("SceneNav")
+	nav.params = {"activity_id": "sort_waste"}
+	var screen: Node = (load("res://scenes/activity.tscn") as PackedScene).instantiate()
+	root.add_child(screen)
+	await process_frame
+	await process_frame
+	check(_has_class(screen, "ClassifyGame"), "sort game: the activity screen opens the real game, not the placeholder")
+	screen.queue_free()
+	await process_frame
+
+	DirAccess.remove_absolute("user://test_sort_progress.json")
+	DirAccess.remove_absolute("user://test_sort_progress.json.tmp")
+	store.save_path = old_path
+	store.load_progress()
+
+
+func _has_class(node: Node, name: String) -> bool:
+	if node.get_script() != null and (node.get_script() as Script).get_global_name() == name:
+		return true
+	for child in node.get_children():
+		if _has_class(child, name):
+			return true
+	return false
 
 
 func _test_gentle_transitions() -> void:

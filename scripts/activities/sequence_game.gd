@@ -279,32 +279,12 @@ func _finish() -> void:
 
 
 func _show_end_panel() -> void:
-	var panel := HBoxContainer.new()
-	panel.add_theme_constant_override("separation", 16)
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var has_questions := not ContentStore.questions_for_activity(str(_activity.id)).is_empty()
+	var panel := EndPanel.new(str(_activity.id), has_questions)
+	panel.replay_pressed.connect(func() -> void: replay_requested.emit())
 	_end_panel = panel
-	var stars := ProgressDots.new(3, "star")
-	stars.set_filled(maxi(SaveStore.stars_for(str(_activity.id)), 1))
-	panel.add_child(stars)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_child(spacer)
-	if not ContentStore.questions_for_activity(str(_activity.id)).is_empty():
-		panel.add_child(_end_button("Ask Yukti Why?", "speech", "ask_why", 330.0, func() -> void: SceneNav.go("why", {"activity_id": str(_activity.id)})))
-	panel.add_child(_end_button("Play again", "replay", "play_again", 230.0, func() -> void: replay_requested.emit()))
-	panel.add_child(_end_button("All done", "tick", "all_done", 200.0, func() -> void: SceneNav.go("home")))
 	_cards.add_child(panel)
 	_slot.character.gaze_target = null
-
-
-func _end_button(text: String, glyph: String, key: String, width: float, action: Callable) -> Button:
-	var button := GlyphButton.new(glyph, 40.0)
-	button.text = text
-	button.custom_minimum_size = Vector2(width, 84)
-	button.add_theme_font_size_override("font_size", 26)
-	button.pressed.connect(action)
-	ListenGate.attach(button, NarrationScript.BUTTONS[key], NarrationScript.button_id(key), Callable(), false)
-	return button
 
 
 # -------------------------------------------------------------------- helpers

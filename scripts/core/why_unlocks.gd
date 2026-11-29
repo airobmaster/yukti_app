@@ -26,7 +26,12 @@ static func activities_with_questions() -> Array:
 ## Only real games count. A placeholder that can be "finished" with a test
 ## button (no steps yet) never unlocks anything.
 static func is_playable(activity: Dictionary) -> bool:
-	return str(activity.get("mechanic", "")) == "sequence" and not (activity.get("steps", []) as Array).is_empty()
+	match str(activity.get("mechanic", "")):
+		"sequence":
+			return not (activity.get("steps", []) as Array).is_empty()
+		"classify":
+			return not (activity.get("items", []) as Array).is_empty()
+	return false
 
 
 static func is_unlocked(activity_id: String) -> bool:

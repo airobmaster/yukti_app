@@ -141,7 +141,7 @@ func _add_overlay() -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 24)
 	column.add_child(row)
-	row.add_child(make_button("Back", SceneNav.go_back, Vector2(200, 96), "back", "back"))
+	row.add_child(make_button("Back", SceneNav.go_back, Vector2(200, 96), "back"))
 	var note := Label.new()
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

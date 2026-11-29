@@ -14,7 +14,6 @@ const ACTIVITY_FIELDS := ["title", "instructions", "ask_first", "finish_line", "
 ## Button labels that are read aloud (key -> words).
 const BUTTONS := {
 	"play": "Play",
-	"back": "Back",
 	"journal": "My Journal",
 	"try_it": "Try it for real!",
 	"play_again": "Play again",
@@ -37,6 +36,18 @@ static func activity_id(activity: String, field: String) -> String:
 
 static func step_id(activity: String, step: String) -> String:
 	return "step.%s.%s" % [activity, step]
+
+
+static func item_id(activity: String, item: String) -> String:
+	return "item.%s.%s" % [activity, item]
+
+
+static func item_say_id(activity: String, item: String) -> String:
+	return "itemsay.%s.%s" % [activity, item]
+
+
+static func bin_id(activity: String, bin: String) -> String:
+	return "bin.%s.%s" % [activity, bin]
 
 
 static func question_id(question: String) -> String:
@@ -65,6 +76,11 @@ static func collect() -> Array:
 		for step in activity.get("steps", []):
 			items.append(_item(option_id(activity.id, step.id), "Choice card", option_text(step), "activities.json", activity))
 			items.append(_item(step_id(activity.id, step.id), "Step instruction", str(step.get("say", "")), "activities.json", activity))
+		for thing in activity.get("items", []):
+			items.append(_item(item_id(activity.id, thing.id), "Item to sort", str(thing.get("label", "")), "activities.json", activity))
+			items.append(_item(item_say_id(activity.id, thing.id), "Item explanation", str(thing.get("say", "")), "activities.json", activity))
+		for bin in activity.get("bins", []):
+			items.append(_item(bin_id(activity.id, bin.id), "Bin question", str(bin.get("ask", bin.get("label", ""))), "activities.json", activity))
 	var questions := ContentLoader.load_items("res://data/content/questions.json", "questions", ["id", "question", "answers"])
 	for q in questions.items:
 		items.append(_item(question_id(q.id), "Question", str(q.question), "questions.json", q))

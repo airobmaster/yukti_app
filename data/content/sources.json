@@ -234,6 +234,17 @@
 			"checked_on": "2026-11-28",
 			"status": "unverified",
 			"licence_note": ""
+		},
+		{
+			"id": "SRC-019",
+			"organisation": "WRAP (Recycle Now)",
+			"title": "Recycle Now: what can I recycle",
+			"url": "https://www.recyclenow.com/",
+			"main_use": "UK household recycling rules (added with the Sort the Waste game). NOT yet read: the site returned HTTP 403 to an automated fetch on 2026-11-29, so a person must open it and check the game's items against it.",
+			"regions": ["GB"],
+			"checked_on": "",
+			"status": "unverified",
+			"licence_note": ""
 		}
 	]
 }

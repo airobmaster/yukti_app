@@ -52,7 +52,7 @@ godot --headless --path . -s tools/review_report.gd
 It also lists what each specialist role still has to review, and flags broken references and overdue reviews. Content is bundled in the app, so an installed app cannot notice that a date has passed: the date check is part of the release process, not something the game does on its own.
 
 ## Reviewer roles
-`paediatric_public_health` (all health content), `jurisdiction_check` (which UK nations or other countries it applies to), `dietitian` (food), `dental` (teeth), `sleep` (sleep), `infection_prevention` (hand washing, germs, coughs), `immunisation` (vaccines). The role list per item is in `required_roles` and can be changed if your process differs; a person can fill several roles only if they are qualified for each.
+`paediatric_public_health` (all health content), `jurisdiction_check` (which UK nations or other countries it applies to), `dietitian` (food), `dental` (teeth), `sleep` (sleep), `infection_prevention` (hand washing, germs, coughs), `immunisation` (vaccines), `recycling_check` (waste and recycling rules). The role list per item is in `required_roles` and can be changed if your process differs; a person can fill several roles only if they are qualified for each.
 
 ## Reviewer checklist
 - **Accurate:** matches the cited sources; simplified without becoming wrong.

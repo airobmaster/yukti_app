@@ -79,6 +79,7 @@ func _init() -> void:
 	var questions := _build_questions(parsed.items, sources, parsed.check_date)
 	var existing := _read_existing(QUESTIONS_OUT, "questions")
 	questions = _merge_reviews(questions, existing)
+	questions.append_array(_hand_written(questions, existing))
 
 	print("Parsed %d questions and %d sources from %s" % [questions.size(), sources.size(), path.get_file()])
 	var per_category := {}
@@ -395,6 +396,19 @@ func _read_existing(path: String, key: String) -> Dictionary:
 		if typeof(item) == TYPE_DICTIONARY and item.has("id"):
 			found[item.id] = item
 	return found
+
+
+## Questions written by hand (origin "hand_written", for example for a new game)
+## are not in the knowledge base, so a re-import must not lose them.
+func _hand_written(fresh: Array, existing: Dictionary) -> Array:
+	var ids := {}
+	for item in fresh:
+		ids[item.id] = true
+	var kept: Array = []
+	for id in existing:
+		if not ids.has(id) and str(existing[id].get("origin", "")) == "hand_written":
+			kept.append(existing[id])
+	return kept
 
 
 ## Keep review work already done; never let an edit slip through as approved.

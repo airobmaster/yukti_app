@@ -86,11 +86,18 @@
 			"id": "sort_waste",
 			"title": "Sort the Waste",
 			"mechanic": "classify",
+			"animation": "waste",
+			"applies_to": ["GB"],
 			"sensitivity": "general",
 			"learning_objective": "Recognise that different waste may need different bins; local rules vary.",
 			"instructions": "Help Yukti sort things into the right bins.",
-			"linked_questions": [],
-			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder entry. No knowledge-base questions yet."}
+			"ask_first": "Let's sort! Which bin does it go in?",
+			"finish_line": "All sorted! Thank you for helping our planet!",
+			"grown_ups_text": "Yukti sorts seven everyday things into three bins: recycling, food waste and rubbish. Rules differ between councils and between the UK nations (for example what the recycling bin is called, and whether food waste is collected on its own), so check your own council's guide. The bin colours in the game are only pictures, not your council's colours. This activity and its three questions have not yet been checked by a recycling specialist.",
+			"bins": [{"id": "recycling", "label": "Recycling", "ask": "Does it go in the recycling bin?", "color": "#3F7FBF"}, {"id": "food", "label": "Food waste", "ask": "Does it go in the food waste bin?", "color": "#4FA83D"}, {"id": "rubbish", "label": "Rubbish", "ask": "Does it go in the rubbish bin?", "color": "#6B6F76"}],
+			"items": [{"id": "paper", "label": "Newspaper", "bin": "recycling", "say": "Paper goes in the recycling, to be made into new paper!"}, {"id": "banana", "label": "Banana peel", "bin": "food", "say": "Banana peels go in the food waste!"}, {"id": "crisps", "label": "Crisp packet", "bin": "rubbish", "say": "Crisp packets go in the rubbish bin."}, {"id": "bottle", "label": "Plastic bottle", "bin": "recycling", "say": "Empty plastic bottles go in the recycling!"}, {"id": "apple", "label": "Apple core", "bin": "food", "say": "Apple cores go in the food waste!"}, {"id": "tissue", "label": "Used tissue", "bin": "rubbish", "say": "Used tissues go in the rubbish bin."}, {"id": "can", "label": "Tin can", "bin": "recycling", "say": "Empty tins go in the recycling!"}],
+			"linked_questions": ["Q-WASTE-001", "Q-WASTE-002", "Q-WASTE-003"],
+			"review": {"status": "draft", "version": 1, "sources": ["SRC-019"], "required_roles": ["recycling_check", "jurisdiction_check"], "records": [], "reviewed_hash": "", "next_review_date": "", "notes": "Drafted 2026-11-29 from general knowledge of common UK kerbside rules, NOT from a checked source: the Recycle Now site refused automated access (HTTP 403). A waste/recycling reviewer must check every item against the rules of a real council (or WRAP/Recycle Now) before approval. Points to check: crisp packets (usually rubbish at kerbside; some shops run drop-off schemes), whether the recycling bin should be called blue or green or mixed, whether food waste is collected separately everywhere (rules differ across England, Scotland, Wales and Northern Ireland), and whether bins should be coloured. Bin colours here are only picture colours. 'Rinse first' and 'no plastic bags' are left out on purpose until checked."}
 		},
 		{
 			"id": "eat_vegetables",

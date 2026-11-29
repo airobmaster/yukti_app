@@ -59,6 +59,9 @@ godot --headless --path . -s tools/import_kb.gd              # write the JSON
 ```
 Re-running is safe: a question whose wording is unchanged keeps its review record; if its wording changed, earlier approvals move to `review.history`, the version increases and it returns to draft. Once reviewers start editing the JSON directly, treat the JSON as the master and stop re-importing from the markdown (or keep editing the markdown and re-import only when no one else has touched the JSON).
 
+## Hand-written questions
+Questions that are not in the knowledge base (for example the Sort the Waste ones) carry `"origin": "hand_written"` and an empty `kb_ref`. The importer leaves them alone and keeps them on every re-import. Move them into the knowledge base when a reviewer has the source.
+
 ## Adding content
 1. **New question in the same style:** add a section to the markdown (or add the object straight to `questions.json`), give it the next id in its category, list its sources, and set `status: draft`.
 2. **New source:** append a record to `sources.json` with the next `SRC-nnn` id; set `status: unverified`, fill `licence_note` after checking reuse terms, and record the date you checked it.

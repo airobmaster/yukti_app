@@ -83,7 +83,7 @@ func add_expander() -> void:
 func add_header(title: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 32)
-	row.add_child(make_button("Back", SceneNav.go_back, Vector2(200, 96), "back", "back"))
+	row.add_child(make_button("Back", SceneNav.go_back, Vector2(200, 96), "back"))
 	var label := Label.new()
 	label.text = title
 	label.add_theme_font_size_override("font_size", UiKit.FONT_HEADING)

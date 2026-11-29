@@ -7,6 +7,7 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "line.why_locked","Yukti line","draft",10,"Play a game first. Then you can ask me WHY!","line.why_locked.ogg","c32d9692c5d0",no
 "line.why_pick","Yukti line","draft",7,"Which one do you want to ask?","line.why_pick.ogg","a4ae9ff13bba",no
 "line.why_pick_task","Yukti line","draft",8,"Which game do you want to ask about?","line.why_pick_task.ogg","37eeab4c6ad8",no
+"line.sort_ask","Yukti line","draft",6,"Which bin does it go in?","line.sort_ask.ogg","44c2de807b30",no
 "line.title_welcome","Yukti line","draft",5,"Hello! I'm Yukti. Let's play!","line.title_welcome.ogg","7fb26d59a1ef",no
 "line.activity_done","Yukti line","draft",8,"You did it! Now, WHY does it matter?","line.activity_done.ogg","0108148efcba",no
 "act.brush_teeth.title","Activity: title","draft",3,"Brush Your Teeth","act.brush_teeth.title.ogg","101c6fa0d24b",no
@@ -57,6 +58,25 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "act.clean_room.instructions","Activity: instructions","draft",8,"Help Yukti put her things where they belong.","act.clean_room.instructions.ogg","53084b75d2a6",no
 "act.sort_waste.title","Activity: title","draft",3,"Sort the Waste","act.sort_waste.title.ogg","a8c063c13c18",no
 "act.sort_waste.instructions","Activity: instructions","draft",8,"Help Yukti sort things into the right bins.","act.sort_waste.instructions.ogg","0d1a9edc6a13",no
+"act.sort_waste.ask_first","Activity: ask_first","draft",8,"Let's sort! Which bin does it go in?","act.sort_waste.ask_first.ogg","d387dcaf8c9f",no
+"act.sort_waste.finish_line","Activity: finish_line","draft",8,"All sorted! Thank you for helping our planet!","act.sort_waste.finish_line.ogg","a41f688ec78f",no
+"item.sort_waste.paper","Item to sort","draft",1,"Newspaper","item.sort_waste.paper.ogg","15dd241d7efb",no
+"itemsay.sort_waste.paper","Item explanation","draft",11,"Paper goes in the recycling, to be made into new paper!","itemsay.sort_waste.paper.ogg","364dd8bcc5d5",no
+"item.sort_waste.banana","Item to sort","draft",2,"Banana peel","item.sort_waste.banana.ogg","537d0010d51f",no
+"itemsay.sort_waste.banana","Item explanation","draft",7,"Banana peels go in the food waste!","itemsay.sort_waste.banana.ogg","ad60e5aebdb3",no
+"item.sort_waste.crisps","Item to sort","draft",2,"Crisp packet","item.sort_waste.crisps.ogg","3ee752666693",no
+"itemsay.sort_waste.crisps","Item explanation","draft",7,"Crisp packets go in the rubbish bin.","itemsay.sort_waste.crisps.ogg","a27e4d5c6427",no
+"item.sort_waste.bottle","Item to sort","draft",2,"Plastic bottle","item.sort_waste.bottle.ogg","27c41212ee19",no
+"itemsay.sort_waste.bottle","Item explanation","draft",7,"Empty plastic bottles go in the recycling!","itemsay.sort_waste.bottle.ogg","ec6646af8520",no
+"item.sort_waste.apple","Item to sort","draft",2,"Apple core","item.sort_waste.apple.ogg","f5c34605775d",no
+"itemsay.sort_waste.apple","Item explanation","draft",7,"Apple cores go in the food waste!","itemsay.sort_waste.apple.ogg","55bec68b75e9",no
+"item.sort_waste.tissue","Item to sort","draft",2,"Used tissue","item.sort_waste.tissue.ogg","45423fd9b664",no
+"itemsay.sort_waste.tissue","Item explanation","draft",7,"Used tissues go in the rubbish bin.","itemsay.sort_waste.tissue.ogg","ead8bc41dd04",no
+"item.sort_waste.can","Item to sort","draft",2,"Tin can","item.sort_waste.can.ogg","31ca0a97bf69",no
+"itemsay.sort_waste.can","Item explanation","draft",6,"Empty tins go in the recycling!","itemsay.sort_waste.can.ogg","881863d18863",no
+"bin.sort_waste.recycling","Bin question","draft",7,"Does it go in the recycling bin?","bin.sort_waste.recycling.ogg","73f53a3737d1",no
+"bin.sort_waste.food","Bin question","draft",8,"Does it go in the food waste bin?","bin.sort_waste.food.ogg","4ab4903da5c2",no
+"bin.sort_waste.rubbish","Bin question","draft",7,"Does it go in the rubbish bin?","bin.sort_waste.rubbish.ogg","094734e88984",no
 "act.eat_vegetables.title","Activity: title","draft",3,"Eat Your Vegetables","act.eat_vegetables.title.ogg","77816bba1de9",no
 "act.eat_vegetables.instructions","Activity: instructions","draft",6,"Help Yukti build a colourful plate.","act.eat_vegetables.instructions.ogg","162e0d697231",no
 "q.Q-HYGIENE-001","Question","draft",6,"Why should I wash my hands?","q.Q-HYGIENE-001.ogg","27094f57c728",no
@@ -119,8 +139,16 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "q.Q-GERMS-003","Question","draft",6,"How do vaccines help protect people?","q.Q-GERMS-003.ogg","2e104c76ee46",no
 "a.Q-GERMS-003","Answer","draft",16,"Vaccines teach your immune system how to recognise certain germs, so it can protect you better.","a.Q-GERMS-003.ogg","e92f9c28b269",no
 "r.Q-GERMS-003","Try it for real","draft",11,"Explain it as a practice lesson for the body's defence team.","r.Q-GERMS-003.ogg","498c9e75efa3",no
+"q.Q-WASTE-001","Question","draft",6,"Why do we sort our rubbish?","q.Q-WASTE-001.ogg","32a006a72b32",no
+"a.Q-WASTE-001","Answer","draft",15,"Some things can be made into new things. So we put them in different bins.","a.Q-WASTE-001.ogg","3bf7cedffde3",no
+"r.Q-WASTE-001","Try it for real","draft",11,"Ask a grown-up which bin each thing goes in at home.","r.Q-WASTE-001.ogg","d39dd1f40b59",no
+"q.Q-WASTE-002","Question","draft",5,"What happens to food waste?","q.Q-WASTE-002.ogg","4e9dc695fde7",no
+"a.Q-WASTE-002","Answer","draft",11,"Food scraps can be collected on their own and used again.","a.Q-WASTE-002.ogg","cb945ced887f",no
+"r.Q-WASTE-002","Try it for real","draft",13,"Put your apple core in the food waste bin, if you have one.","r.Q-WASTE-002.ogg","08891da4af8a",no
+"q.Q-WASTE-003","Question","draft",8,"Why should I put litter in a bin?","q.Q-WASTE-003.ogg","dc13bb203d49",no
+"a.Q-WASTE-003","Answer","draft",13,"Litter can hurt animals and makes places messy. A bin keeps things tidy.","a.Q-WASTE-003.ogg","bf821d84e120",no
+"r.Q-WASTE-003","Try it for real","draft",11,"Next time you see a bin, use it for your wrapper.","r.Q-WASTE-003.ogg","186d633925d1",no
 "btn.play","Button","approved",1,"Play","btn.play.ogg","436e61016e26",no
-"btn.back","Button","approved",1,"Back","btn.back.ogg","76900f1bfd16",no
 "btn.journal","Button","approved",2,"My Journal","btn.journal.ogg","d8ab0ed28dfa",no
 "btn.try_it","Button","approved",4,"Try it for real!","btn.try_it.ogg","148785c56821",no
 "btn.play_again","Button","approved",2,"Play again","btn.play_again.ogg","5ef30d27f8bc",no

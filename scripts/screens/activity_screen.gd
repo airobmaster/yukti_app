@@ -1,6 +1,6 @@
 extends ScreenBase
-## Opens an activity. Activities with steps and the "sequence" mechanic play
-## as a SequenceGame; the others are still placeholders until their milestone.
+## Opens an activity. "sequence" activities with steps play as a SequenceGame,
+## "classify" activities with items as a ClassifyGame; the others are still placeholders until their milestone.
 
 var _activity: Dictionary = {}
 var _status_label: Label
@@ -17,6 +17,8 @@ func _build() -> void:
 		return
 	if str(_activity.get("mechanic", "")) == "sequence" and not (_activity.get("steps", []) as Array).is_empty():
 		_build_sequence()
+	elif str(_activity.get("mechanic", "")) == "classify" and not (_activity.get("items", []) as Array).is_empty():
+		_build_classify()
 	else:
 		_build_placeholder()
 
@@ -28,6 +30,19 @@ func _build_sequence() -> void:
 	row.add_theme_constant_override("separation", 24)
 	var sources := ContentStore.sources_for(_activity)
 	var game := SequenceGame.new(_activity, sources)
+	game.replay_requested.connect(replay)
+	row.add_child(game.progress_dots)
+	if not sources.is_empty():
+		row.add_child(game.info_button)
+	body.add_child(game)
+
+
+func _build_classify() -> void:
+	var row := add_header(_activity.title)
+	(row.get_child(1) as Label).add_theme_font_size_override("font_size", 44)
+	row.add_theme_constant_override("separation", 24)
+	var sources := ContentStore.sources_for(_activity)
+	var game := ClassifyGame.new(_activity, sources)
 	game.replay_requested.connect(replay)
 	row.add_child(game.progress_dots)
 	if not sources.is_empty():

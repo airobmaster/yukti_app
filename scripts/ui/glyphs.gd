@@ -7,7 +7,7 @@ extends RefCounted
 const ACTIONS := ["play", "back", "book", "replay", "tick", "star", "close", "speaker", "speech", "list", "next", "lock"]
 const TOPICS := [
 	"handwashing", "washing_body_hair", "balanced_diet", "fruit_vegetables", "hydration",
-	"teeth", "sleep", "physical_activity", "germs", "vaccines",
+	"teeth", "sleep", "physical_activity", "germs", "vaccines", "recycling",
 ]
 
 const SKIN := Color("#F7A26B")
@@ -123,6 +123,8 @@ static func _topic(ci: CanvasItem, topic: String, c: Vector2, r: float) -> void:
 			ci.draw_circle(c + Vector2(-r * 0.2, -r * 0.1), r * 0.1, Color("#FFFFFF"), true, -1.0, true)
 			ci.draw_circle(c + Vector2(r * 0.2, -r * 0.1), r * 0.1, Color("#FFFFFF"), true, -1.0, true)
 			ci.draw_arc(c + Vector2(0, r * 0.08), r * 0.22, 0.3, PI - 0.3, 8, Color("#FFFFFF"), r * 0.07, true)
+		"recycling":
+			Glyphs.draw(ci, "replay", c, r * 1.7, Color("#3F9E4F"))
 		"vaccines":
 			# a shield: protection (no needles)
 			ci.draw_colored_polygon(PackedVector2Array([

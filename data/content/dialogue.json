@@ -50,6 +50,12 @@
 			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said on the first step of the Why page, when the finished games are shown."}
 		},
 		{
+			"id": "sort_ask",
+			"text": "Which bin does it go in?",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said after Yukti names each thing in Sort the Waste."}
+		},
+		{
 			"id": "title_welcome",
 			"text": "Hello! I'm Yukti. Let's play!",
 			"sensitivity": "general",
