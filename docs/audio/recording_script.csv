@@ -10,6 +10,9 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "line.sort_ask","Yukti line","draft",6,"Which bin does it go in?","line.sort_ask.ogg","44c2de807b30",no
 "line.tidy_ask","Yukti line","draft",4,"Where does it go?","line.tidy_ask.ogg","9ad6adbafe39",no
 "line.tidy_pick","Yukti line","draft",5,"Pick something to tidy first!","line.tidy_pick.ogg","894123857932",no
+"line.journal_empty","Yukti line","draft",7,"Nothing here yet. Let's play a game!","line.journal_empty.ogg","2564f3e5b1c6",no
+"line.journal_some","Yukti line","draft",5,"Look at all your stars!","line.journal_some.ogg","b11733125f86",no
+"line.journal_all","Yukti line","draft",7,"Wow! All the stars! You are amazing!","line.journal_all.ogg","b359e8db9b3d",no
 "line.title_welcome","Yukti line","draft",5,"Hello! I'm Yukti. Let's play!","line.title_welcome.ogg","7fb26d59a1ef",no
 "line.activity_done","Yukti line","draft",8,"You did it! Now, WHY does it matter?","line.activity_done.ogg","0108148efcba",no
 "act.brush_teeth.title","Activity: title","draft",3,"Brush Your Teeth","act.brush_teeth.title.ogg","101c6fa0d24b",no
@@ -80,6 +83,7 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "act.sort_waste.instructions","Activity: instructions","draft",8,"Help Yukti sort things into the right bins.","act.sort_waste.instructions.ogg","0d1a9edc6a13",no
 "act.sort_waste.ask_first","Activity: ask_first","draft",8,"Let's sort! Which bin does it go in?","act.sort_waste.ask_first.ogg","d387dcaf8c9f",no
 "act.sort_waste.finish_line","Activity: finish_line","draft",8,"All sorted! Thank you for helping our planet!","act.sort_waste.finish_line.ogg","a41f688ec78f",no
+"act.sort_waste.try_it_line","Activity: try_it_line","draft",6,"Sort your rubbish with a grown-up!","act.sort_waste.try_it_line.ogg","c9c6ca1abc3a",no
 "item.sort_waste.paper","Item to sort","draft",1,"Newspaper","item.sort_waste.paper.ogg","15dd241d7efb",no
 "itemsay.sort_waste.paper","Item explanation","draft",11,"Paper goes in the recycling, to be made into new paper!","itemsay.sort_waste.paper.ogg","364dd8bcc5d5",no
 "item.sort_waste.banana","Item to sort","draft",2,"Banana peel","item.sort_waste.banana.ogg","537d0010d51f",no

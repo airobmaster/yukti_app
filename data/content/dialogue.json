@@ -68,6 +68,24 @@
 			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said when a place is tapped before any thing has been picked."}
 		},
 		{
+			"id": "journal_empty",
+			"text": "Nothing here yet. Let's play a game!",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Journal, before any game has been finished."}
+		},
+		{
+			"id": "journal_some",
+			"text": "Look at all your stars!",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Journal, once some stars have been won."}
+		},
+		{
+			"id": "journal_all",
+			"text": "Wow! All the stars! You are amazing!",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Journal, when every star has been won. Praises effort, not cleverness."}
+		},
+		{
 			"id": "title_welcome",
 			"text": "Hello! I'm Yukti. Let's play!",
 			"sensitivity": "general",

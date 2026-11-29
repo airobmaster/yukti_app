@@ -34,6 +34,8 @@ func _initialize() -> void:
 	await _test_sort_game()
 	await _test_plate_game()
 	await _test_tidy_game()
+	_test_every_game_can_earn_three_stars()
+	await _test_journal()
 	_test_gentle_transitions()
 	await _test_listen_gate()
 	_test_narration()
@@ -273,7 +275,7 @@ func _test_home_data() -> void:
 	store.set_region("GB")
 	check(store.questions.size() == 26, "store: switching back to GB restores the questions")
 	var lines := ContentLoader.load_items("res://data/content/dialogue.json", "lines", ["id", "text"])
-	check(lines.errors.is_empty() and lines.items.size() == 13, "real data: dialogue loads cleanly")
+	check(lines.errors.is_empty() and lines.items.size() == 16, "real data: dialogue loads cleanly")
 
 
 func _test_character() -> void:
@@ -1562,6 +1564,81 @@ func _test_tidy_game() -> void:
 
 	DirAccess.remove_absolute("user://test_tidy_progress.json")
 	DirAccess.remove_absolute("user://test_tidy_progress.json.tmp")
+	store.save_path = old_path
+	store.load_progress()
+
+
+## Three stars must be reachable in every playable game: the third needs the
+## "Try it for real!" button on the Why page, which needs a try_it_line.
+func _test_every_game_can_earn_three_stars() -> void:
+	var content := root.get_node("ContentStore")
+	content.set_region("GB")
+	var missing := []
+	for activity in content.activities:
+		if WhyUnlocks.is_playable(activity):
+			if str(activity.get("try_it_line", "")).strip_edges() == "" or content.questions_for_activity(str(activity.id)).is_empty():
+				missing.append(activity.id)
+	check(missing.is_empty(), "stars: every playable game has questions and a try-it line, so all three stars can be earned %s" % [missing])
+
+
+func _test_journal() -> void:
+	var store := root.get_node("SaveStore")
+	var content := root.get_node("ContentStore")
+	var nav := root.get_node("SceneNav")
+	content.set_region("GB")
+	var old_path: String = store.save_path
+	store.save_path = "user://test_journal_progress.json"
+	DirAccess.remove_absolute(store.save_path)
+	store.load_progress()
+	nav.params = {}
+	var scene: PackedScene = load("res://scenes/journal.tscn")
+
+	var empty: Node = scene.instantiate()
+	root.add_child(empty)
+	await process_frame
+	await process_frame
+	check(empty.cards.size() == 5, "journal: a card for each of the five games")
+	check(empty.stage_bar.maximum == 15 and empty.stage_bar.total == 0 and empty.stage_bar.current_stage() == 0, "journal: the stage path starts at the first stage with no stars won")
+	check(empty._message_id == "journal_empty", "journal: before any game Yukti says to play one")
+	var none_filled := true
+	for id in empty.card_stars:
+		if empty.card_stars[id].filled != 0:
+			none_filled = false
+	check(none_filled, "journal: no card has a star yet")
+	empty.queue_free()
+	await process_frame
+
+	store.complete_activity("wash_hands", 2)
+	store.complete_activity("sort_waste", 1)
+	var some: Node = scene.instantiate()
+	root.add_child(some)
+	await process_frame
+	await process_frame
+	check(some.card_stars["wash_hands"].filled == 2 and some.card_stars["sort_waste"].filled == 1 and some.card_stars["clean_room"].filled == 0, "journal: each card shows its own stars")
+	check(some.stage_bar.total == 3 and some.stage_bar.current_stage() == 0 and is_equal_approx(some.stage_bar.fraction(), 0.2) and some._message_id == "journal_some", "journal: the stage path and Yukti's message follow progress")
+	some.queue_free()
+	await process_frame
+
+	for id in ["wash_hands", "brush_teeth", "eat_vegetables", "sort_waste", "clean_room"]:
+		store.complete_activity(id, 3)
+	var all_done: Node = scene.instantiate()
+	root.add_child(all_done)
+	await process_frame
+	await process_frame
+	check(all_done.stage_bar.is_complete() and all_done.stage_bar.current_stage() == 3 and all_done._message_id == "journal_all", "journal: with every star won the path is complete and Yukti celebrates")
+	var bar := StageBar.new()
+	bar.set_progress(5, 15)
+	var at_five := bar.current_stage()
+	bar.set_progress(9, 15)
+	var at_nine := bar.current_stage()
+	bar.set_progress(10, 15)
+	check(at_five == 1 and at_nine == 1 and bar.current_stage() == 2 and bar.threshold(3) == 15, "journal: stages open at 0, 5, 10 and 15 stars")
+	bar.free()
+	all_done.queue_free()
+	await process_frame
+
+	DirAccess.remove_absolute("user://test_journal_progress.json")
+	DirAccess.remove_absolute("user://test_journal_progress.json.tmp")
 	store.save_path = old_path
 	store.load_progress()
 

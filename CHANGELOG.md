@@ -12,6 +12,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). The project is 
 - Yukti's own lines live in `data/content/dialogue.json` and go through the review gate.
 - Style guide (`docs/design/STYLE_GUIDE.md`), character concept board kept as reference, developer tools: character gallery, contact-sheet renderer.
 
+### Changed (Journal: progress to the next stage)
+- The row of 15 stars at the top of the Journal is replaced by a path with four stage markers (Starter, Explorer, Helper, Superstar) that fills as stars are won; the three stars on each game card stay. A stage opens at 0, 5, 10 and 15 stars (an even split of the 15 possible; easy to change in `StageBar`). New `StageBar`; Journal checks updated.
+
+### Fixed (Sort the Waste: the third star)
+- The third star comes from "Try it for real!" on the Ask Yukti Why? page, which only appears when the game has a try-it line. Sort the Waste had none, so its third star could never be earned. Added "Sort your rubbish with a grown-up!" (part of the reviewed text). A new check makes sure every playable game has questions and a try-it line. Recording script 220 lines.
+
+### Changed (My Journal as a sticker book)
+- The Journal is now a picture sticker book instead of a text list: a card for each of the five games with its picture, its name and three stars (1 finished, 2 asked Yukti why, 3 tried it for real). Games not played yet are faded; tapping any card opens that game (hover or first tap says its name first), so the Journal doubles as "play again". A row of 15 stars at the top shows everything won so far, and Yukti greets the child with a line that follows progress (nothing yet / some stars / every star), praising effort. No numbers, no scores to compare, nothing leaves the device. New dialogue lines journal_empty, journal_some, journal_all. 5 new checks.
+
 ### Fixed (Clean Your Room: no waiting for Yukti)
 - After a right drop the game stayed locked until Yukti had finished her explanation, so dragging the next thing to its place straight away was refused and the thing slid back. Nothing is locked now while she talks: the next drop or tap is accepted at once and her new line simply replaces the old one. Only the very end (all six away) closes the game. Two new checks.
 
