@@ -79,6 +79,34 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "bin.sort_waste.rubbish","Bin question","draft",7,"Does it go in the rubbish bin?","bin.sort_waste.rubbish.ogg","094734e88984",no
 "act.eat_vegetables.title","Activity: title","draft",3,"Eat Your Vegetables","act.eat_vegetables.title.ogg","77816bba1de9",no
 "act.eat_vegetables.instructions","Activity: instructions","draft",6,"Help Yukti build a colourful plate.","act.eat_vegetables.instructions.ogg","162e0d697231",no
+"act.eat_vegetables.ask_first","Activity: ask_first","draft",5,"Let's make a colourful plate!","act.eat_vegetables.ask_first.ogg","38a0b9d9f686",no
+"act.eat_vegetables.finish_line","Activity: finish_line","draft",6,"What a colourful plate! Well done!","act.eat_vegetables.finish_line.ogg","065c0ce180d3",no
+"act.eat_vegetables.try_it_line","Activity: try_it_line","draft",7,"Make a colourful plate with your family!","act.eat_vegetables.try_it_line.ogg","32de20dc02d1",no
+"colour.eat_vegetables.green","Colour prompt","draft",5,"Can you find something green?","colour.eat_vegetables.green.ogg","650c9993bad2",no
+"colour.eat_vegetables.red","Colour prompt","draft",5,"Can you find something red?","colour.eat_vegetables.red.ogg","f82ade6bf45b",no
+"colour.eat_vegetables.orange","Colour prompt","draft",5,"Can you find something orange?","colour.eat_vegetables.orange.ogg","0a46dee0054b",no
+"colour.eat_vegetables.yellow","Colour prompt","draft",5,"Can you find something yellow?","colour.eat_vegetables.yellow.ogg","b5eab5d30986",no
+"colour.eat_vegetables.purple","Colour prompt","draft",5,"Can you find something purple?","colour.eat_vegetables.purple.ogg","70c59183ec48",no
+"opt.eat_vegetables.broccoli","Choice card","draft",3,"Is it broccoli?","opt.eat_vegetables.broccoli.ogg","05426e9f8889",no
+"itemsay.eat_vegetables.broccoli","Item explanation","draft",5,"Green broccoli on our plate!","itemsay.eat_vegetables.broccoli.ogg","655f2576e480",no
+"opt.eat_vegetables.cucumber","Choice card","draft",3,"Is it cucumber?","opt.eat_vegetables.cucumber.ogg","d0e72cb883dd",no
+"itemsay.eat_vegetables.cucumber","Item explanation","draft",5,"Green cucumber on our plate!","itemsay.eat_vegetables.cucumber.ogg","eed4bbe660c5",no
+"opt.eat_vegetables.tomato","Choice card","draft",3,"Is it tomato?","opt.eat_vegetables.tomato.ogg","4b985e646f36",no
+"itemsay.eat_vegetables.tomato","Item explanation","draft",6,"A red tomato on our plate!","itemsay.eat_vegetables.tomato.ogg","b05e699456f8",no
+"opt.eat_vegetables.strawberry","Choice card","draft",3,"Is it strawberry?","opt.eat_vegetables.strawberry.ogg","2a68c588bc88",no
+"itemsay.eat_vegetables.strawberry","Item explanation","draft",6,"A red strawberry on our plate!","itemsay.eat_vegetables.strawberry.ogg","3dd4113c3025",no
+"opt.eat_vegetables.carrot","Choice card","draft",3,"Is it carrot?","opt.eat_vegetables.carrot.ogg","9848c5f5c708",no
+"itemsay.eat_vegetables.carrot","Item explanation","draft",6,"An orange carrot on our plate!","itemsay.eat_vegetables.carrot.ogg","e0d3aab1af05",no
+"opt.eat_vegetables.orange","Choice card","draft",3,"Is it orange?","opt.eat_vegetables.orange.ogg","2e47c3524499",no
+"itemsay.eat_vegetables.orange","Item explanation","draft",6,"An orange orange on our plate!","itemsay.eat_vegetables.orange.ogg","64a1fe0c96f7",no
+"opt.eat_vegetables.banana","Choice card","draft",3,"Is it banana?","opt.eat_vegetables.banana.ogg","5b816e960ab7",no
+"itemsay.eat_vegetables.banana","Item explanation","draft",6,"A yellow banana on our plate!","itemsay.eat_vegetables.banana.ogg","e2c240833316",no
+"opt.eat_vegetables.sweetcorn","Choice card","draft",3,"Is it sweetcorn?","opt.eat_vegetables.sweetcorn.ogg","6b7be82c6ecf",no
+"itemsay.eat_vegetables.sweetcorn","Item explanation","draft",5,"Yellow sweetcorn on our plate!","itemsay.eat_vegetables.sweetcorn.ogg","e329e437f48c",no
+"opt.eat_vegetables.aubergine","Choice card","draft",3,"Is it aubergine?","opt.eat_vegetables.aubergine.ogg","57761681ad8f",no
+"itemsay.eat_vegetables.aubergine","Item explanation","draft",6,"A purple aubergine on our plate!","itemsay.eat_vegetables.aubergine.ogg","4455faa5546c",no
+"opt.eat_vegetables.plum","Choice card","draft",3,"Is it plum?","opt.eat_vegetables.plum.ogg","b862d35bd5a0",no
+"itemsay.eat_vegetables.plum","Item explanation","draft",6,"A purple plum on our plate!","itemsay.eat_vegetables.plum.ogg","7c35436f83d4",no
 "q.Q-HYGIENE-001","Question","draft",6,"Why should I wash my hands?","q.Q-HYGIENE-001.ogg","27094f57c728",no
 "a.Q-HYGIENE-001","Answer","draft",12,"Soap and water wash away many germs that can make people ill.","a.Q-HYGIENE-001.ogg","1a8b353b5f86",no
 "r.Q-HYGIENE-001","Try it for real","draft",8,"Wash before eating and after using the toilet.","r.Q-HYGIENE-001.ogg","165ef7249815",no

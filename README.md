@@ -23,7 +23,7 @@ Children often learn rules without learning the reasons behind them. Yukti, a cu
 
 ## Status
 
-**Early development (Milestone 5: Sort the Waste).** The app currently has the Yukti character, an illustrated home with tappable objects, read-aloud narration, local progress saving, a content-review system, and three complete games: Wash Your Hands and Brush Your Teeth (step-by-step "what comes next?" games with animated pictures, "Ask Yukti Why?" questions and a grown-ups sources link) and Sort the Waste (choose the right bin). The other two games are placeholders. Nothing in this repository is approved children's content yet.
+**Early development (Milestone 6: Eat Your Vegetables).** The app currently has the Yukti character, an illustrated home with tappable objects, read-aloud narration, local progress saving, a content-review system, and four complete games: Wash Your Hands and Brush Your Teeth (step-by-step "what comes next?" games with animated pictures, "Ask Yukti Why?" questions and a grown-ups sources link) Sort the Waste (choose the right bin) and Eat Your Vegetables (build a colourful plate). Clean Your Room is still a placeholder. Nothing in this repository is approved children's content yet.
 
 Features will be listed here as they are built. See the [changelog](CHANGELOG.md) and [decision log](docs/DECISIONS.md).
 

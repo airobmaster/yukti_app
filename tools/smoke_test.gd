@@ -32,6 +32,7 @@ func _initialize() -> void:
 	await _test_sequence_game()
 	await _test_brush_game()
 	await _test_sort_game()
+	await _test_plate_game()
 	_test_gentle_transitions()
 	await _test_listen_gate()
 	_test_narration()
@@ -976,8 +977,8 @@ func _test_why_screen() -> void:
 	screen._step(-1)
 	check(screen._answer_question.text == str(questions[0].question), "why: the Previous arrow goes back")
 	# A placeholder game finished with the test button must not unlock anything.
-	store.complete_activity("eat_vegetables", 1)
-	check(not WhyUnlocks.is_unlocked("eat_vegetables"), "why: an unplayable placeholder game never unlocks its questions")
+	store.complete_activity("clean_room", 1)
+	check(not WhyUnlocks.is_unlocked("clean_room"), "why: an unplayable placeholder game never unlocks anything")
 	# All questions: back to the list, and the old answer stops.
 	narrator.speak("pretend answer", "a.x")
 	screen._on_all()
@@ -1320,6 +1321,117 @@ func _test_sort_game() -> void:
 
 	DirAccess.remove_absolute("user://test_sort_progress.json")
 	DirAccess.remove_absolute("user://test_sort_progress.json.tmp")
+	store.save_path = old_path
+	store.load_progress()
+
+
+func _test_plate_game() -> void:
+	var store := root.get_node("SaveStore")
+	var old_path: String = store.save_path
+	store.save_path = "user://test_plate_progress.json"
+	DirAccess.remove_absolute(store.save_path)
+	store.load_progress()
+	var content := root.get_node("ContentStore")
+	content.set_region("GB")
+	var activity: Dictionary = content.get_activity("eat_vegetables")
+	var colours: Array = activity.get("colours", [])
+	var foods: Array = activity.get("items", [])
+	check(colours.size() == 5 and foods.size() == 10, "plate game: 5 colours and 10 fruits and vegetables in the data")
+	var colour_ids := []
+	for c in colours:
+		colour_ids.append(c.id)
+	var per_colour := {}
+	var data_ok := true
+	for f in foods:
+		if not colour_ids.has(f.colour) or not FoodPictures.ITEM_IDS.has(f.id) or str(f.say).strip_edges() == "":
+			data_ok = false
+		per_colour[f.colour] = int(per_colour.get(f.colour, 0)) + 1
+	var two_each := true
+	for id in colour_ids:
+		if int(per_colour.get(id, 0)) != 2:
+			two_each = false
+	check(data_ok and two_each, "plate game: every food has a picture, a line and a real colour; two foods per colour")
+	check(ContentLoader.status_of(activity) == "draft" and content.sources_for(activity).size() == 3, "plate game: still a draft with its three sources (nothing approved)")
+	check(content.questions_for_activity("eat_vegetables").size() == 3, "plate game: 3 Ask Yukti Why questions")
+
+	var holder := Control.new()
+	holder.size = Vector2(400, 400)
+	root.add_child(holder)
+	for id in FoodPictures.ITEM_IDS:
+		var pic := FoodPictures.FoodPicture.new(id)
+		pic.size = Vector2(160, 160)
+		holder.add_child(pic)
+	var plate := FoodPictures.PlatePicture.new()
+	plate.size = Vector2(300, 300)
+	for id in FoodPictures.ITEM_IDS.slice(0, 5):
+		plate.add_food(id)
+	holder.add_child(plate)
+	await process_frame
+	check(holder.get_child_count() == FoodPictures.ITEM_IDS.size() + 1 and plate.foods.size() == 5, "plate game: every food and the plate draw")
+	holder.queue_free()
+
+	var script: GDScript = load("res://scripts/activities/plate_game.gd")
+	var game: Control = script.new(activity, content.sources_for(activity))
+	game.show_seconds = 0.03
+	game.finish_delay = 0.05
+	game.size = Vector2(1180, 560)
+	root.add_child(game)
+	await process_frame
+	await process_frame
+	check(game._cards.get_child_count() == 3 and game.progress_dots.count == 5, "plate game: three cards to choose from and five dots")
+	var asked := str(colours[0].id)
+	var right_count := 0
+	for card in game._cards.get_children():
+		if card == game._correct_card:
+			right_count += 1
+	check(right_count == 1 and game._correct_item.colour == asked, "plate game: exactly one card matches the asked colour")
+
+	# A wrong card is never a dead end.
+	var wrong_card: Button = null
+	for card in game._cards.get_children():
+		if card != game._correct_card and wrong_card == null:
+			wrong_card = card
+	var wrong_item := {}
+	for f in foods:
+		if f.colour != asked:
+			wrong_item = f
+			break
+	game._on_card(wrong_item, wrong_card)
+	check(wrong_card.disabled and not game._locked and game.progress_dots.filled == 0, "plate game: a wrong card is gently set aside and play continues")
+
+	# Play all five colours, always right.
+	var placed_ok := true
+	for i in colours.size():
+		if game._correct_card == null:
+			break
+		if game._correct_item.colour != colours[i].id:
+			placed_ok = false
+		game._on_card(game._correct_item, game._correct_card)
+		await create_timer(0.25).timeout
+	check(placed_ok and game.progress_dots.filled == 5 and game._plate.foods.size() == 5, "plate game: five colours put five foods on the plate")
+	await create_timer(0.3).timeout
+	check(store.stars_for("eat_vegetables") == 1 and WhyUnlocks.is_unlocked("eat_vegetables"), "plate game: finishing earns a star and unlocks Ask Yukti Why?")
+	var texts: Array = []
+	if game._end_panel != null:
+		for b in game._end_panel.get_children():
+			if b is Button:
+				texts.append((b as Button).text)
+	check(texts == ["Ask Yukti Why?", "Play again", "All done"], "plate game: the end panel offers Ask Yukti Why?, Play again and All done (%s)" % [texts])
+	game.queue_free()
+	await process_frame
+
+	var nav := root.get_node("SceneNav")
+	nav.params = {"activity_id": "eat_vegetables"}
+	var screen: Node = (load("res://scenes/activity.tscn") as PackedScene).instantiate()
+	root.add_child(screen)
+	await process_frame
+	await process_frame
+	check(_has_class(screen, "PlateGame"), "plate game: the activity screen opens the real game, not the placeholder")
+	screen.queue_free()
+	await process_frame
+
+	DirAccess.remove_absolute("user://test_plate_progress.json")
+	DirAccess.remove_absolute("user://test_plate_progress.json.tmp")
 	store.save_path = old_path
 	store.load_progress()
 

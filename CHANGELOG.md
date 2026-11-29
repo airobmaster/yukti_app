@@ -12,6 +12,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). The project is 
 - Yukti's own lines live in `data/content/dialogue.json` and go through the review gate.
 - Style guide (`docs/design/STYLE_GUIDE.md`), character concept board kept as reference, developer tools: character gallery, contact-sheet renderer.
 
+### Added (Milestone 6: Eat Your Vegetables)
+- Fourth complete game, "build a colourful plate". Yukti asks "Can you find something green?" (then red, orange, yellow, purple) and the child picks it from three fruit and vegetable cards; each right pick goes onto the plate (five colours, five foods). The colour is shown (a swatch), written and spoken, and every card also has the food's picture and name. Gentle rules as in the other games (kind word, glowing card after two tries). Hover or first tap says "Is it the broccoli?"; the next tap chooses.
+- Ten foods drawn in code (broccoli, cucumber, tomato, strawberry, carrot, orange, banana, sweetcorn, aubergine, plum). Every food is a fruit or vegetable: nothing is called good or bad and the game makes no nutrition claims; the idea comes from the knowledge base's "make a colourful plate". New `PlateGame` and `FoodPictures`.
+- Finishing it unlocks its three Ask Yukti Why? questions (variety, why fruit and vegetables, new foods) and the end panel offers the button. Content is a DRAFT for a dietitian, paediatric public health and jurisdiction reviewers (notes list what to check, including colour-vision). Test for "unplayable placeholder" now uses Clean Your Room.
+
 ### Changed (Back is silent)
 - The Back button is no longer read aloud on hover: its arrow is enough. It still goes back with one tap. Recording script 159 lines.
 

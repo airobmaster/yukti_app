@@ -12,7 +12,7 @@ const SENSITIVITIES := ["general", "health", "safety"]
 const REVIEWED_KEYS := [
 	"question", "alt_phrasings", "answers", "grown_ups_note", "applies_to",
 	"title", "instructions", "learning_objective", "text",
-	"steps", "bins", "items", "ask_first", "finish_line", "try_it_line", "grown_ups_text",
+	"steps", "bins", "colours", "items", "ask_first", "finish_line", "try_it_line", "grown_ups_text",
 ]
 
 

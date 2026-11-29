@@ -46,6 +46,10 @@ static func item_say_id(activity: String, item: String) -> String:
 	return "itemsay.%s.%s" % [activity, item]
 
 
+static func colour_id(activity: String, colour: String) -> String:
+	return "colour.%s.%s" % [activity, colour]
+
+
 static func bin_id(activity: String, bin: String) -> String:
 	return "bin.%s.%s" % [activity, bin]
 
@@ -76,8 +80,13 @@ static func collect() -> Array:
 		for step in activity.get("steps", []):
 			items.append(_item(option_id(activity.id, step.id), "Choice card", option_text(step), "activities.json", activity))
 			items.append(_item(step_id(activity.id, step.id), "Step instruction", str(step.get("say", "")), "activities.json", activity))
+		for colour in activity.get("colours", []):
+			items.append(_item(colour_id(activity.id, colour.id), "Colour prompt", str(colour.get("ask", "")), "activities.json", activity))
 		for thing in activity.get("items", []):
-			items.append(_item(item_id(activity.id, thing.id), "Item to sort", str(thing.get("label", "")), "activities.json", activity))
+			if activity.has("colours"):
+				items.append(_item(option_id(activity.id, thing.id), "Choice card", option_text(thing), "activities.json", activity))
+			else:
+				items.append(_item(item_id(activity.id, thing.id), "Item to sort", str(thing.get("label", "")), "activities.json", activity))
 			items.append(_item(item_say_id(activity.id, thing.id), "Item explanation", str(thing.get("say", "")), "activities.json", activity))
 		for bin in activity.get("bins", []):
 			items.append(_item(bin_id(activity.id, bin.id), "Bin question", str(bin.get("ask", bin.get("label", ""))), "activities.json", activity))

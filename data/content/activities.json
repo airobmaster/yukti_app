@@ -103,11 +103,19 @@
 			"id": "eat_vegetables",
 			"title": "Eat Your Vegetables",
 			"mechanic": "choice",
+			"animation": "plate",
+			"applies_to": ["GB"],
 			"sensitivity": "health",
 			"learning_objective": "Explore variety and the role of vegetables in a balanced diet without food shaming.",
 			"instructions": "Help Yukti build a colourful plate.",
+			"ask_first": "Let's make a colourful plate!",
+			"finish_line": "What a colourful plate! Well done!",
+			"try_it_line": "Make a colourful plate with your family!",
+			"grown_ups_text": "Yukti builds a colourful plate of fruit and vegetables: five colours, one food each. The game only asks children to match a colour to a fruit or vegetable; it makes no claims about portions or health, and it never calls a food good or bad. The idea comes from the NHS and NICE advice to eat a variety of foods. Trying new foods takes time and should never be forced; see the questions in Ask Yukti Why?. Allergies, sensory differences and your family's foods matter more than this game. This activity has not yet been checked by a dietitian.",
+			"colours": [{"id": "green", "label": "Green", "hex": "#4FA83D", "ask": "Can you find something green?"}, {"id": "red", "label": "Red", "hex": "#E8453C", "ask": "Can you find something red?"}, {"id": "orange", "label": "Orange", "hex": "#F58B25", "ask": "Can you find something orange?"}, {"id": "yellow", "label": "Yellow", "hex": "#FDC90A", "ask": "Can you find something yellow?"}, {"id": "purple", "label": "Purple", "hex": "#7B4FB5", "ask": "Can you find something purple?"}],
+			"items": [{"id": "broccoli", "label": "Broccoli", "colour": "green", "say": "Green broccoli on our plate!"}, {"id": "cucumber", "label": "Cucumber", "colour": "green", "say": "Green cucumber on our plate!"}, {"id": "tomato", "label": "Tomato", "colour": "red", "say": "A red tomato on our plate!"}, {"id": "strawberry", "label": "Strawberry", "colour": "red", "say": "A red strawberry on our plate!"}, {"id": "carrot", "label": "Carrot", "colour": "orange", "say": "An orange carrot on our plate!"}, {"id": "orange", "label": "Orange", "colour": "orange", "say": "An orange orange on our plate!"}, {"id": "banana", "label": "Banana", "colour": "yellow", "say": "A yellow banana on our plate!"}, {"id": "sweetcorn", "label": "Sweetcorn", "colour": "yellow", "say": "Yellow sweetcorn on our plate!"}, {"id": "aubergine", "label": "Aubergine", "colour": "purple", "say": "A purple aubergine on our plate!"}, {"id": "plum", "label": "Plum", "colour": "purple", "say": "A purple plum on our plate!"}],
 			"linked_questions": ["Q-FOOD-002", "Q-FOOD-001", "Q-FOOD-005"],
-			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder entry."}
+			"review": {"status": "draft", "version": 1, "sources": ["SRC-004", "SRC-006", "SRC-003"], "required_roles": ["paediatric_public_health", "jurisdiction_check", "dietitian"], "records": [], "reviewed_hash": "", "next_review_date": "", "notes": "Game drafted 2026-11-29 from one idea in the knowledge base: 'Make a colourful plate with foods the family enjoys' (Q-FOOD-001) and 'eating a variety' (Q-FOOD-002). The game itself makes NO nutrition claims: it only asks the child to find a fruit or vegetable of a named colour and puts it on a plate. Every food is a fruit or vegetable, so nothing is called good or bad (no food shaming). A dietitian should check: the ten foods (cultural fit; whether tomato is fine as a 'colour' example; whether sweetcorn and aubergine are familiar enough for UK 4-6 year olds), that the wording of the lines is acceptable, and that the plate picture is not read as a portion guide. Colour-vision: each card also shows the food's name and picture, and the prompt is spoken, so colour is never the only clue; check with a colour-blind reader. Wash/prepare advice and trying new foods are in the linked questions, not in the game. Sources are those of the three linked questions."}
 		}
 	]
 }

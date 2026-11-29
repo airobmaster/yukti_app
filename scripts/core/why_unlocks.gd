@@ -29,7 +29,7 @@ static func is_playable(activity: Dictionary) -> bool:
 	match str(activity.get("mechanic", "")):
 		"sequence":
 			return not (activity.get("steps", []) as Array).is_empty()
-		"classify":
+		"classify", "choice":
 			return not (activity.get("items", []) as Array).is_empty()
 	return false
 
