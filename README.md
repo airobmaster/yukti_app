@@ -3,6 +3,10 @@
 > **Question Everything with Yukti!**
 > *Think Smart. Explore More. Be Kind.*
 
+<p align="center">
+  <img src="docs/design/screenshots/title.png" alt="The Yukti title screen: Yukti with her hands pressed together in greeting, the game name and its tagline" width="720">
+</p>
+
 Yukti is a learning game for children aged 4–6 that explains **why** everyday habits, safety practices and kind behaviour matter, rather than only telling children what to do.
 
 ## Objective
@@ -20,6 +24,37 @@ Children often learn rules without learning the reasons behind them. Yukti, a cu
 - Gentle, non-shaming feedback; rewards recognise effort and curiosity, not speed or streaks.
 - Content is written for young children and **reviewed by a person** before it reaches them.
 - Private by design: works offline, needs no account and collects no personal data.
+
+## Meet Yukti
+
+The game is named after its main character. **Yukti** is a curious, kind, brave and funny six-year-old who plays through small everyday situations with the child. She asks questions, notices details and learns alongside them; she never lectures or scolds, and a mistake gets a kind word, never disappointment. She wears twin ponytails with pink ties, a teal star T-shirt, rolled blue trousers and pink sneakers, and she is right-handed.
+
+She can show ten expressions and eight poses, blink, breathe, wave, follow the child's finger with her eyes and hop when pleased. All of that stops when a grown-up turns on "Reduce motion". On the Title screen she greets the child with a namaste and a wave.
+
+See the [style guide](docs/design/STYLE_GUIDE.md) for her design rules and the open question about the rights to her original concept art.
+
+## Screens
+
+<table>
+  <tr>
+    <td><img src="docs/design/screenshots/home.png" alt="Home: Yukti's room, with one object for each game" width="380"></td>
+    <td><img src="docs/design/screenshots/game_sort_waste.png" alt="Sort the Waste: choosing a bin for a banana peel" width="380"></td>
+  </tr>
+  <tr>
+    <td align="center">Home: tap an object to play its game</td>
+    <td align="center">A game: Sort the Waste</td>
+  </tr>
+  <tr>
+    <td><img src="docs/design/screenshots/ask_why.png" alt="Ask Yukti Why?: a question for the child to ask" width="380"></td>
+    <td><img src="docs/design/screenshots/journal.png" alt="My Journal: a card with stars for each game and a path through the stages" width="380"></td>
+  </tr>
+  <tr>
+    <td align="center">Ask Yukti Why?</td>
+    <td align="center">My Journal</td>
+  </tr>
+</table>
+
+Screenshots are from a desktop build with placeholder art; see `tools/screenshot.gd`.
 
 ## Status
 

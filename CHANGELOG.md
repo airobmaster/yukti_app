@@ -12,6 +12,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). The project is 
 - Yukti's own lines live in `data/content/dialogue.json` and go through the review gate.
 - Style guide (`docs/design/STYLE_GUIDE.md`), character concept board kept as reference, developer tools: character gallery, contact-sheet renderer.
 
+### Changed (README shows the game and Yukti)
+- The README opens with the Title screen (the game name, tagline and Yukti), has a "Meet Yukti" section with her character description, and a "Screens" gallery (Home, a game, Ask Yukti Why?, My Journal). Pictures are in `docs/design/screenshots/` and were taken from the game with developer-only items hidden.
+
 ### Changed (documentation brought up to date)
 - README rewritten (status, a feature list covering all five games, Ask Yukti Why?, stars and Journal, narration, grown-ups, privacy). DECISIONS gains the decisions made since Milestone 2 and drops settled or stale items. KNOWLEDGE_BASE documents the fields of the classify, choice and drag-drop games, unlocking and hand-written questions. RECORDING lists the new id kinds and the Why page flow. REVIEW_WORKFLOW covers hand-written content. STYLE_GUIDE covers the picture outlines, button pictures and the smaller secondary buttons. CONTRIBUTING gains "Adding a game". PRIVACY and the in-app grown-ups text now agree about which settings are saved.
 
