@@ -43,6 +43,9 @@ Simpler items (activities, dialogue) may use `reviewer` and `review_date` instea
 7. **Set `next_review_date`** (for health and safety items, at most 12 months). Before each release, `tools/review_report.gd` lists anything overdue.
 8. **Before every release,** recheck each source URL and its displayed review date.
 
+## Hand-written content
+Some questions and activities (the waste and tidying games) were written without a knowledge-base source. They carry `origin: hand_written` (questions) and a `notes` field that says what they were based on and what the reviewer must check. They follow the same workflow: nothing is approved until the named reviewer signs off, and a `health` or `safety` item still needs sources.
+
 ## What the game enforces
 An `approved` item is hidden from release builds if any of these is true: a required role has no complete approval; the item has no `reviewed_hash` or its wording changed since; a `health`/`safety` item has no sources; `version` is missing. Check everything with:
 

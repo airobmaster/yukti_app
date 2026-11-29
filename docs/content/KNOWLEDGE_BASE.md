@@ -1,19 +1,20 @@
 # Knowledge base: how the content is structured
 
-Last updated 2026-11-08. The game reads only the JSON files in `data/content/`. The markdown draft in `docs/planning/` is the starting point they were imported from.
+Last updated 2026-11-29. The game reads only the JSON files in `data/content/`. The markdown draft in `docs/planning/` is the starting point they were imported from.
 
 ## Decisions
 - **Ages 4-6 only.** One child-facing answer per question (`age_band: "4-6"`). The draft's separate age 4 / 5 / 6 wordings are kept untouched in `age_variants_draft` for later age bands; the game does not use them.
-- **UK first, India planned.** Every question has `applies_to: ["GB"]`. India content does not exist yet (see "Adding India").
+- **UK first, India planned.** Every question has `applies_to: ["GB"]` (including the hand-written ones). India content does not exist yet (see "Adding India").
 - **Draft until specialists approve.** Nothing here is approved. Release builds show only approved items; debug builds show drafts.
 
 ## Files
 | File | What it holds |
 |---|---|
-| `questions.json` | Questions and answers (schema v2, below) |
+| `questions.json` | Questions and answers (schema v2, below): 20 from the knowledge base, 6 hand-written |
 | `sources.json` | The source register: one record per source, with a stable id (`SRC-001`) |
 | `regions.json` | The regions the game can serve (`GB`, `IN`) and their status |
-| `activities.json` | Activities; `linked_questions` lists the questions each one shows |
+| `activities.json` | The five games; `linked_questions` lists the questions each one shows; the fields each mechanic needs are listed below |
+| `dialogue.json` | Yukti's own short lines (greetings, "Which bin does it go in?", Journal messages), each with a review block |
 
 ## A question (schema v2)
 ```
@@ -49,7 +50,7 @@ Optional: `variant_of` (the id of the question this is a regional variant of), `
 - **Q-SLEEP-003 (how much sleep):** the numbers come from local NHS trust pages, not a national source; the child wording now says no figure.
 - **Q-HYGIENE-004/005:** sources include "Bedsluton Children's Health"; check the organisation's name and URL.
 - **NHS handwashing page:** its displayed review date (27 January 2026) has passed; recheck it.
-- **Gaps:** Clean Your Room and Sort the Waste have no questions. Waste sorting needs a "rules vary by council" note.
+- **Hand-written questions:** Q-WASTE-001 to 003 and Q-TIDY-001 to 003 were written for the Sort the Waste and Clean Your Room games from general knowledge, with no checked source (Recycle Now refused automated access). A recycling reviewer and an early-years reviewer must check them. The waste ones carry a "rules vary by council" note in the grown-ups text.
 - **Vaccines (Q-GERMS-003):** have the immunisation reviewer check tone for children who find needles worrying.
 
 ## Importing and re-importing
@@ -89,13 +90,27 @@ grown_ups_text                        shown behind the grown-ups gate (the "i" b
 review.sources                        the sources the "i" button lists and may open
 linked_questions                      the questions offered under "Ask Yukti Why?"
 ```
-Handwashing is the first. Its 10 steps cover all 11 NHS steps (the NHS "dry" and "turn off the tap with the towel" steps share one card). To add another routine such as Brush Your Teeth: add an activity with its own steps and sources, and add animations for it (a new drawing class next to `HandsAnimation`, chosen by the activity's `animation` field once there is a second one).
+Handwashing is the first. Its 10 steps cover all 11 NHS steps (the NHS "dry" and "turn off the tap with the towel" steps share one card). Brush Your Teeth is the second (below). To add another routine: add an activity with its own steps and sources, and a drawing class next to `HandsAnimation` and `TeethAnimation` (chosen by the activity's `animation` field).
+
+## The other three games
+Each is data-driven: the activity's `mechanic` picks the game, and its content is covered by the activity's review record and approval fingerprint (`bins`, `colours` and `items` are reviewed text, so editing one voids an approval).
+
+| Mechanic | Game (class) | Fields |
+|---|---|---|
+| `classify` | Sort the Waste (`ClassifyGame`) | `bins`: id, label, ask ("Does it go in the recycling bin?"), color. `items`: id, label, bin, say. Pictures: `WastePictures` |
+| `choice` | Eat Your Vegetables (`PlateGame`) | `colours`: id, label, hex, ask ("Can you find something green?"). `items`: id, label, colour, say. Two foods per colour; each round shows one food of the colour and two others. Pictures: `FoodPictures`. Every food is a fruit or vegetable, so no food is called good or bad |
+| `drag_drop` | Clean Your Room (`TidyGame`) | `bins` (the places) and `items` as for Sort the Waste. Played by dragging, or by tapping the thing and then the place. Pictures: `RoomPictures` |
+
+All three also use `ask_first`, `finish_line`, `try_it_line` (required: it gives the third star), `grown_ups_text`, `review` and `linked_questions` like the sequence games. Adding a thing means adding a picture id to the game's picture class; a test fails if an item has no picture or a bin that does not exist. A new game also needs `WhyUnlocks.is_playable` to know its mechanic.
+
+## Ask Yukti Why? and unlocking
+The Ask Yukti Why? page offers a game's questions only once that game is finished and playable (`WhyUnlocks`). A game with no `linked_questions` cannot unlock anything, and a test checks every playable game has questions and a try-it line so all three stars can be earned.
 
 ## External links (the "i" button)
 The "i" opens a grown-ups sheet only after a 1.6-second press-and-hold. The sheet lists the activity's sources and can open each in the web browser. `ExternalLinks` refuses anything that is not an https address listed in `sources.json`. Children never reach it unaided; test the gate with a child before release.
 
 ## Stars (rewards for effort, not speed)
-1 star for finishing, a 2nd for asking at least one Why question, a 3rd for taking the real-life challenge. No timers, no penalties, no streaks; wrong picks cost nothing.
+1 star for finishing, a 2nd for asking at least one Why question, a 3rd for taking the real-life challenge ("Try it for real!" on the Why page). No timers, no penalties, no streaks; wrong picks cost nothing. The Journal shows each game's stars and a four-stage path (0, 5, 10 and 15 stars of the 15 possible).
 
 ## Brush Your Teeth (second sequence game)
 Seven steps in `activities.json`, using the teeth pictures (`animation: "teeth"`): toothpaste, inside, outside, chewing tops, gums, about two minutes, spit without rinsing. Each step has an `nhs_basis` quoting the NHS advice it rests on.

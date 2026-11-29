@@ -8,7 +8,9 @@ Status: working draft for the MVP. Source of truth for colours and sizes in code
 - **Open risk:** the underlying character *design* derives from AI-generated concept art. Ownership of such output is unclear in many jurisdictions and depends on the tool's terms. Record the tool and its terms in `THIRD_PARTY_NOTICES.md`, and get legal advice before relying on Yukti as a registered brand or character. Commissioning an illustrator to finalise the design would remove this uncertainty.
 
 ## Style
-Flat 2D vector. Solid fills, almost no shading, rounded shapes, big eyes, few small details (nothing that disappears at phone size). Shapes get a thin antialiased edge only; there are no outlines.
+Flat 2D vector. Solid fills, almost no shading, rounded shapes, big eyes, few small details (nothing that disappears at phone size). Yukti and the home scene get a thin antialiased edge only; there are no outlines.
+
+**Game pictures** (the things to sort, foods, toys, bins and places, and the cards on the Journal) are flat fills with a thin brand-purple outline (`#5C3BA6`) so they read clearly on white cards. They are drawn in code (`WastePictures`, `FoodPictures`, `RoomPictures`, `Glyphs`) as placeholders an illustrator can replace; the ids are the stable API.
 
 ## Palette
 Sampled from the character board, then adjusted for flat use.
@@ -37,7 +39,9 @@ Rules: never rely on colour alone to carry meaning (add shape, icon or text). Ke
 ## Layout and touch
 - Reference canvas 1280 x 720, landscape; layout grows to wider and taller screens (stretch mode "expand").
 - Minimum touch target **96 px high x 280 px wide** for buttons; scene objects at least 120 x 100.
-- One clear primary action per screen. Back is always top-left. Stars and Journal top-right on Home.
+- One clear primary action per screen. Back is always top-left. On Home the top-right holds the stars, Ask Yukti Why? (a padlock until a game is finished) and My Journal.
+- Secondary buttons (Previous, Next, All questions, All games and the end-of-game row) are 72 to 96 px high, a little under the 96 px rule; they need testing with small fingers on a phone.
+- Buttons carry a small picture as well as words (play, back, book, replay, tick, star, speech bubble, list, arrows, padlock) so children who cannot read yet can tell what they do. A speech bubble, not a question mark, marks Ask Yukti Why?: the words already end in "?".
 - Keep key content out of the outer 48 px (safe-area handling is still to do).
 
 ## Yukti
@@ -69,7 +73,7 @@ Curious, kind, brave, funny, logical. About 6 years old, twin ponytails with pin
 - No frightening or graphic imagery in any scene.
 
 ## Scenes
-Home is one illustrated space with five tappable objects (toy box, table, mirror shelf, sink, bins). Each shows a readable label. Objects are drawn in code as placeholders (`scripts/screens/home_stage.gd`); a finished background and props can replace them later.
+Home is one illustrated space with five tappable objects (toy box, table, mirror shelf, sink, bins), one for each game. Each shows a readable label and a star badge once finished. Objects are drawn in code as placeholders (`scripts/screens/home_stage.gd`); a finished background and props can replace them later.
 
 ## Still to decide
 Final character design and ownership (see above), sound and music direction, safe-area margins for notches. Not yet checked: whether eye-following and fidgets suit children who find movement distracting (usability sessions should look at this; the Reduce motion setting is the safety valve).

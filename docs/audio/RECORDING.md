@@ -4,7 +4,7 @@ Most children aged 4-6 cannot read yet, so Yukti **reads her words aloud by defa
 
 ## How it works today
 - `Narrator` (autoload) uses the device's text-to-speech voice, preferring British English, then any English voice. If the device has no voice, the game stays silent and shows words only.
-- Every line has a stable id (`NarrationScript`): `line.<id>`, `act.<activity>.<field>`, `step.<activity>.<step>`, `q.<question>`, `a.<question>`, `r.<question>`.
+- Every line has a stable id (`NarrationScript`): `line.<id>`, `act.<activity>.<field>`, `step.<activity>.<step>`, `q.<question>`, `a.<question>`, `r.<question>`, plus `opt.` (choice cards, "Is it ...?"), `item.` and `itemsay.` (a thing to sort or tidy, and its explanation), `bin.` (a bin or place), `colour.` (a colour prompt) and `btn.` (button labels). The script currently has about 220 lines.
 - Tapping Yukti or her speech bubble (it shows a small speaker picture) says the line again.
 - Yukti waits to finish a sentence before the next round starts.
 
@@ -26,7 +26,9 @@ No game code changes are needed to switch from text-to-speech to recordings, and
 ## Choices are read aloud too
 A child who cannot read cannot tell what the picture cards, the Ask Yukti Why questions or the objects in the room say, so they are read aloud as well (`ListenGate`):
 - **Mouse:** hovering reads it; clicking chooses. A hover never cuts Yukti off: if she is mid-sentence it waits, then she reads the choice the pointer is on at that moment (nothing if it has left). Moving to another choice cuts the first choice short.
-- **Ask Yukti Why?:** its own page. A chosen question opens its answer with the list hidden, so no other question is read while the answer plays; "More questions" stops Yukti and shows the list again.
+- **Ask Yukti Why?:** its own page in three steps (finished games, then that game's questions, then the answer). A chosen question opens its answer with everything else hidden, so no other question is read while the answer plays. Yukti always reads the **whole question again**, then the answer, then the try-it idea (the child may have heard only part of it on hover). "All questions" stops Yukti and shows the list; the Previous and Next arrows open the neighbouring question.
+- **The games:** the picture cards (Is it the broccoli?), the bins and places (Does it go in the toy box?) and the things in the room (their names) are read the same way. In Clean Your Room a drag is a deliberate action: it is never held up while Yukti talks.
+- **Not read:** the Back button (its arrow is enough).
 - **Touch:** the first tap says it ("Is it wet hands?") and highlights it; a second tap on the same one chooses. There is no hover on a touchscreen, so this is the equivalent.
 - With Read aloud off, or no voice on the device, one tap chooses at once.
 - So a child who cannot read learns what to do: a green "tick, Tap again" badge appears on the highlighted choice, and for the first 3 touches of a session Yukti adds "Tap again if it's this one!" (`line.tap_again`).

@@ -17,6 +17,9 @@ Install Godot **4.7.2** (Standard) and follow "Getting started" in the [README](
 - Prefer the simplest design. Do not build a generic framework before a second real use case exists.
 - Branch names: `feature/<short-name>`, `fix/<short-name>`, `content/<short-name>`. Commits: short imperative summary.
 
+## Adding a game
+Games are driven by the data in `data/content/activities.json` (see "The other three games" in [docs/content/KNOWLEDGE_BASE.md](docs/content/KNOWLEDGE_BASE.md)). Add the activity and its pictures, link its questions, make `ActivityScreen` and `WhyUnlocks.is_playable` know its mechanic, and add a play-through test next to the existing ones. Keep the gentle-feedback rules: a wrong choice costs nothing, and after two tries the right one glows. Check the layout in a window with `tools/screenshot.gd` as well as the headless tests.
+
 ## Content changes
 Every change to wording or facts must follow the [review workflow](docs/REVIEW_WORKFLOW.md). **Never mark your own content `approved`**: the reviewer sets that, and health and safety items need sources.
 

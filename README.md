@@ -23,9 +23,40 @@ Children often learn rules without learning the reasons behind them. Yukti, a cu
 
 ## Status
 
-**Early development (Milestone 7: Clean Your Room).** The app currently has the Yukti character, an illustrated home with tappable objects, read-aloud narration, local progress saving, a content-review system, and all five games: Wash Your Hands and Brush Your Teeth (step-by-step "what comes next?" games with animated pictures, "Ask Yukti Why?" questions and a grown-ups sources link) Sort the Waste (choose the right bin) and Eat Your Vegetables (build a colourful plate). Clean Your Room (drag things to where they belong). Every game has "Ask Yukti Why?" questions. Nothing in this repository is approved children's content yet.
+**Early development.** All five games, the Journal, read-aloud narration and the content-review system are built and playable. **Nothing in this repository is approved children's content yet**: every activity, question and line is a draft that needs specialist review, so a release build (which shows only approved content) would currently show nothing. It has been tested on a desktop only, not yet on an Android device or with children.
 
-Features will be listed here as they are built. See the [changelog](CHANGELOG.md) and [decision log](docs/DECISIONS.md).
+See the [changelog](CHANGELOG.md) and [decision log](docs/DECISIONS.md) for how it got here.
+
+## Features
+
+**Games** (each ends with stars and "Ask Yukti Why?"; all use gentle, non-punishing feedback)
+
+| Game | What the child does |
+|---|---|
+| Wash Your Hands | "What comes next?" through the 10 steps of washing hands, with an animated picture for each step |
+| Brush Your Teeth | The same, for a 7-step brushing routine |
+| Sort the Waste | Puts seven things in the right bin: recycling, food waste or rubbish |
+| Eat Your Vegetables | Builds a colourful plate by finding a fruit or vegetable of each colour |
+| Clean Your Room | Puts six things where they belong, by dragging them or by tapping the thing and then the place |
+
+**Ask Yukti Why?** is its own page, opened from Home once a game is finished. The child picks a finished game, then a question, then hears the full question and its answer (with previous and next arrows). Only questions of finished games are offered, and there is no free-text input: children cannot type anything.
+
+**Stars** reward effort, not speed: 1 for finishing a game, 2 for asking Yukti why, 3 for trying the idea for real. **My Journal** is a picture sticker book with each game's stars and a path through four stages (Starter, Explorer, Helper, Superstar).
+
+**For children who cannot read yet**
+- Yukti reads everything aloud (on by default; a grown-up can turn it off). Choices are read too: hover with a mouse, or tap once on a touchscreen and tap again to choose.
+- Buttons and topics have pictures as well as words.
+- Text-to-speech is used for now; recorded voice can replace it later (see [recording](docs/audio/RECORDING.md)).
+
+**For grown-ups**
+- A "For grown-ups" page (from the Title screen) with settings for read aloud, voice, pitch and reduced motion.
+- A game's "i" button, pressed and held, shows where its content comes from and can open the source page in the browser.
+
+**Content and safety**
+- All learning content is JSON in `data/content/`, tagged by region (UK first, India planned) and by who must review it.
+- A review gate: only `approved` content ships in release builds; drafts show only in debug builds. See the [review workflow](docs/REVIEW_WORKFLOW.md).
+
+**Private by design:** works offline, no account, no analytics, no personal data. Only which games are finished, the stars and the grown-ups' settings are saved, on the device. See [privacy](PRIVACY.md).
 
 ## Getting started
 
@@ -57,12 +88,13 @@ In a debug build the Title screen also has a "Character gallery (dev)" button.
 
 | Path | Purpose |
 |---|---|
-| `scenes/`, `scripts/screens/`, `scripts/ui/` | Screens and shared UI |
+| `scenes/`, `scripts/screens/`, `scripts/ui/` | Screens (Title, Home, Activity, Ask Yukti Why?, Journal, Grown-ups) and shared UI |
+| `scripts/activities/` | The five games and their vector pictures |
 | `scripts/character/` | Yukti (vector character) and the slot that fits her into layouts |
 | `assets/fonts/` | Fonts and their licences |
 | `scripts/core/` | Navigation, local save, content loading and the review gate |
 | `data/content/` | All learning content as JSON (nothing is hard-coded in scripts) |
-| `tools/` | Tests, review report and screenshot helper |
+| `tools/` | Tests, review report, knowledge-base importer, recording script and screenshot helpers |
 | `docs/` | Decision log, review workflow, planning documents |
 
 ## Documentation

@@ -12,6 +12,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). The project is 
 - Yukti's own lines live in `data/content/dialogue.json` and go through the review gate.
 - Style guide (`docs/design/STYLE_GUIDE.md`), character concept board kept as reference, developer tools: character gallery, contact-sheet renderer.
 
+### Changed (documentation brought up to date)
+- README rewritten (status, a feature list covering all five games, Ask Yukti Why?, stars and Journal, narration, grown-ups, privacy). DECISIONS gains the decisions made since Milestone 2 and drops settled or stale items. KNOWLEDGE_BASE documents the fields of the classify, choice and drag-drop games, unlocking and hand-written questions. RECORDING lists the new id kinds and the Why page flow. REVIEW_WORKFLOW covers hand-written content. STYLE_GUIDE covers the picture outlines, button pictures and the smaller secondary buttons. CONTRIBUTING gains "Adding a game". PRIVACY and the in-app grown-ups text now agree about which settings are saved.
+
 ### Changed (Journal: progress to the next stage)
 - The row of 15 stars at the top of the Journal is replaced by a path with four stage markers (Starter, Explorer, Helper, Superstar) that fills as stars are won; the three stars on each game card stay. A stage opens at 0, 5, 10 and 15 stars (an even split of the 15 possible; easy to change in `StageBar`). New `StageBar`; Journal checks updated.
 

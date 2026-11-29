@@ -6,7 +6,7 @@ Yukti is designed for young children, so privacy is a product requirement.
 - Works fully offline. It makes no network connections of its own. A grown-up can press and hold the "i" button on a game to see its sources and ask the system to open a source page (for example the NHS website) in the web browser. That is the browser, outside Yukti, and only addresses listed in `data/content/sources.json` can be opened.
 - Has no accounts, advertising, analytics, chat, voice recording or location access. Yukti reads her words aloud with the device's own text-to-speech voice (or recordings stored in the app); the app does not record or listen to anything.
 - Does not ask for a child's name or any personal information.
-- Stores one small file on the device (`progress.json`) recording which activities were finished, how many stars were earned, and the grown-ups' "Reduce motion" setting. It is never sent anywhere.
+- Stores one small file on the device (`progress.json`) recording which activities were finished, how many stars were earned, and the grown-ups' settings (Reduce motion, Read aloud, and the chosen voice and pitch). It is never sent anywhere.
 
 ## Rules for future changes
 Any of the following needs a written privacy and safeguarding assessment **before** it is built, and an update to this file and the in-app "For grown-ups" page:
