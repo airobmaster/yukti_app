@@ -12,6 +12,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). The project is 
 - Yukti's own lines live in `data/content/dialogue.json` and go through the review gate.
 - Style guide (`docs/design/STYLE_GUIDE.md`), character concept board kept as reference, developer tools: character gallery, contact-sheet renderer.
 
+### Fixed (Clean Your Room: no waiting for Yukti)
+- After a right drop the game stayed locked until Yukti had finished her explanation, so dragging the next thing to its place straight away was refused and the thing slid back. Nothing is locked now while she talks: the next drop or tap is accepted at once and her new line simply replaces the old one. Only the very end (all six away) closes the game. Two new checks.
+
+### Added (Milestone 7: Clean Your Room)
+- Fifth and last game: the first real drag and drop. Six things lie around Yukti's room (teddy, ball, story book, picture book, dirty sock, T-shirt) and the child puts each in its place: toy box, book shelf or wash basket. Two ways to play: DRAG a thing onto its place, or TAP the thing and then TAP the place (a first tap on a place says "Does it go in the toy box?", the second puts the thing there), so it works with a mouse, a touchscreen or a shaky hand. A wrong place is never punished: the thing slides back with a kind word, and after two tries the right place glows. The room empties as things are put away. Reduce motion gives a plain fade.
+- New `TidyGame` and `RoomPictures`. The drag was also checked with real mouse events in a window (the sock followed the pointer and was put away), not only through test calls. Not yet tried on a touchscreen.
+- Three hand-written questions (tidy toys, dirty clothes, books on the shelf) unlock Ask Yukti Why? when it is finished; topic picture "tidy". Draft content, no source, new reviewer role `early_years_check`. Dialogue lines tidy_ask and tidy_pick added. All five games are now playable. 26 questions in total.
+
 ### Added (Milestone 6: Eat Your Vegetables)
 - Fourth complete game, "build a colourful plate". Yukti asks "Can you find something green?" (then red, orange, yellow, purple) and the child picks it from three fruit and vegetable cards; each right pick goes onto the plate (five colours, five foods). The colour is shown (a swatch), written and spoken, and every card also has the food's picture and name. Gentle rules as in the other games (kind word, glowing card after two tries). Hover or first tap says "Is it the broccoli?"; the next tap chooses.
 - Ten foods drawn in code (broccoli, cucumber, tomato, strawberry, carrot, orange, banana, sweetcorn, aubergine, plum). Every food is a fruit or vegetable: nothing is called good or bad and the game makes no nutrition claims; the idea comes from the knowledge base's "make a colourful plate". New `PlateGame` and `FoodPictures`.

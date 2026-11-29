@@ -8,6 +8,8 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "line.why_pick","Yukti line","draft",7,"Which one do you want to ask?","line.why_pick.ogg","a4ae9ff13bba",no
 "line.why_pick_task","Yukti line","draft",8,"Which game do you want to ask about?","line.why_pick_task.ogg","37eeab4c6ad8",no
 "line.sort_ask","Yukti line","draft",6,"Which bin does it go in?","line.sort_ask.ogg","44c2de807b30",no
+"line.tidy_ask","Yukti line","draft",4,"Where does it go?","line.tidy_ask.ogg","9ad6adbafe39",no
+"line.tidy_pick","Yukti line","draft",5,"Pick something to tidy first!","line.tidy_pick.ogg","894123857932",no
 "line.title_welcome","Yukti line","draft",5,"Hello! I'm Yukti. Let's play!","line.title_welcome.ogg","7fb26d59a1ef",no
 "line.activity_done","Yukti line","draft",8,"You did it! Now, WHY does it matter?","line.activity_done.ogg","0108148efcba",no
 "act.brush_teeth.title","Activity: title","draft",3,"Brush Your Teeth","act.brush_teeth.title.ogg","101c6fa0d24b",no
@@ -56,6 +58,24 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "step.wash_hands.dry","Step instruction","draft",17,"Dry your hands really well with a paper towel. Use it to turn off the tap too!","step.wash_hands.dry.ogg","0ee27fdc03ed",no
 "act.clean_room.title","Activity: title","draft",3,"Clean Your Room","act.clean_room.title.ogg","80374c0b1e2b",no
 "act.clean_room.instructions","Activity: instructions","draft",8,"Help Yukti put her things where they belong.","act.clean_room.instructions.ogg","53084b75d2a6",no
+"act.clean_room.ask_first","Activity: ask_first","draft",8,"Let's tidy up! Drag things to their home.","act.clean_room.ask_first.ogg","a74f361da9a2",no
+"act.clean_room.finish_line","Activity: finish_line","draft",6,"What a tidy room! Well done!","act.clean_room.finish_line.ogg","d865159f88a6",no
+"act.clean_room.try_it_line","Activity: try_it_line","draft",6,"Put one thing away before bedtime!","act.clean_room.try_it_line.ogg","bc9fb7c802b2",no
+"item.clean_room.teddy","Item to sort","draft",2,"Teddy bear","item.clean_room.teddy.ogg","3386d30fd78f",no
+"itemsay.clean_room.teddy","Item explanation","draft",6,"Teddy goes in the toy box!","itemsay.clean_room.teddy.ogg","18fd0ed5d6b0",no
+"item.clean_room.ball","Item to sort","draft",1,"Ball","item.clean_room.ball.ogg","ae5859eceacb",no
+"itemsay.clean_room.ball","Item explanation","draft",7,"The ball goes in the toy box!","itemsay.clean_room.ball.ogg","6702bedb1397",no
+"item.clean_room.storybook","Item to sort","draft",2,"Story book","item.clean_room.storybook.ogg","d7a9d7a5c121",no
+"itemsay.clean_room.storybook","Item explanation","draft",6,"Books go on the book shelf!","itemsay.clean_room.storybook.ogg","5d31df7a899d",no
+"item.clean_room.picturebook","Item to sort","draft",2,"Picture book","item.clean_room.picturebook.ogg","ef6b6f028ac4",no
+"itemsay.clean_room.picturebook","Item explanation","draft",7,"Picture books go on the shelf too!","itemsay.clean_room.picturebook.ogg","c867fd01ebe1",no
+"item.clean_room.sock","Item to sort","draft",2,"Dirty sock","item.clean_room.sock.ogg","7b00971da0c8",no
+"itemsay.clean_room.sock","Item explanation","draft",7,"Dirty socks go in the wash basket!","itemsay.clean_room.sock.ogg","735be2259fa1",no
+"item.clean_room.tshirt","Item to sort","draft",1,"T-shirt","item.clean_room.tshirt.ogg","d977e091ea89",no
+"itemsay.clean_room.tshirt","Item explanation","draft",8,"The dirty T-shirt goes in the wash basket!","itemsay.clean_room.tshirt.ogg","3bad6b1d7135",no
+"bin.clean_room.toybox","Bin question","draft",7,"Does it go in the toy box?","bin.clean_room.toybox.ogg","ab4820e5a42d",no
+"bin.clean_room.shelf","Bin question","draft",7,"Does it go on the book shelf?","bin.clean_room.shelf.ogg","4f29cdda6830",no
+"bin.clean_room.basket","Bin question","draft",7,"Does it go in the wash basket?","bin.clean_room.basket.ogg","377291c66399",no
 "act.sort_waste.title","Activity: title","draft",3,"Sort the Waste","act.sort_waste.title.ogg","a8c063c13c18",no
 "act.sort_waste.instructions","Activity: instructions","draft",8,"Help Yukti sort things into the right bins.","act.sort_waste.instructions.ogg","0d1a9edc6a13",no
 "act.sort_waste.ask_first","Activity: ask_first","draft",8,"Let's sort! Which bin does it go in?","act.sort_waste.ask_first.ogg","d387dcaf8c9f",no
@@ -176,6 +196,15 @@ id,kind,status,words,text,clip_file,text_hash,recorded
 "q.Q-WASTE-003","Question","draft",8,"Why should I put litter in a bin?","q.Q-WASTE-003.ogg","dc13bb203d49",no
 "a.Q-WASTE-003","Answer","draft",13,"Litter can hurt animals and makes places messy. A bin keeps things tidy.","a.Q-WASTE-003.ogg","bf821d84e120",no
 "r.Q-WASTE-003","Try it for real","draft",11,"Next time you see a bin, use it for your wrapper.","r.Q-WASTE-003.ogg","186d633925d1",no
+"q.Q-TIDY-001","Question","draft",7,"Why should I tidy my toys away?","q.Q-TIDY-001.ogg","867aa63fff61",no
+"a.Q-TIDY-001","Answer","draft",11,"Tidy toys are easy to find, and nobody trips over them.","a.Q-TIDY-001.ogg","6d10873f2efe",no
+"r.Q-TIDY-001","Try it for real","draft",9,"Put one toy back in its place before bedtime.","r.Q-TIDY-001.ogg","690c84e2d8f2",no
+"q.Q-TIDY-002","Question","draft",9,"Why do dirty clothes go in the wash basket?","q.Q-TIDY-002.ogg","d819bc9f2f58",no
+"a.Q-TIDY-002","Answer","draft",11,"Then they can be washed and be clean to wear again.","a.Q-TIDY-002.ogg","7370a8dddf15",no
+"r.Q-TIDY-002","Try it for real","draft",7,"Put your dirty socks in the basket.","r.Q-TIDY-002.ogg","02bd395578e9",no
+"q.Q-TIDY-003","Question","draft",7,"Why do books go on the shelf?","q.Q-TIDY-003.ogg","1db3d3b61203",no
+"a.Q-TIDY-003","Answer","draft",13,"On the shelf they stay safe, and we know where to find them.","a.Q-TIDY-003.ogg","f846493502ea",no
+"r.Q-TIDY-003","Try it for real","draft",9,"Choose a book from the shelf for story time.","r.Q-TIDY-003.ogg","893381740567",no
 "btn.play","Button","approved",1,"Play","btn.play.ogg","436e61016e26",no
 "btn.journal","Button","approved",2,"My Journal","btn.journal.ogg","d8ab0ed28dfa",no
 "btn.try_it","Button","approved",4,"Try it for real!","btn.try_it.ogg","148785c56821",no

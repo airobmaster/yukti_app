@@ -33,6 +33,7 @@ func _initialize() -> void:
 	await _test_brush_game()
 	await _test_sort_game()
 	await _test_plate_game()
+	await _test_tidy_game()
 	_test_gentle_transitions()
 	await _test_listen_gate()
 	_test_narration()
@@ -66,7 +67,7 @@ func _test_loader() -> void:
 	var real_q := ContentLoader.load_items("res://data/content/questions.json", "questions", ["id", "question", "answers"])
 	var real_p := ContentLoader.load_items("res://data/content/parent_info.json", "sections", ["id", "heading", "body"])
 	check(real_a.errors.is_empty() and real_a.items.size() == 5, "real data: 5 activities load cleanly")
-	check(real_q.errors.is_empty() and real_q.items.size() == 23, "real data: 20 knowledge-base and 3 hand-written questions load cleanly")
+	check(real_q.errors.is_empty() and real_q.items.size() == 26, "real data: 20 knowledge-base and 6 hand-written questions load cleanly")
 	var real_s := ContentLoader.load_items("res://data/content/sources.json", "sources", ["id", "organisation", "title", "url"])
 	check(real_s.errors.is_empty() and real_s.items.size() == 19, "real data: 19 sources load cleanly")
 	var real_r := ContentLoader.load_items("res://data/content/regions.json", "regions", ["id", "name"])
@@ -255,11 +256,11 @@ func _test_home_data() -> void:
 		check(rect.size.x >= 120.0 and rect.size.y >= 100.0, "home: '%s' touch target is large enough" % spot.id)
 	var store := root.get_node("ContentStore")
 	store.set_region("GB")
-	check(store.questions.size() == 23, "store: 23 questions are served for GB")
+	check(store.questions.size() == 26, "store: 26 questions are served for GB")
 	check(store.questions_for_activity("wash_hands").size() == 5, "store: Wash Your Hands has 5 linked questions")
 	check(store.questions_for_activity("brush_teeth").size() == 3, "store: Brush Your Teeth has 3 linked questions")
 	check(store.questions_for_activity("eat_vegetables").size() == 3, "store: Eat Your Vegetables has 3 linked questions")
-	check(store.questions_for_activity("clean_room").is_empty(), "store: Clean Your Room has no questions yet (known gap)")
+	check(store.questions_for_activity("clean_room").size() == 3, "store: Clean Your Room has 3 linked questions")
 	var first: Dictionary = store.get_question("Q-HYGIENE-001")
 	check(store.answer_for(first).get("short_answer", "") != "", "store: answer_for returns the 4-6 answer")
 	check(store.answer_for({"answers": [{"age_band": "7-8", "short_answer": "x"}]}).is_empty(), "store: no answer for a band that has none")
@@ -270,9 +271,9 @@ func _test_home_data() -> void:
 	check(store.get_activity("brush_teeth").is_empty(), "store: Brush Your Teeth is UK-only until it has India sources")
 	check(store.get_activity("wash_hands").is_empty(), "store: Wash Your Hands is UK-only until it has India sources")
 	store.set_region("GB")
-	check(store.questions.size() == 23, "store: switching back to GB restores the questions")
+	check(store.questions.size() == 26, "store: switching back to GB restores the questions")
 	var lines := ContentLoader.load_items("res://data/content/dialogue.json", "lines", ["id", "text"])
-	check(lines.errors.is_empty() and lines.items.size() == 11, "real data: dialogue loads cleanly")
+	check(lines.errors.is_empty() and lines.items.size() == 13, "real data: dialogue loads cleanly")
 
 
 func _test_character() -> void:
@@ -977,8 +978,7 @@ func _test_why_screen() -> void:
 	screen._step(-1)
 	check(screen._answer_question.text == str(questions[0].question), "why: the Previous arrow goes back")
 	# A placeholder game finished with the test button must not unlock anything.
-	store.complete_activity("clean_room", 1)
-	check(not WhyUnlocks.is_unlocked("clean_room"), "why: an unplayable placeholder game never unlocks anything")
+	check(not WhyUnlocks.is_playable({"mechanic": "drag_drop"}) and not WhyUnlocks.is_playable({"mechanic": "nothing", "items": [1]}), "why: a game with no content, or an unknown mechanic, never unlocks anything")
 	# All questions: back to the list, and the old answer stops.
 	narrator.speak("pretend answer", "a.x")
 	screen._on_all()
@@ -1432,6 +1432,136 @@ func _test_plate_game() -> void:
 
 	DirAccess.remove_absolute("user://test_plate_progress.json")
 	DirAccess.remove_absolute("user://test_plate_progress.json.tmp")
+	store.save_path = old_path
+	store.load_progress()
+
+
+func _test_tidy_game() -> void:
+	var store := root.get_node("SaveStore")
+	var old_path: String = store.save_path
+	store.save_path = "user://test_tidy_progress.json"
+	DirAccess.remove_absolute(store.save_path)
+	store.load_progress()
+	var content := root.get_node("ContentStore")
+	content.set_region("GB")
+	var activity: Dictionary = content.get_activity("clean_room")
+	var places: Array = activity.get("bins", [])
+	var things: Array = activity.get("items", [])
+	check(places.size() == 3 and things.size() == 6, "tidy game: 3 places and 6 things in the data")
+	var place_ids := []
+	for p in places:
+		place_ids.append(p.id)
+	var data_ok := true
+	var used := {}
+	for t in things:
+		if not place_ids.has(t.bin) or not RoomPictures.THING_IDS.has(t.id) or str(t.say).strip_edges() == "":
+			data_ok = false
+		used[t.bin] = true
+	check(data_ok and used.size() == 3, "tidy game: every thing has a picture, a line and a real place; every place is used")
+	check(ContentLoader.status_of(activity) == "draft" and content.questions_for_activity("clean_room").size() == 3, "tidy game: still a draft, with 3 Ask Yukti Why questions")
+
+	var holder := Control.new()
+	holder.size = Vector2(400, 400)
+	root.add_child(holder)
+	for id in RoomPictures.THING_IDS:
+		var pic := RoomPictures.ThingPicture.new(id)
+		pic.size = Vector2(150, 150)
+		holder.add_child(pic)
+	for id in RoomPictures.PLACE_IDS:
+		var pp := RoomPictures.PlacePicture.new(id)
+		pp.size = Vector2(150, 150)
+		holder.add_child(pp)
+	await process_frame
+	check(holder.get_child_count() == 9, "tidy game: every thing and place picture draws")
+	holder.queue_free()
+
+	var script: GDScript = load("res://scripts/activities/tidy_game.gd")
+	var game: Control = script.new(activity, content.sources_for(activity))
+	game.show_seconds = 0.03
+	game.finish_delay = 0.05
+	game.size = Vector2(1180, 560)
+	root.add_child(game)
+	await process_frame
+	await process_frame
+	var all_things: Array = []
+	for child in game._yard.get_children():
+		if child.has_method("is_dragging"):
+			all_things.append(child)
+	check(all_things.size() == 6 and game._place_buttons.size() == 3 and game.progress_dots.count == 6, "tidy game: six things in the room, three places to choose from")
+	var inside := true
+	for t in all_things:
+		if not Rect2(Vector2.ZERO, game._yard.size).grow(2.0).encloses(Rect2(t.position, t.size)):
+			inside = false
+	check(inside, "tidy game: every thing lies inside the room (%s)" % [game._yard.size])
+
+	# Tapping a place with nothing picked asks to pick something first.
+	var wrong_place := ""
+	var t0: Control = all_things[0]
+	for id in game._place_buttons:
+		if id != t0.data.bin and wrong_place == "":
+			wrong_place = id
+	game._on_place_tapped(wrong_place)
+	check(game._placed_count == 0 and not game._finishing, "tidy game: tapping a place before picking a thing does nothing but ask")
+
+	# Tap route: pick a thing, tap the wrong place: it is refused and nothing is lost.
+	game._on_thing_tapped(t0)
+	check(game._selected == t0, "tidy game: tapping a thing picks it up")
+	game._on_place_tapped(wrong_place)
+	check(game._placed_count == 0 and not t0.placed and not game._finishing, "tidy game: a wrong place sends the thing back, no penalty")
+	game._on_thing_tapped(t0)
+	game._on_place_tapped(wrong_place)
+	check(int(game._tries.get(t0.data.id, 0)) == 2, "tidy game: after two wrong tries the right place glows")
+
+	# Drag route: drop a thing on its place, then on empty space.
+	var right_button: Button = game._place_buttons[t0.data.bin]
+	game._on_thing_dropped(t0, right_button.get_global_rect().get_center())
+	check(t0.placed and game._placed_count == 1 and game.progress_dots.filled == 1, "tidy game: dropping a thing on its place puts it away")
+	# Nothing is locked while Yukti is still talking: the next thing can be dropped at once.
+	var quick: Control = all_things[1]
+	game._on_thing_dropped(quick, game._place_buttons[quick.data.bin].get_global_rect().get_center())
+	check(quick.placed and game._placed_count == 2, "tidy game: a thing dropped while Yukti is still speaking is accepted, not sent back")
+	var quick2: Control = all_things[2]
+	game._on_thing_tapped(quick2)
+	game._on_place_tapped(quick2.data.bin)
+	check(quick2.placed and game._placed_count == 3, "tidy game: the tap route also works straight away")
+	var t3: Control = all_things[3]
+	game._on_thing_dropped(t3, Vector2(2, 2))
+	check(not t3.placed and game._placed_count == 3, "tidy game: dropping a thing on empty space just sends it back")
+
+	# Put everything else away (alternating tap and drag).
+	for i in range(3, all_things.size()):
+		var t: Control = all_things[i]
+		var button: Button = game._place_buttons[t.data.bin]
+		if i % 2 == 0:
+			game._on_thing_dropped(t, button.get_global_rect().get_center())
+		else:
+			game._on_thing_tapped(t)
+			game._on_place_tapped(t.data.bin)
+		await create_timer(0.25).timeout
+	check(game._placed_count == 6 and game.progress_dots.filled == 6, "tidy game: all six things can be put away")
+	await create_timer(0.3).timeout
+	check(store.stars_for("clean_room") == 1 and WhyUnlocks.is_unlocked("clean_room"), "tidy game: finishing earns a star and unlocks Ask Yukti Why?")
+	var texts: Array = []
+	if game._end_panel != null:
+		for b in game._end_panel.get_children():
+			if b is Button:
+				texts.append((b as Button).text)
+	check(texts == ["Ask Yukti Why?", "Play again", "All done"], "tidy game: the end panel offers Ask Yukti Why?, Play again and All done (%s)" % [texts])
+	game.queue_free()
+	await process_frame
+
+	var nav := root.get_node("SceneNav")
+	nav.params = {"activity_id": "clean_room"}
+	var screen: Node = (load("res://scenes/activity.tscn") as PackedScene).instantiate()
+	root.add_child(screen)
+	await process_frame
+	await process_frame
+	check(_has_class(screen, "TidyGame"), "tidy game: the activity screen opens the real game, not the placeholder")
+	screen.queue_free()
+	await process_frame
+
+	DirAccess.remove_absolute("user://test_tidy_progress.json")
+	DirAccess.remove_absolute("user://test_tidy_progress.json.tmp")
 	store.save_path = old_path
 	store.load_progress()
 

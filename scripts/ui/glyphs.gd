@@ -7,7 +7,7 @@ extends RefCounted
 const ACTIONS := ["play", "back", "book", "replay", "tick", "star", "close", "speaker", "speech", "list", "next", "lock"]
 const TOPICS := [
 	"handwashing", "washing_body_hair", "balanced_diet", "fruit_vegetables", "hydration",
-	"teeth", "sleep", "physical_activity", "germs", "vaccines", "recycling",
+	"teeth", "sleep", "physical_activity", "germs", "vaccines", "recycling", "tidy",
 ]
 
 const SKIN := Color("#F7A26B")
@@ -123,6 +123,10 @@ static func _topic(ci: CanvasItem, topic: String, c: Vector2, r: float) -> void:
 			ci.draw_circle(c + Vector2(-r * 0.2, -r * 0.1), r * 0.1, Color("#FFFFFF"), true, -1.0, true)
 			ci.draw_circle(c + Vector2(r * 0.2, -r * 0.1), r * 0.1, Color("#FFFFFF"), true, -1.0, true)
 			ci.draw_arc(c + Vector2(0, r * 0.08), r * 0.22, 0.3, PI - 0.3, 8, Color("#FFFFFF"), r * 0.07, true)
+		"tidy":
+			ci.draw_colored_polygon(Shapes.rounded_rect(Rect2(c + Vector2(-0.8, -0.05) * r, Vector2(1.6, 0.85) * r), r * 0.1), Color("#B9824F"))
+			ci.draw_colored_polygon(Shapes.rounded_rect(Rect2(c + Vector2(-0.9, -0.4) * r, Vector2(1.8, 0.38) * r), r * 0.1), Color("#8F5F33"))
+			ci.draw_colored_polygon(Shapes.star(c + Vector2(0, 0.38) * r, r * 0.28, r * 0.12), Color("#FDC90A"))
 		"recycling":
 			Glyphs.draw(ci, "replay", c, r * 1.7, Color("#3F9E4F"))
 		"vaccines":

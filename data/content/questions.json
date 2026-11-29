@@ -1162,6 +1162,135 @@
 				"next_review_date": "",
 				"notes": "Hand-written 2026-11-29 for the Sort the Waste game (not from the knowledge base), from general knowledge, NOT a checked source: Recycle Now refused automated access. A recycling reviewer must check the wording against UK council / WRAP guidance. Not re-created by tools/import_kb.gd, which keeps hand-written questions."
 			}
+		},
+		{
+			"id": "Q-TIDY-001",
+			"kb_ref": "",
+			"origin": "hand_written",
+			"category": "everyday_habits",
+			"topic": "tidy",
+			"question_kind": "why",
+			"question": "Why should I tidy my toys away?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "general",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Tidy toys are easy to find, and nobody trips over them.",
+					"real_life": "Put one toy back in its place before bedtime.",
+					"child_text_basis": "hand_written"
+				}
+			],
+			"grown_ups_note": {
+				"safety": "Keep it positive; tidying is not a punishment or a chore to be shamed about.",
+				"jurisdiction": "Not region-specific.",
+				"source_dates": "General everyday advice; no source."
+			},
+			"related": [
+				"Q-TIDY-002",
+				"Q-TIDY-003"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [],
+				"required_roles": [
+					"early_years_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Hand-written 2026-11-29 for the Clean Your Room game from everyday common sense; no external source. An early-years reviewer should check the wording. Kept by tools/import_kb.gd."
+			}
+		},
+		{
+			"id": "Q-TIDY-002",
+			"kb_ref": "",
+			"origin": "hand_written",
+			"category": "everyday_habits",
+			"topic": "tidy",
+			"question_kind": "why",
+			"question": "Why do dirty clothes go in the wash basket?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "general",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "Then they can be washed and be clean to wear again.",
+					"real_life": "Put your dirty socks in the basket.",
+					"child_text_basis": "hand_written"
+				}
+			],
+			"grown_ups_note": {
+				"safety": "Keep it simple; no claims about germs or health.",
+				"jurisdiction": "Not region-specific.",
+				"source_dates": "General everyday advice; no source."
+			},
+			"related": [
+				"Q-TIDY-001",
+				"Q-TIDY-003"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [],
+				"required_roles": [
+					"early_years_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Hand-written 2026-11-29 for the Clean Your Room game from everyday common sense; no external source. An early-years reviewer should check the wording. Kept by tools/import_kb.gd."
+			}
+		},
+		{
+			"id": "Q-TIDY-003",
+			"kb_ref": "",
+			"origin": "hand_written",
+			"category": "everyday_habits",
+			"topic": "tidy",
+			"question_kind": "why",
+			"question": "Why do books go on the shelf?",
+			"alt_phrasings": [],
+			"applies_to": [
+				"GB"
+			],
+			"sensitivity": "general",
+			"answers": [
+				{
+					"age_band": "4-6",
+					"short_answer": "On the shelf they stay safe, and we know where to find them.",
+					"real_life": "Choose a book from the shelf for story time.",
+					"child_text_basis": "hand_written"
+				}
+			],
+			"grown_ups_note": {
+				"safety": "Keep it simple.",
+				"jurisdiction": "Not region-specific.",
+				"source_dates": "General everyday advice; no source."
+			},
+			"related": [
+				"Q-TIDY-001",
+				"Q-TIDY-002"
+			],
+			"review": {
+				"status": "draft",
+				"version": 1,
+				"sources": [],
+				"required_roles": [
+					"early_years_check"
+				],
+				"records": [],
+				"reviewed_hash": "",
+				"next_review_date": "",
+				"notes": "Hand-written 2026-11-29 for the Clean Your Room game from everyday common sense; no external source. An early-years reviewer should check the wording. Kept by tools/import_kb.gd."
+			}
 		}
 	]
 }

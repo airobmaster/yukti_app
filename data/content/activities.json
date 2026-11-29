@@ -76,11 +76,18 @@
 			"id": "clean_room",
 			"title": "Clean Your Room",
 			"mechanic": "drag_drop",
+			"animation": "room",
 			"sensitivity": "general",
 			"learning_objective": "Put belongings in appropriate places.",
 			"instructions": "Help Yukti put her things where they belong.",
-			"linked_questions": [],
-			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Placeholder entry. No knowledge-base questions yet."}
+			"ask_first": "Let's tidy up! Drag things to their home.",
+			"finish_line": "What a tidy room! Well done!",
+			"try_it_line": "Put one thing away before bedtime!",
+			"grown_ups_text": "Yukti tidies six things into three places: toys in the toy box, books on the shelf and dirty clothes in the wash basket. Children can drag each thing to its place, or tap the thing and then tap the place. The game has no health content; it practises sorting belongings into the places where they live. Your child's room may be organised differently, and that is fine: the idea is that things have a home. This activity has not yet been checked by a reviewer.",
+			"bins": [{"id": "toybox", "label": "Toy box", "ask": "Does it go in the toy box?", "color": "#B9824F"}, {"id": "shelf", "label": "Book shelf", "ask": "Does it go on the book shelf?", "color": "#B9824F"}, {"id": "basket", "label": "Wash basket", "ask": "Does it go in the wash basket?", "color": "#E9B77A"}],
+			"items": [{"id": "teddy", "label": "Teddy bear", "bin": "toybox", "say": "Teddy goes in the toy box!"}, {"id": "ball", "label": "Ball", "bin": "toybox", "say": "The ball goes in the toy box!"}, {"id": "storybook", "label": "Story book", "bin": "shelf", "say": "Books go on the book shelf!"}, {"id": "picturebook", "label": "Picture book", "bin": "shelf", "say": "Picture books go on the shelf too!"}, {"id": "sock", "label": "Dirty sock", "bin": "basket", "say": "Dirty socks go in the wash basket!"}, {"id": "tshirt", "label": "T-shirt", "bin": "basket", "say": "The dirty T-shirt goes in the wash basket!"}],
+			"linked_questions": ["Q-TIDY-001", "Q-TIDY-002", "Q-TIDY-003"],
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Drafted 2026-11-29 from everyday common sense; no health claims and no external source. A paediatric or early-years reviewer should check the wording and that the items suit a child's room in the UK and India (toy box, book shelf and wash basket are an English-style room; other homes may differ). Dragging needs a steady hand: a tap on a thing and then on a place works too, and children with motor difficulties should be tested with that route. Linked questions are hand-written and equally unchecked."}
 		},
 		{
 			"id": "sort_waste",

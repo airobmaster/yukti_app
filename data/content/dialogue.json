@@ -56,6 +56,18 @@
 			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said after Yukti names each thing in Sort the Waste."}
 		},
 		{
+			"id": "tidy_ask",
+			"text": "Where does it go?",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said after Yukti names a thing the child picked in Clean Your Room."}
+		},
+		{
+			"id": "tidy_pick",
+			"text": "Pick something to tidy first!",
+			"sensitivity": "general",
+			"review": {"status": "draft", "reviewer": "", "review_date": "", "version": 1, "sources": [], "notes": "Said when a place is tapped before any thing has been picked."}
+		},
+		{
 			"id": "title_welcome",
 			"text": "Hello! I'm Yukti. Let's play!",
 			"sensitivity": "general",

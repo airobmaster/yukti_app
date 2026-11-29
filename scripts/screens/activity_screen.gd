@@ -1,7 +1,7 @@
 extends ScreenBase
 ## Opens an activity. "sequence" activities with steps play as a SequenceGame,
 ## "classify" activities with items as a ClassifyGame, "choice" activities with
-## colours and items as a PlateGame; the others are still placeholders until their milestone.
+## colours and items as a PlateGame, "drag_drop" activities with items as a TidyGame; the others are still placeholders until their milestone.
 
 var _activity: Dictionary = {}
 var _status_label: Label
@@ -20,6 +20,8 @@ func _build() -> void:
 		_build_sequence()
 	elif str(_activity.get("mechanic", "")) == "classify" and not (_activity.get("items", []) as Array).is_empty():
 		_build_classify()
+	elif str(_activity.get("mechanic", "")) == "drag_drop" and not (_activity.get("items", []) as Array).is_empty():
+		_build_tidy()
 	elif str(_activity.get("mechanic", "")) == "choice" and not (_activity.get("items", []) as Array).is_empty():
 		_build_plate()
 	else:
@@ -59,6 +61,19 @@ func _build_plate() -> void:
 	row.add_theme_constant_override("separation", 24)
 	var sources := ContentStore.sources_for(_activity)
 	var game := PlateGame.new(_activity, sources)
+	game.replay_requested.connect(replay)
+	row.add_child(game.progress_dots)
+	if not sources.is_empty():
+		row.add_child(game.info_button)
+	body.add_child(game)
+
+
+func _build_tidy() -> void:
+	var row := add_header(_activity.title)
+	(row.get_child(1) as Label).add_theme_font_size_override("font_size", 44)
+	row.add_theme_constant_override("separation", 24)
+	var sources := ContentStore.sources_for(_activity)
+	var game := TidyGame.new(_activity, sources)
 	game.replay_requested.connect(replay)
 	row.add_child(game.progress_dots)
 	if not sources.is_empty():
